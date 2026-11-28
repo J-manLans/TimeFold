@@ -33,6 +33,12 @@ function beforeBreaks(r: Record<string, unknown>): void {
 function beforeReasons(r: Record<string, unknown>): void {
   delete r.reasons
   delete r.tax
+  beforeAutoPrune(r)
+}
+
+/** The record as version 5 wrote it, before pruning could be automatic. Used by every upgrade */
+function beforeAutoPrune(r: Record<string, unknown>): void {
+  delete r.autoPrune
 }
 
 /** The test record with its breaks gone, as an upgrade leaves a record that had none */
@@ -114,6 +120,34 @@ describe('a record of version 4 is upgraded to this version', () => {
   })
 })
 
+describe('a record of version 5 is upgraded to this version', () => {
+  it('prunes automatically, as a fresh record does, and keeps the rest', () => {
+    expect(
+      readRecord(
+        text((r) => {
+          r.version = 5
+          beforeAutoPrune(r)
+        }),
+      ),
+    ).toEqual({ ok: true, record: RECORD })
+  })
+})
+
+describe('a handover file says when it was made', () => {
+  it('is read with its time', () => {
+    const made = '2026-12-06T17:10:00+02:00'
+
+    expect(readRecord(text((r) => (r.exported = made)))).toEqual({ ok: true, record: { ...RECORD, exported: made } })
+  })
+
+  it('names a time that is not one', () => {
+    expect(readRecord(text((r) => (r.exported = 'sunday')))).toEqual({
+      ok: false,
+      problem: { kind: 'wrong-shape', where: 'exported' },
+    })
+  })
+})
+
 describe('text that is not JSON is named as such', () => {
   it('reports not-json', () => {
     // A record cut off midway, as a bad hand edit leaves it: no closing brace, so JSON.parse fails before any check
@@ -150,6 +184,13 @@ describe('a record of the wrong shape names where', () => {
       delete (r.entries as Record<string, unknown>[])[1].start
     })
     expect(readRecord(broken)).toEqual({ ok: false, problem: { kind: 'wrong-shape', where: 'entries[1].start' } })
+  })
+
+  it('names an automatic prune that is not on or off', () => {
+    expect(readRecord(text((r) => (r.autoPrune = 'yes')))).toEqual({
+      ok: false,
+      problem: { kind: 'wrong-shape', where: 'autoPrune' },
+    })
   })
 
   it('names a day not written YYYY-MM-DD', () => {
@@ -240,6 +281,7 @@ describe('a fresh start makes a record of one profile with its opening', () => {
       openings: [{ profile: 'p1', day: '2026-11-16', balanceMinutes: 750 }],
       fullTime: [{ from: '2026-11-16', minutes: 459 }],
       entries: [],
+      autoPrune: true,
     })
   })
 

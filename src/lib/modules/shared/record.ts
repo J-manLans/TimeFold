@@ -13,7 +13,7 @@ import { FIRST_HUE, baseColour } from '$lib/modules/shared/colours'
 export const RECORD_FORMAT = 'timefold-record'
 
 /** The shape's version; it goes up whenever the shape changes */
-export const RECORD_VERSION = 5
+export const RECORD_VERSION = 6
 
 /** The janitor's expected minutes a working day, as a fresh record starts them ("Expected hours: 6 a day, Monday to Friday") */
 const EXPECTED_MINUTES = 6 * 60
@@ -85,7 +85,7 @@ export interface Opening {
   balanceMinutes: number
   /** Seconds over the whole minutes, 0–59, when a prune froze the balance to the second; absent when typed */
   seconds?: number
-  /** The ceiling's trend up to this day in seconds, when a prune cut into it ("Old history is pruned on request") */
+  /** The ceiling's trend up to this day in seconds, when a prune cut into it ("Old history is pruned past three years") */
   trendSeconds?: number
 }
 
@@ -138,6 +138,13 @@ export interface TimeRecord {
   entries: Entry[]
   reasons: Reasons
   tax: Tax
+  /**
+   * "Rensa äldre än tre år automatiskt": whether the day's first start prunes the oldest month past three years ("Old
+   * history is pruned past three years"); kept in the record, so both machines prune alike
+   */
+  autoPrune: boolean
+  /** When a handover file was made, written by the export; a record on the disk has none ("Handover between machines") */
+  exported?: Timestamp
 }
 
 /** Why a file could not be read as a record */
@@ -195,6 +202,7 @@ export function readRecord(text: string): ReadResult {
     if (data.version === 2) upgradeFromTwo(data)
     if (data.version === 3) upgradeFromThree(data)
     if (data.version === 4) upgradeFromFour(data)
+    if (data.version === 5) upgradeFromFive(data)
     checkRecord(data)
   } catch (error) {
     if (error instanceof ShapeError) return { ok: false, problem: { kind: 'wrong-shape', where: error.where } }
@@ -231,6 +239,7 @@ export function freshRecord(profileName: string, openingMinutes: number, firstDa
     entries: [],
     reasons: { list: [...FIRST_REASONS], forgotten: [], written: [] },
     tax: { ...FIRST_TAX },
+    autoPrune: true,
   }
 }
 
@@ -340,6 +349,15 @@ function upgradeFromFour(data: Fields): void {
   data.version = 5
 }
 
+/**
+ * Brings a version 5 record to version 6: pruning becomes automatic, as it is for a fresh record ("Old history is
+ * pruned past three years"). Used by `readRecord` before the check
+ */
+function upgradeFromFive(data: Fields): void {
+  data.autoPrune = true
+  data.version = 6
+}
+
 /** Whether a value is a string. Used by `upgradeFromOne` to keep only the openings' days */
 function isText(value: unknown): value is string {
   return typeof value === 'string'
@@ -411,6 +429,8 @@ function checkRecord(data: Fields): void {
   const tax = fields(data.tax, 'tax')
   if (typeof tax.after !== 'boolean') throw new ShapeError('tax.after')
   if (typeof tax.percent !== 'number' || !(tax.percent >= 0 && tax.percent < 100)) throw new ShapeError('tax.percent')
+  if (typeof data.autoPrune !== 'boolean') throw new ShapeError('autoPrune')
+  if (data.exported !== undefined) timestamp(data.exported, 'exported')
 }
 
 /** A list of strings with something in each, or a ShapeError at `where`. Used for the reasons and those forgotten */

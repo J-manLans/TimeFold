@@ -9,6 +9,7 @@
   import { app } from '$lib/app.svelte'
   import { saveTax } from '$lib/modules/menu/workTime'
   import { field, widthOf } from '$lib/modules/shared/field'
+  import SettingsRow from './SettingsRow.svelte'
 
   // === State ===
 
@@ -62,7 +63,7 @@
   }
 </script>
 
-<div class="row">
+<SettingsRow>
   <label class="check">
     <input type="checkbox" checked={tax.after} onchange={(event) => setAfter(event.currentTarget.checked)} />
     Efter skatt
@@ -83,57 +84,10 @@
   {:else}
     <button class="tag" type="button" bind:this={tag} onclick={open}>{percentText(tax.percent)} %</button>
   {/if}
-</div>
+</SettingsRow>
 
 <style>
   /* === Layout === */
-
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--spacing-md);
-    min-height: var(--menu-value-row);
-    padding: var(--spacing-md) 0;
-    border-bottom: 1px dashed var(--menu-line);
-  }
-
-  .check {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    cursor: pointer;
-  }
-
-  /* Drawn as the app's own, so every engine shows it alike (WebKitGTK's own put its mark off centre): a small square in
-     the menu's line; checked, filled with the neon of the profile on screen, its mark white, cut out of a square
-     centred in it */
-  .check input {
-    --box: 16px; /* "Efter skatt"'s box */
-
-    display: grid;
-    flex: none;
-    width: var(--box);
-    height: var(--box);
-    margin: 0;
-    border: 1px solid var(--menu-button-line);
-    border-radius: var(--radius-sm);
-    background: none;
-    cursor: pointer;
-    appearance: none;
-  }
-
-  .check input:checked {
-    border-color: var(--profile-neon, var(--menu-text));
-    background: var(--profile-neon, var(--menu-text));
-  }
-
-  .check input:checked::after {
-    content: '';
-    background: var(--menu-check-ink);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23101318' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-      center / 100% no-repeat;
-  }
 
   .label {
     margin-left: var(--spacing-lg);

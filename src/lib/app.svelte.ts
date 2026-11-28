@@ -26,7 +26,7 @@ import {
 import { deleteEntry, savedEntryId, saveLine } from '$lib/modules/edit/edit'
 import { learnReason } from '$lib/modules/edit/reasons'
 import { activeProfiles, openingProfile, removeProfile } from '$lib/modules/shared/profiles'
-import { prune } from '$lib/modules/controls/prune'
+import { autoPrune, prune } from '$lib/modules/controls/prune'
 import { firstOfNextMonth } from '$lib/modules/menu/workTime'
 import { type LineState, type View } from '$lib/modules/edit/line'
 import { toggleFlexDay } from '$lib/modules/menu/flexDays'
@@ -117,6 +117,8 @@ class AppState {
   pruneLater = $state<Day | null>(null)
   /** The profile on screen when the app last closed, from the machine's settings */
   #kept: string | undefined = undefined
+  /** The day the automatic prune last ran, from the machine's settings */
+  #prunedOn: Day | undefined = undefined
   /** The entry "Fortfarande igång" was answered for and the day, from the machine's settings */
   #lateKept: LateKept | undefined = undefined
   /** The last click, for the undo; kept only while the app runs, never in the record */
@@ -171,6 +173,7 @@ class AppState {
     this.#applyMotion(settings.motion)
     this.pruneLater = settings.pruneLater ?? null
     this.#kept = settings.onScreen
+    this.#prunedOn = settings.prunedOn
     this.#lateKept = settings.lateKept
     const result = await loadRecord()
     if (result === null) {
@@ -194,12 +197,15 @@ class AppState {
       return
     }
     this.#ready(result.record)
-    // The day's copy, from the file that has just passed the check; a copy that fails does not stop the app
+    // The day's copy, from the file that has just passed the check; a copy that fails does not stop the app, but then
+    // nothing is pruned, since the copy is the prune's safety
     try {
       await copyRecord()
     } catch (error) {
       console.error('The daily copy could not be made', error)
+      return
     }
+    await this.#pruneOnFirstStart()
   }
 
   // === API ===
@@ -336,8 +342,8 @@ class AppState {
   }
 
   /**
-   * The history older than three years pruned and saved, after the day's copy is made sure of ("Old history is pruned on
-   * request"). Used by "Rensa" on its second click
+   * The history older than three years pruned and saved, after the day's copy is made sure of ("Old history is pruned
+   * past three years"). Used by "Rensa" on its second click, while the automatic prune is off
    */
   async pruneNow(): Promise<void> {
     if (this.record === null) return
@@ -441,7 +447,27 @@ class AppState {
     this.phase = 'ready'
   }
 
-  /** The machine's own settings saved: the theme, the motion, the profile on screen and the prune line's "Inte nu" */
+  /**
+   * At the day's first start, after the day's copy, the oldest month past three years pruned and saved when
+   * "Rensa äldre än tre år automatiskt" is on ("Old history is pruned past three years"); the day is kept with the
+   * machine, so later starts that day prune nothing. Used by `load`
+   */
+  async #pruneOnFirstStart(): Promise<void> {
+    const today = localDay(Date.now())
+    if (this.record === null || this.#prunedOn === today) return
+    this.#prunedOn = today
+    const pruned = autoPrune(this.record, today)
+    if (pruned !== this.record) {
+      this.record = pruned
+      await saveRecord(pruned)
+    }
+    await this.#saveMachine()
+  }
+
+  /**
+   * The machine's own settings saved: the theme, the motion, the profile on screen, the prune line's "Inte nu" and the
+   * day the automatic prune last ran
+   */
   async #saveMachine(): Promise<void> {
     await saveSettings({
       theme: this.theme,
@@ -449,6 +475,7 @@ class AppState {
       onScreen: this.onScreen,
       ...(this.#lateKept ? { lateKept: this.#lateKept } : {}),
       ...(this.pruneLater ? { pruneLater: this.pruneLater } : {}),
+      ...(this.#prunedOn ? { prunedOn: this.#prunedOn } : {}),
     })
   }
 

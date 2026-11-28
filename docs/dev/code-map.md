@@ -33,8 +33,8 @@ with a comment saying what they do; why the code is as it is lives in `design-de
   the colours (`colours.ts`) and the storage live.
 - `styles/design-tokens.css`: the look's scales, its colours, and the values several parts share or the code reads ("The
   look is a few scales, picked in each part"); `styles/base.css`: the reset, the fonts, the body, the surfaces' colours
-  under each `data-surface`, the shared looks (`.tag`, `.button-small`, `.field`, `.dropdown`, `.caps`, `.plastic`),
-  every focus ring, and Stilla (`data-still`), which zeroes every transition.
+  under each `data-surface`, the shared looks (`.tag`, `.button-small`, `.field`, `.dropdown`, `.caps`, `.plastic`,
+  `.check`), every focus ring, and Stilla (`data-still`), which zeroes every transition.
 
 ## The tests: `tests/`
 

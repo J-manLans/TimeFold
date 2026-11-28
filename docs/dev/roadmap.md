@@ -48,7 +48,8 @@ drawn there; the Om tab, drawn in the prototype.
    start-up's own note in the app takes too.
 2. `[written]` `[tests]` Random ids for new entries and profiles.
 3. The onboarding's "Importera": it reads a handover file and asks nothing more.
-4. The automatic prune, on by default, one month per start at most, never within three years of the newest entry.
+4. `[written]` `[tests]` The automatic prune, on by default, one month per start at most, never within three years of
+   the newest entry.
 5. The menu's Om tab: the app's version, read from the app, and its one line.
 
 **Done when:** a week worked on both machines, handed over each day, matches on both.

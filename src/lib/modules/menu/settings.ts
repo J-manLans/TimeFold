@@ -30,8 +30,10 @@ export type ShownMotion = 'on' | 'off'
 export interface Settings {
   theme: Theme
   motion: Motion
-  /** "Inte nu" on the prune line: the day it comes back, the first of next month ("Old history is pruned on request") */
+  /** "Inte nu" on the prune line: the day it comes back, the first of next month ("Old history is pruned past three years") */
   pruneLater?: string
+  /** The day the automatic prune last ran, so it runs at the day's first start only ("Old history is pruned past three years") */
+  prunedOn?: string
   /** The profile on screen when the app last closed ("The app opens on the running profile, or the last one on screen") */
   onScreen?: string
   /** "Fortfarande igång": the entry it was answered for and the day, not asked about again that day */
@@ -53,16 +55,19 @@ export function readSettings(text: string | null): Settings {
       theme?: unknown
       motion?: unknown
       pruneLater?: unknown
+      prunedOn?: unknown
       onScreen?: unknown
       lateKept?: { entry?: unknown; day?: unknown }
     } | null
     const later = parsed?.pruneLater
+    const pruned = parsed?.prunedOn
     const kept = parsed?.onScreen
     const lateKept = parsed?.lateKept
     return {
       theme: isTheme(parsed?.theme) ? parsed.theme : DEFAULTS.theme,
       motion: isMotion(parsed?.motion) ? parsed.motion : DEFAULTS.motion,
       ...(typeof later === 'string' && DAY.test(later) ? { pruneLater: later } : {}),
+      ...(typeof pruned === 'string' && DAY.test(pruned) ? { prunedOn: pruned } : {}),
       ...(typeof kept === 'string' && kept !== '' ? { onScreen: kept } : {}),
       ...(typeof lateKept?.entry === 'string' && typeof lateKept.day === 'string' && DAY.test(lateKept.day)
         ? { lateKept: { entry: lateKept.entry, day: lateKept.day } }

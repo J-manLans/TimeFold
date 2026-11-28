@@ -180,7 +180,7 @@
   --theme-icon-stroke: 1.8;
   --menu-label-width: 110px; /* a value's label: "Heltid", "Fördelning", "Flexledig" */
   --menu-value-row: 30px; /* each line's least height, so the row does not jump as "Ändra" turns into its field */
-  --menu-check-ink: #ffffff; /* "Efter skatt"'s mark when checked, on the profile's neon */
+  --check-ink: #ffffff; /* a checked box's mark and a pick's dot, on the profile's neon: "Efter skatt", the import's rows */
   --menu-field-width: 11ch; /* every "Ändra", "Ny profil" and the field each turns into: "Vaktmästeri" fits */
 
   /* === Controls: the flex-day calendar in the Tid tab === */

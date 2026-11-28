@@ -2,7 +2,7 @@ import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import { RUNS } from '$tests/helpers/properties'
 import { at, entry } from '$tests/helpers/records'
-import { prune, pruneOffer, pruneWords } from '$lib/modules/controls/prune'
+import { autoPrune, prune, pruneOffer, pruneWords } from '$lib/modules/controls/prune'
 import { balanceOnScreen, ceilingMonth, ceilingTrend, payShown } from '$lib/modules/shared/counting'
 import { freshRecord, type Entry, type Profile, type TimeRecord } from '$lib/modules/shared/record'
 
@@ -35,6 +35,11 @@ function work(day: string, minutes: number, profile = DEV.id): Entry {
   return entry(at(day, '08:00'), at(endDay, `${end.getHours()}:${two(end.getMinutes())}`), { profile })
 }
 
+/** `record` with an hour of janitor work on `day`, its newest entry, as on a day the app is used */
+function usedOn(record: TimeRecord, day: string): TimeRecord {
+  return { ...record, entries: [...record.entries, work(day, 60, 'p1')] }
+}
+
 /** Every number the screen shows on a day */
 function figures(record: TimeRecord, day: string): number[] {
   const month = ceilingMonth(record, day)
@@ -55,7 +60,18 @@ describe('a quiet line offers to prune the whole months more than three years ol
     ['2030-02-01', { cut: '2027-02-01', months: 1 }],
     ['2030-03-03', { cut: '2027-03-01', months: 2 }],
   ])('on %s offers %j', (today, offer) => {
-    expect(pruneOffer(installed(), today)).toEqual(offer)
+    expect(pruneOffer(usedOn(installed(), today), today)).toEqual(offer)
+  })
+
+  it('offers nothing more than three years before the newest entry, whatever the clock says', () => {
+    // Used last on 15 March 2027, the clock jumped to 2033: nothing within three years of that entry may go
+    expect(pruneOffer(usedOn(installed(), '2027-03-15'), '2033-06-01')).toBeNull()
+    // Used last on 2 March 2030: only January and February 2027 ended more than three years before it
+    expect(pruneOffer(usedOn(installed(), '2030-03-02'), '2033-06-01')).toEqual({ cut: '2027-03-01', months: 2 })
+  })
+
+  it('offers nothing on a record with no entries', () => {
+    expect(pruneOffer(installed(), '2033-06-01')).toBeNull()
   })
 
   it.each([
@@ -68,10 +84,10 @@ describe('a quiet line offers to prune the whole months more than three years ol
 
 describe('a prune cuts at the start of a month, freezing the balance and the trend as openings', () => {
   it("freezes January 2027's balance and deletes its entries", () => {
-    const record = installed([work('2027-01-04', 7 * 60, 'p1'), work('2027-02-01', 6 * 60, 'p1')])
+    const record = usedOn(installed([work('2027-01-04', 7 * 60, 'p1'), work('2027-02-01', 6 * 60, 'p1')]), '2030-02-01')
     const pruned = prune(record, '2030-02-01')
 
-    expect(pruned.entries).toHaveLength(1)
+    expect(pruned.entries).toHaveLength(2)
     expect(pruned.openings).toHaveLength(1)
     expect(pruned.openings[0]).toMatchObject({ profile: 'p1', day: '2027-02-01', balanceMinutes: 60, seconds: 0 })
   })
@@ -79,11 +95,13 @@ describe('a prune cuts at the start of a month, freezing the balance and the tre
   it('keeps an entry across the cut whole, its January hour inside the opening', () => {
     const across = entry(at('2027-01-31', '23:00'), at('2027-02-01', '01:00'), { profile: DEV.id })
 
-    expect(prune(installed([across]), '2030-02-01').entries).toEqual([across])
+    const record = usedOn(installed([across]), '2030-02-01')
+
+    expect(prune(record, '2030-02-01').entries).toEqual([across, record.entries[1]])
   })
 
   it('drops the flex days before the cut with the rest', () => {
-    const record = installed()
+    const record = usedOn(installed(), '2030-02-01')
     record.profiles[0].flexDays = ['2027-01-15', '2027-02-15']
 
     expect(prune(record, '2030-02-01').profiles[0].flexDays).toEqual(['2027-02-15'])
@@ -107,11 +125,11 @@ describe('a prune cuts at the start of a month, freezing the balance and the tre
       undefined,
     ],
   ])('stores the trend when %s: %s', (_case, entries, change, today, trend) => {
-    expect(prune(installed(entries, change), today).openings[0].trendSeconds).toBe(trend)
+    expect(prune(usedOn(installed(entries, change), today), today).openings[0].trendSeconds).toBe(trend)
   })
 
   it('stops counting a stored trend once the split changes after the cut', () => {
-    const pruned = prune(installed([work('2027-01-04', 36 * 60 + 39)]), '2030-02-01')
+    const pruned = prune(usedOn(installed([work('2027-01-04', 36 * 60 + 39)]), '2030-02-01'), '2030-02-01')
     const changed = {
       ...pruned,
       profiles: pruned.profiles.map((p) =>
@@ -157,14 +175,54 @@ describe('a prune never changes a number on screen', () => {
               const made = work(w.day, w.minutes, w.profile)
               return last && last.stop && Date.parse(made.start) < Date.parse(last.stop) ? list : [...list, made]
             }, [])
-          const record = installed(entries, change ?? undefined)
+          const record = usedOn(installed(entries, change ?? undefined), today)
           record.profiles[0].flexDays = [...new Set(flex)].sort()
           if (pruneOffer(record, today) === null) return
           expect(figures(prune(record, today), today)).toEqual(figures(record, today))
+          expect(figures(autoPrune(record, today), today)).toEqual(figures(record, today))
         }),
         { numRuns: RUNS },
       )
     },
     Math.max(5000, RUNS * 5),
   )
+})
+
+describe('with "Rensa äldre än tre år automatiskt" on, the day\'s first start cuts one month at most', () => {
+  it('cuts the oldest month once it is more than three years old', () => {
+    const record = usedOn(installed([work('2027-01-04', 60, 'p1'), work('2027-02-01', 60, 'p1')]), '2030-02-01')
+    const pruned = autoPrune(record, '2030-02-01')
+
+    expect(pruned.openings[0].day).toBe('2027-02-01')
+    expect(pruned.entries).toHaveLength(2)
+  })
+
+  it('cuts only the oldest month of several overdue, a month a start', () => {
+    const record = usedOn(installed(), '2030-05-04')
+    const once = autoPrune(record, '2030-05-04')
+    const twice = autoPrune(once, '2030-05-05')
+
+    expect(once.openings[0].day).toBe('2027-02-01')
+    expect(twice.openings[0].day).toBe('2027-03-01')
+  })
+
+  it('cuts nothing with one month of data, the clock six years ahead', () => {
+    const record = usedOn(installed(), '2027-01-20')
+
+    expect(autoPrune(record, '2033-01-20')).toBe(record)
+  })
+
+  it('cuts nothing at the first start after six years away, then a month at each start once the day is worked', () => {
+    const away = usedOn(installed(), '2027-06-10')
+    expect(autoPrune(away, '2033-06-10')).toBe(away)
+
+    const worked = usedOn(away, '2033-06-10')
+    expect(autoPrune(worked, '2033-06-11').openings[0].day).toBe('2027-02-01')
+  })
+
+  it('cuts nothing when the setting is off', () => {
+    const record = { ...usedOn(installed(), '2030-05-04'), autoPrune: false }
+
+    expect(autoPrune(record, '2030-05-04')).toBe(record)
+  })
 })

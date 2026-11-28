@@ -155,10 +155,6 @@ month's report and ceiling would be split.
 
 **Cases:**
 
-- One month of data, the clock jumped six years ahead: nothing is cut.
-- The app opened after six years away: nothing is cut at that start; after the day's work, each later day's first start
-  cuts one month, the oldest first.
-- Setting on, the oldest month just passed three years: the next day's first start cuts it, after the day's copy.
 - Setting off: the offer line, unchanged.
 
 ## A plain window app (2026-11-14)

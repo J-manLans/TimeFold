@@ -43,6 +43,7 @@ export const RECORD: TimeRecord = {
   ],
   reasons: { list: [...FIRST_REASONS], forgotten: [], written: [] },
   tax: { ...FIRST_TAX },
+  autoPrune: true,
 }
 
 /**

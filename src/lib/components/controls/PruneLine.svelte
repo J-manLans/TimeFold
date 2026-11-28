@@ -1,6 +1,6 @@
 <!--
-  The prune line at the bottom of the controls side ("Old history is pruned on request"). Its room is kept so nothing
-  above moves when it appears. While the record holds whole months more than three years old it offers to prune them,
+  The prune line at the bottom of the controls side ("Old history is pruned past three years"). Its room is kept so
+  nothing above moves when it appears. With "Rensa äldre än tre år automatiskt" off, while the record holds whole months more than three years old it offers to prune them,
   saying how many ("Du har över tre års historik. Rensa de äldsta 3 månaderna?"), with "Rensa", which asks once, as "Ta
   bort" does, and prunes on its second click after the day's copy, and "Inte nu", which hides the line until the first
   of next month. In a narrow window its words wrap over the left and its buttons stack on the right: <PruneLine />
@@ -13,7 +13,10 @@
   // === State ===
 
   let today = $derived(localDay(Date.now()))
-  let offer = $derived(app.record && app.phase === 'ready' ? pruneOffer(app.record, today) : null)
+  // Only with the automatic prune off: on, the day's first start prunes and the line never shows
+  let offer = $derived(
+    app.record && app.phase === 'ready' && !app.record.autoPrune ? pruneOffer(app.record, today) : null,
+  )
   let offering = $derived(offer !== null && (app.pruneLater === null || today >= app.pruneLater))
   let asking = $state(false)
 
