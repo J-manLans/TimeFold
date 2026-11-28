@@ -1,6 +1,8 @@
 /**
- * Pruning old history on request ("Old history is pruned on request"): the record keeps a rolling window of three
- * years, and a quiet line offers to cut the whole months older than that. A prune cuts at the start of a month and
+ * Pruning old history ("Old history is pruned past three years"): the record keeps a rolling window of three years. With
+ * the setting on, the day's first start cuts the oldest month past it; with it off, a quiet line offers to cut the whole
+ * months older than that. A month goes only once it ended more than three years before today and before the newest
+ * entry, so a clock jumped years ahead cuts nothing. A prune cuts at the start of a month and
  * freezes what those months added up to as an opening dated the cut: the janitor's balance to the second, and the
  * ceiling's trend when it reaches back past the cut, so no number on screen changes. Pure: it returns a new record.
  */
@@ -23,13 +25,14 @@ export interface PruneOffer {
 
 /**
  * The prune on offer on a day, or null: the whole months from the record's first month that ended more than three
- * years before. Used by the prune line: installed on 1 January 2027, on 1 February 2030 it offers January 2027, cutting
- * at 1 February 2027.
+ * years before both today and the newest entry's day. Used by the prune line and the automatic prune: installed on 1
+ * January 2027 and used on 1 February 2030, that day it offers January 2027, cutting at 1 February 2027.
  */
 export function pruneOffer(record: TimeRecord, today: Day): PruneOffer | null {
   const first = firstDay(record)
-  if (first === null) return null
-  const [y, m] = today.split('-').map(Number)
+  const newest = newestDay(record)
+  if (first === null || newest === null) return null
+  const [y, m] = (newest < today ? newest : today).split('-').map(Number)
   const back = new Date(Date.UTC(y - KEPT_YEARS, m - 1, 1))
   const cut = `${back.getUTCFullYear()}-${String(back.getUTCMonth() + 1).padStart(2, '0')}-01`
   const months = monthsBetween(monthOf(first).first, cut)
@@ -50,9 +53,37 @@ export function pruneWords(months: number): string {
  */
 export function prune(record: TimeRecord, today: Day): TimeRecord {
   const offer = pruneOffer(record, today)
+  return offer === null ? record : pruneAt(record, offer.cut, today)
+}
+
+/**
+ * The record with its oldest month pruned, when one is on offer and "Rensa äldre än tre år automatiskt" is on: one
+ * month a start at most, so a backlog leaves a month a day and a click under a wrong clock costs a month, not the record.
+ * Used at the day's first start, after the day's copy.
+ * @returns the record as it was when the setting is off or nothing is on offer
+ */
+export function autoPrune(record: TimeRecord, today: Day): TimeRecord {
+  const offer = record.autoPrune ? pruneOffer(record, today) : null
+  if (offer === null) return record
+  const [y, m] = monthOf(firstDay(record) ?? offer.cut)
+    .first.split('-')
+    .map(Number)
+  const next = new Date(Date.UTC(y, m, 1))
+  const cut = `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, '0')}-01`
+  return pruneAt(record, cut, today)
+}
+
+// ======================================
+//               Helpers
+// ======================================
+
+/**
+ * The record pruned at `cut`, the first of a month: the balance and the trend frozen as an opening dated the cut, the
+ * entries, flex days and openings before it gone. Used by `prune` and `autoPrune`
+ */
+function pruneAt(record: TimeRecord, cut: Day, today: Day): TimeRecord {
   const janitor = record.profiles.find((p) => p.expectedMinutes !== undefined)
-  if (offer === null || janitor === undefined) return record
-  const { cut } = offer
+  if (janitor === undefined) return record
 
   const frozen = balance(record, janitor.id, dayBefore(cut))
   const minutes = Math.floor(frozen / 60)
@@ -71,9 +102,11 @@ export function prune(record: TimeRecord, today: Day): TimeRecord {
   }
 }
 
-// ======================================
-//               Helpers
-// ======================================
+/** The day of the newest entry's start, or null with none. Used by `pruneOffer`, which never cuts within three years of it */
+function newestDay(record: TimeRecord): Day | null {
+  const starts = record.entries.map((e) => e.start.slice(0, 10)).sort()
+  return starts.at(-1) ?? null
+}
 
 /** The record's first day: its first opening, or with none its first entry's day. Used by `pruneOffer` */
 function firstDay(record: TimeRecord): Day | null {

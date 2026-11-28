@@ -23,6 +23,7 @@
   import type { Day } from '$lib/modules/shared/record'
   import { durationInField, durationText, readDuration, WEEK } from '$lib/modules/shared/timeInput'
   import FlexCalendar from './FlexCalendar.svelte'
+  import HistoryRow from './HistoryRow.svelte'
   import LockedValue from './LockedValue.svelte'
   import ProfilerTab from './ProfilerTab.svelte'
   import SplitSlider from './SplitSlider.svelte'
@@ -210,6 +211,7 @@
           </div>
         {:else}
           <div class="panel" role="tabpanel" aria-label="Tid">
+            <HistoryRow />
             <div>
               <LockedValue
                 label="Heltid"

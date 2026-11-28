@@ -33,6 +33,17 @@ describe('"Inte nu" on the prune line is kept with the machine, as the day the l
   })
 })
 
+describe('the day the automatic prune last ran is kept with the machine', () => {
+  it('reads it, and leaves out one that is not a day', () => {
+    expect(readSettings('{"prunedOn":"2030-02-01"}')).toEqual({
+      theme: 'system',
+      motion: 'system',
+      prunedOn: '2030-02-01',
+    })
+    expect(readSettings('{"prunedOn":"1.2.2030"}')).toEqual({ theme: 'system', motion: 'system' })
+  })
+})
+
 describe('the profile on screen at close is kept with the machine', () => {
   it('reads it, and leaves out one that is not text', () => {
     expect(readSettings('{"onScreen":"p2"}')).toEqual({ theme: 'system', motion: 'system', onScreen: 'p2' })

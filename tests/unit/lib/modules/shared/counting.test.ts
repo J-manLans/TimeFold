@@ -53,6 +53,7 @@ function record(entries: Entry[], openingMinutes = 0, flexDays: string[] = []): 
     entries,
     reasons: { list: [...FIRST_REASONS], forgotten: [], written: [] },
     tax: { ...FIRST_TAX },
+    autoPrune: true,
   }
 }
 
@@ -213,6 +214,7 @@ function workRecord(entries: Entry[], janitor: Profile = JANITOR, others: Profil
     entries,
     reasons: { list: [...FIRST_REASONS], forgotten: [], written: [] },
     tax: { ...FIRST_TAX },
+    autoPrune: true,
   }
 }
 
