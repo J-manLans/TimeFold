@@ -1,7 +1,17 @@
 import { invoke } from '@tauri-apps/api/core'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { copyRecord, loadRecord, loadSettings, newestCopy, saveRecord, saveSettings } from '$lib/modules/shared/storage'
-import { RECORD } from '$tests/helpers/records'
+import {
+  copyRecord,
+  copyRecordNow,
+  exportRecord,
+  loadRecord,
+  loadSettings,
+  newestCopy,
+  pickHandover,
+  saveRecord,
+  saveSettings,
+} from '$lib/modules/shared/storage'
+import { at, RECORD } from '$tests/helpers/records'
 
 // === Stand-ins ===
 
@@ -111,5 +121,44 @@ describe('saving the settings sends them as JSON', () => {
     const sent = rust.mock.calls[0][1] as { json: string }
     expect(rust.mock.calls[0][0]).toBe('save_settings')
     expect(JSON.parse(sent.json)).toEqual({ theme: 'dark', motion: 'on' })
+  })
+})
+
+describe('the export hands the Rust half the file and its name', () => {
+  it('sends the record with the time it was made, named by the day and time, and says whether it was saved', async () => {
+    rust.mockResolvedValue(true)
+
+    expect(await exportRecord(RECORD, new Date(2026, 11, 7, 16, 42))).toBe(true)
+
+    const sent = rust.mock.calls[0][1] as { json: string; name: string }
+    expect(rust.mock.calls[0][0]).toBe('export_record')
+    expect(sent.name).toBe('TimeFold 2026-12-07 16.42.json')
+    expect(JSON.parse(sent.json)).toEqual({ ...RECORD, exported: at('2026-12-07', '16:42') })
+  })
+})
+
+describe('a handover file picked is read as a record', () => {
+  it('gives null when the dialog is cancelled', async () => {
+    rust.mockResolvedValue(null)
+
+    expect(await pickHandover()).toBeNull()
+    expect(rust).toHaveBeenCalledWith('pick_handover')
+  })
+
+  it('gives the record, or the problem with the file', async () => {
+    rust.mockResolvedValueOnce(JSON.stringify(RECORD)).mockResolvedValueOnce('{"cows": 256}')
+
+    expect(await pickHandover()).toEqual({ ok: true, record: RECORD })
+    expect(await pickHandover()).toEqual({ ok: false, problem: { kind: 'not-a-record' } })
+  })
+})
+
+describe('the copy before an import is named by the local day and time', () => {
+  it('asks for record-2026-12-07_1642', async () => {
+    rust.mockResolvedValue(undefined)
+
+    await copyRecordNow(new Date(2026, 11, 7, 16, 42))
+
+    expect(rust).toHaveBeenCalledWith('copy_record_now', { stamp: '2026-12-07_1642' })
   })
 })

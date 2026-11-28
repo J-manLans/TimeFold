@@ -2,6 +2,7 @@ mod disk;
 
 use std::path::PathBuf;
 use tauri::{AppHandle, Manager};
+use tauri_plugin_dialog::DialogExt;
 
 /// The record's file name, in the app's data folder
 const RECORD_FILE: &str = "record.json";
@@ -16,12 +17,14 @@ const SETTINGS_FILE: &str = "settings.json";
 //                 Init
 // ======================================
 
-/// Builds the app: the opener plugin (the releases page in the browser), the log plugin in debug builds, the commands
-/// the interface may invoke, then the window from tauri.conf.json. Used once, by `main`, when the app starts.
+/// Builds the app: the opener plugin (the releases page in the browser), the dialog plugin (the handover's save and open
+/// dialogs), the log plugin in debug builds, the commands the interface may invoke, then the window from
+/// tauri.conf.json. Used once, by `main`, when the app starts.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(
@@ -36,7 +39,10 @@ pub fn run() {
             load_record,
             save_record,
             copy_record,
+            copy_record_now,
             newest_copy,
+            export_record,
+            pick_handover,
             load_settings,
             save_settings
         ])
@@ -78,6 +84,58 @@ fn copy_record(app: AppHandle, today: String) -> Result<(), String> {
     .map_err(|e| e.to_string())
 }
 
+/// Copies the record into the copies folder now, named by `stamp` (`YYYY-MM-DD_HHMM`, the machine's local day and time,
+/// given by the TypeScript half), whatever copies the day has. Invoked by `copyRecordNow` before an import replaces the
+/// record ("Handover between machines").
+#[tauri::command]
+fn copy_record_now(app: AppHandle, stamp: String) -> Result<(), String> {
+    let folder = data_folder(&app)?;
+    disk::copy_now(
+        &folder.join(RECORD_FILE),
+        &folder.join(COPIES_FOLDER),
+        &stamp,
+        KEEP_COPIES,
+    )
+    .map_err(|e| e.to_string())
+}
+
+/// Opens the system's save dialog in Downloads, suggesting `name`, and saves the handover file's text `json` safely
+/// where the owner chose. Returns whether it was saved; `false` when the dialog was cancelled. Invoked by `exportRecord`
+/// from "Exportera". Async, so the dialog waits off the window's own thread.
+#[tauri::command]
+async fn export_record(app: AppHandle, json: String, name: String) -> Result<bool, String> {
+    let mut dialog = app
+        .dialog()
+        .file()
+        .set_file_name(&name)
+        .add_filter("TimeFold", &["json"]);
+    if let Ok(downloads) = app.path().download_dir() {
+        dialog = dialog.set_directory(downloads);
+    }
+    let Some(chosen) = dialog.blocking_save_file() else {
+        return Ok(false);
+    };
+    let path = chosen.into_path().map_err(|e| e.to_string())?;
+    disk::save_safely(&path, &json).map_err(|e| e.to_string())?;
+    Ok(true)
+}
+
+/// Opens the system's open dialog, showing `.json` files, and reads the file chosen as text, or `None` when the dialog
+/// was cancelled. Invoked by `pickHandover` from "Importera". Async, so the dialog waits off the window's own thread.
+#[tauri::command]
+async fn pick_handover(app: AppHandle) -> Result<Option<String>, String> {
+    let Some(chosen) = app
+        .dialog()
+        .file()
+        .add_filter("TimeFold", &["json"])
+        .blocking_pick_file()
+    else {
+        return Ok(None);
+    };
+    let path = chosen.into_path().map_err(|e| e.to_string())?;
+    disk::read_text(&path).map_err(|e| e.to_string())
+}
+
 /// The newest daily copy as its day (`YYYY-MM-DD`, from its name) and its text, or `None` when there is none.
 /// Invoked by `newestCopy` when the record cannot be read.
 #[tauri::command]
@@ -90,12 +148,7 @@ fn newest_copy(app: AppHandle) -> Result<Option<(String, String)>, String> {
     else {
         return Ok(None);
     };
-    // record-2026-11-16.json → 2026-11-16
-    let stem = newest.file_stem().unwrap_or_default().to_string_lossy();
-    let day = stem
-        .get(stem.len().saturating_sub(10)..)
-        .unwrap_or_default()
-        .to_string();
+    let day = disk::copy_day(&newest);
     let text = disk::read_text(&newest).map_err(|e| e.to_string())?;
     Ok(text.map(|text| (day, text)))
 }

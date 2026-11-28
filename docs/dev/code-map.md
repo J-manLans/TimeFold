@@ -44,9 +44,10 @@ holds what several test files share, such as a sound record and `RUNS`, how many
 
 ## The Rust half: `src-tauri/`
 
-- `src/lib.rs`: builds the app and holds the commands the interface invokes; `src/disk.rs`: the file work (reading, the
-  safe save, the daily copies), with no Tauri in it. The record, its `copies/` folder and `settings.json` live in the
-  app's data folder, named by the identifier.
+- `src/lib.rs`: builds the app and holds the commands the interface invokes, the handover's save and open dialogs among
+  them; `src/disk.rs`: the file work (reading, the safe save, the daily copies and the copy before an import), with no
+  Tauri in it. The record, its `copies/` folder and `settings.json` live in the app's data folder, named by the
+  identifier.
 - `tauri.conf.json`: the app's name, identifier and window; `tauri.dev.conf.json`: dev's own identifier;
   `capabilities/`: what the interface may ask of the Rust half and its plugins.
 - `icons/`: made from `icons/icon.svg`, the only one drawn by hand, with `npx tauri icon src-tauri/icons/icon.svg`.
