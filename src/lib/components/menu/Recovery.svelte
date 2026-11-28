@@ -3,11 +3,24 @@
   panel locked open: what happened, what is offered, the choices and a quiet note, centred. A broken file with a copy
   offers "Använd kopian", the dashboard showing the copy meanwhile; one without a copy offers "Starta nytt", the
   onboarding from its balance; a newer record offers "Hämta senaste", which opens the releases page and closes the app.
-  "Importera" is greyed out until Handover. "Använd kopian" saves the copy, and the panel closes as the menu closes.
+  "Importera" reads a handover file in place of the broken record ("Handover between machines"); it, like "Använd
+  kopian", saves, and the panel closes as the menu closes.
 -->
 <script lang="ts" module>
+  import { getCurrentWindow } from '@tauri-apps/api/window'
+  import { openUrl } from '@tauri-apps/plugin-opener'
+
   /** The repo's releases page, where every version's installers are */
   const RELEASES = 'https://github.com/J-manLans/TimeFold/releases'
+
+  /**
+   * "Hämta senaste": the releases page opened and the app closed, so the installer can replace it. Used here and by the
+   * import's popup for a file of a newer version
+   */
+  export async function fetchLatest(): Promise<void> {
+    await openUrl(RELEASES)
+    await getCurrentWindow().close()
+  }
 
   const COPY = {
     title: 'Programmet kunde ej startas.',
@@ -26,19 +39,18 @@
     note: 'Den skadade filen ersätts när du är klar.',
   }
 
-  const NEWER = {
+  /** A file of a newer version, at start-up or at import: the same words and button in both ("Handover between machines") */
+  export const NEWER = {
     title: 'Din fil kommer från en nyare version.',
     line: 'Den här versionen av TimeFold kan inte öppna den. Hämta den senaste versionen och starta appen igen.',
     main: 'Hämta senaste',
     importable: false,
-    note: 'Appen stängs när du klickar på knappen, så att du kan installera om.',
+    note: 'Appen stängs när du klickar på ”HÄMTA SENASTE”, så att du kan installera om.',
   }
 </script>
 
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { getCurrentWindow } from '@tauri-apps/api/window'
-  import { openUrl } from '@tauri-apps/plugin-opener'
   import { app } from '$lib/app.svelte'
   import { dayInWords } from '$lib/modules/shared/dates'
   import ChoiceButton from '$lib/components/shared/ChoiceButton.svelte'
@@ -72,13 +84,22 @@
       return
     }
     if (app.recovery === 'newer') {
-      await openUrl(RELEASES)
-      await getCurrentWindow().close()
+      await fetchLatest()
       return
     }
     // "Använd kopian": a repair, not a welcome. The copy is saved and the panel closes as the menu closes, the screen
     // ready once it has folded
     await app.useCopy()
+    app.stepPanel({ folded: true })
+    setTimeout(() => app.unlock(), time('--speed-ui'))
+  }
+
+  /**
+   * "Importera": a handover file replaces the broken record at once, and the panel closes as the menu closes, as for
+   * the copy: a repair, not a welcome. Used by the button
+   */
+  async function importFile(): Promise<void> {
+    if (!(await app.startImport())) return
     app.stepPanel({ folded: true })
     setTimeout(() => app.unlock(), time('--speed-ui'))
   }
@@ -98,8 +119,7 @@
   <div class="choices">
     <ChoiceButton label={words.main} onclick={choose} bind:this={main} />
     {#if words.importable}
-      <!-- TODO: Importera works in Handover; until then greyed out, its tip still showing -->
-      <ChoiceButton label="Importera" greyed tip="från fil" />
+      <ChoiceButton label="Importera" tip="från fil" onclick={importFile} />
     {/if}
   </div>
   <p class="note">{words.note}</p>

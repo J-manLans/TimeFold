@@ -3,8 +3,9 @@
   both ("One start/stop button and a profile list"). While the profile on screen runs, a ring in its neon
   surrounds the start button; while another profile runs, the tip over the start button says what pressing it will
   stop ("stoppar Utveckling"), edged in that profile's neon. The profile button opens the profile popup; its letter
-  wears where the profile stands, its neon past its line and its base before it. Export and import are greyed out
-  until Handover.
+  wears where the profile stands, its neon past its line and its base before it. "Exportera" saves a handover file
+  through the save dialog and reads "Exporterad" for a moment; "Importera" picks one and asks before it replaces
+  anything ("Handover between machines"). Both are greyed out while any job runs.
 -->
 <script lang="ts">
   import { app } from '$lib/app.svelte'
@@ -21,10 +22,21 @@
     app.running !== null && !mine ? app.record?.profiles.find((p) => p.id === app.running?.profile) : undefined,
   )
   let start: HTMLButtonElement | undefined = $state()
+  /** Whether "Exportera" reads "Exporterad", for a moment after a file is saved */
+  let exported = $state(false)
+  let exportedTimer: ReturnType<typeof setTimeout> | undefined
   let point = $state<{ x: number; y: number } | null>(null)
   let focused = $state(false)
 
   // === Helpers ===
+
+  /** "Exportera": once the file is saved, the button reads "Exporterad" for a moment; a cancelled dialog shows nothing */
+  async function exportFile(): Promise<void> {
+    if (!(await app.exportNow())) return
+    exported = true
+    clearTimeout(exportedTimer)
+    exportedTimer = setTimeout(() => (exported = false), 2000) // how long "Exporterad" stays
+  }
 
   /** The tip follows the pointer over the start button, but not a finger */
   function follow(event: PointerEvent): void {
@@ -55,9 +67,13 @@
   />
 
   <div class="pair">
-    <!-- TODO: export and import work in Handover; until then greyed out -->
-    <button class="plastic" type="button" disabled>Exportera</button>
-    <button class="plastic" type="button" disabled>Importera</button>
+    <!-- The pair's grid holds each button's width, so "Exporterad" swaps in at once with nothing moving -->
+    <button class="plastic" type="button" disabled={app.running !== null} onclick={exportFile}>
+      {exported ? 'Exporterad' : 'Exportera'}
+    </button>
+    <button class="plastic" type="button" disabled={app.running !== null} onclick={() => app.startImport()}>
+      Importera
+    </button>
   </div>
 
   <button class="profile plastic" type="button" aria-label="Byt profil" onclick={() => (app.profilesOpen = true)}>

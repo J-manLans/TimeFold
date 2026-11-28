@@ -1,7 +1,7 @@
 <!--
   The onboarding ("A first install starts fresh or imports"), in the menu's panel locked open: one centred prompt at a
-  time, the one leaving fading out before the next fades in. First "Starta nytt" and "Importera", the latter greyed out until Handover with its
-  tip, "från fil", and under them, when the app opens the onboarding in Stilla, a note with the motion switch ("Motion
+  time, the one leaving fading out before the next fades in. First "Starta nytt" and "Importera", which reads a handover file and asks nothing
+  more, with its tip, "från fil", and under them, when the app opens the onboarding in Stilla, a note with the motion switch ("Motion
   can be switched off in the app"); once its switch is clicked, the sentence gives way to the switch's label, as in
   the menu; then "Nuvarande flextimmar?" and "Profilnamn?", typed with no field, only the caret. The balance
   takes only a duration's shape and wears where it stands; the dashboard counts to it on Enter. The name is typed in
@@ -93,6 +93,18 @@
   async function finish(entered: string): Promise<void> {
     void show(null)
     await app.finishStart(entered)
+    ending()
+  }
+
+  /** "Importera": a handover file becomes the record, and the same ending plays. Used by the button */
+  async function importFile(): Promise<void> {
+    if (!(await app.startImport())) return
+    void show(null)
+    ending()
+  }
+
+  /** The ending's steps, timed from now. Used once the record is saved, by a fresh start or an import */
+  function ending(): void {
     const fade = time('--speed-ui')
     const gone = time('--onboarding-sweep') + time('--onboarding-sweep-fade')
     const sweepAt = fade + time('--onboarding-frost-in') + fade + time('--onboarding-sweep-delay')
@@ -118,8 +130,7 @@
 <div class="onboarding">
   <div class="step choices" class:on={step === 'choice'} inert={step !== 'choice'}>
     <ChoiceButton label="Starta nytt" onclick={() => show('balance')} bind:this={fresh} />
-    <!-- TODO: Importera works in Handover; until then greyed out, its tip still showing -->
-    <ChoiceButton label="Importera" greyed tip="från fil" />
+    <ChoiceButton label="Importera" tip="från fil" onclick={importFile} />
     {#if stillAtStart}
       <div class="note">
         <MotionButton label={clicked} onswitch={() => (clicked = true)} />

@@ -42,12 +42,12 @@ their figures from outside; the record moving between the work and home machines
 a note), with "Exporterad" on the export button tuned there; the checkbox for the automatic prune in the menu's Tid tab,
 drawn there; the Om tab, drawn in the prototype.
 
-1. Export and import of the record, asking before it replaces anything: what the file adds and what only this machine
-   has, and the clashes between them, compared by content from the later opening day, each row ticked to keep, a copy
-   saved before replacing; a newer file shares the start-up's words, its note naming ”HÄMTA SENASTE”, which the
-   start-up's own note in the app takes too.
+1. `[written]` `[tests]` Export and import of the record, asking before it replaces anything: what the file adds and
+   what only this machine has, and the clashes between them, compared by content from the later opening day, each row
+   ticked to keep, a copy saved before replacing; a newer file shares the start-up's words, its note naming ”HÄMTA
+   SENASTE”, which the start-up's own note in the app takes too.
 2. `[written]` `[tests]` Random ids for new entries and profiles.
-3. The onboarding's "Importera": it reads a handover file and asks nothing more.
+3. `[written]` The onboarding's "Importera": it reads a handover file and asks nothing more.
 4. `[written]` `[tests]` The automatic prune, on by default, one month per start at most, never within three years of
    the newest entry.
 5. The menu's Om tab: the app's version, read from the app, and its one line.
