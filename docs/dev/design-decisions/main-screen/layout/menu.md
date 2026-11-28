@@ -5,11 +5,11 @@ cited by its title.
 
 ## The menu has tabs, with every value locked behind "Ändra" (2026-11-17)
 
-**Decision:** the menu has two tabs across its top: **Profiler** and **Tid**. Profiler is selected when the menu opens,
-and one tab's content shows at a time; switching fades from one to the next. The head ("Meny", the theme and motion
-buttons, and the × the menu button became) sits close on the tabs, and both stay put: only the tab's content scrolls, up
-to the tabs' line, so nothing passes under the × and the tabs are always in reach. Beside the "Meny" heading sits the
-theme button ("A light or dark theme, following the system").
+**Decision:** the menu has three tabs across its top: **Profiler**, **Tid** and **Om** ("The Om tab shows the version").
+Profiler is selected when the menu opens, and one tab's content shows at a time; switching fades from one to the next.
+The head ("Meny", the theme and motion buttons, and the × the menu button became) sits close on the tabs, and both stay
+put: only the tab's content scrolls, up to the tabs' line, so nothing passes under the × and the tabs are always in
+reach. Beside the "Meny" heading sits the theme button ("A light or dark theme, following the system").
 
 - **Profiler:** first, one row of the settings for every profile, set apart from the profiles by a line: "Efter skatt",
   a checkbox drawn as the app's own, so every engine shows it alike (checked, the neon of the profile on screen with a
@@ -22,13 +22,15 @@ theme button ("A light or dark theme, following the system").
   "Ny profil" is under the rows, a button that turns into the name field in its own place, as "Ändra" does; Enter makes
   the profile and unfolds its row, its colours by the largest gap, and Esc or a click outside turns the field back into
   the button. Under it, "Arkiverade" folds the archived profiles away.
-- **Tid:** "Heltid", full time, entered as a week and shown with the day it gives after it in the muted colour ("38h
-  15min / vecka", then "7h 39min / dag"), with no divider, so "|" in the menu only ever means a split; "Fördelning", the
-  slider that splits the week between janitor's expected hours and the ceiling, in quarter hours, with the week's
-  numbers as its value ("30h | 8h 15min"), following the slider as it moves, and no day, since Heltid shows it; and
-  "Flexledig", labelled as they are, the calendar where flex days are marked ("A flex day can be marked ahead, and the
-  screen counts it at once"). Nothing else: the tab says what each value means by its numbers. The reasons an edit can
-  be given are kept in the edit's own list, not in the menu ("Every edit carries a reason").
+- **Tid:** first, set apart by a line as Profiler's settings for every profile are, "Historik" with "Rensa äldre än tre
+  år automatiskt", a checkbox drawn as "Efter skatt" is, on by default and with no "Ändra" ("Old history is pruned past
+  three years"); then "Heltid", full time, entered as a week and shown with the day it gives after it in the muted
+  colour ("38h 15min / vecka", then "7h 39min / dag"), with no divider, so "|" in the menu only ever means a split;
+  "Fördelning", the slider that splits the week between janitor's expected hours and the ceiling, in quarter hours, with
+  the week's numbers as its value ("30h | 8h 15min"), following the slider as it moves, and no day, since Heltid shows
+  it; and "Flexledig", labelled as they are, the calendar where flex days are marked ("A flex day can be marked ahead,
+  and the screen counts it at once"). Nothing else: the tab says what each value means by its numbers. The reasons an
+  edit can be given are kept in the edit's own list, not in the menu ("Every edit carries a reason").
 
 Every value is locked: its label, then its text, with "Ändra" under the text. "Ändra" turns into the value's field in
 its own place, and the text above stays as it was, so the old value reads while the new one is typed; the text changes
@@ -81,3 +83,22 @@ one pushes the others down, and one is always open anyway. One long menu to scro
 right; the colour ring ties every profile to its figures instead.
 
 **Revisit if:** the menu needs more than three or four sections.
+
+## The Om tab shows the version (2026-11-28)
+
+**Built by:** Handover.
+
+**Decision:** the menu's third tab, **Om**, holds the app's version, "TimeFold 0.5.0", read from the app itself so it is
+never typed by hand, and under it one line: "Klicka in, klicka ut. Resten räknar TimeFold." Nothing else: no about or
+help pages. It is built as the other tabs are, with their fade and their sizes.
+
+**Why:** the version is wanted now and then, as after an update or when a fault is reported; a tab is built from what
+the menu already has, with no new button or popup, and is where the updater ("Reports") can say a new version is out.
+The line says what the app is for in the owner's tone: friendly, neither stiff nor cheeky.
+
+**Rejected:** an info button with a popup on the controls side: a new button and popup to build for something looked at
+now and then, and a place for the updater to fit into. A circled "i" in the corner of "Starta jobb": a second target on
+the button that must never be misclicked, and a button inside a button. "Om" and "Hjälp" pages: nothing to write in
+them; how the app works would be long and soon out of date.
+
+**Revisit if:** the app gets something to say beyond its version, such as a changelog with the updater.

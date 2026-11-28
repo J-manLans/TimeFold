@@ -51,7 +51,7 @@ title.
 - One user, offline, on the owner's machines
 - Handover between machines
 - The app is in Swedish
-- Old history is pruned on request
+- Old history is pruned past three years
 - A plain window app
 - What the app does
 
@@ -164,7 +164,7 @@ title.
 - [A narrow window stacks the dashboard over the controls](main-screen/layout/narrow.md)
 - [The app is zoomed as a whole](main-screen/layout/narrow.md)
 - [The menu has tabs, with every value locked behind "Ändra"](main-screen/layout/menu.md)
-- [An info button shows the version](main-screen/layout/screen.md)
+- [The Om tab shows the version](main-screen/layout/menu.md)
 
 **Look (`main-screen/look/`)**
 
