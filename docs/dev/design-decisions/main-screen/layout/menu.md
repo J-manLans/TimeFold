@@ -86,8 +86,6 @@ right; the colour ring ties every profile to its figures instead.
 
 ## The Om tab shows the version (2026-11-28)
 
-**Built by:** Handover.
-
 **Decision:** the menu's third tab, **Om**, holds the app's version, "TimeFold 0.5.0", read from the app itself so it is
 never typed by hand, and under it one line: "Klicka in, klicka ut. Resten räknar TimeFold." Nothing else: no about or
 help pages. It is built as the other tabs are, with their fade and their sizes.

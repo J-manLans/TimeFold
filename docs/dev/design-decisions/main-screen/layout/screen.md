@@ -5,8 +5,6 @@ cited by its title.
 
 ## The main screen has a controls side and a dashboard (2026-11-14)
 
-**Built by:** Handover, for export and import.
-
 **Decision:** the main screen has two sides, the controls side on the left and the dashboard on the right, split by a
 thin line. The left side holds the controls and stays still: the start/stop button ("One start/stop button and a profile
 list"), "Exportera" and "Importera" side by side under it, together as wide as it, greyed out while any profile runs;
@@ -91,22 +89,3 @@ tried in the prototype, and the owner preferred the line. A retro terminal look 
 wants the direction, not the costume.
 
 **Revisit if:** the frosted blur is slow on WebKitGTK (then the panel is more opaque, without blur).
-
-**Cases:**
-
-- One profile: the profile button opens a popup of "Skapa ny profil" alone; pressed, the menu opens on Profiler with the
-  name field open. Three profiles: a popup of the three, centred on the left side.
-- Two profiles, one archived: the profile button opens "Skapa ny profil" alone.
-- Menu open: the figures are still in view, and a profile's new colour shows on them at once.
-- Menu open, "Visa alla" pressed: the popup opens over it; Esc closes the popup and the menu is still open; Esc again
-  closes the menu.
-- No entry yet: "Inga poster ännu" centred in five rows' room, "Visa alla" greyed out. Two entries: the same room, "Visa
-  alla" where it always is.
-- "Visa alla" with entries from September to November: "november 2026" above November's rows, then "oktober 2026", then
-  "september 2026"; the recent list has no month line.
-- A flex day with nothing worked: not in "Visa alla".
-- A stop with the balance profile on screen: the new row lights grey and fades.
-- An entry from Tuesday 21:30 to Wednesday 07:00: its row reads "tis 17", "21:30–07:00" with a small "+1", and the
-  letter in its profile's base colour.
-- Janitor work running since 11:00: both lists head with a row "11:00", "--:--", in janitor work's neon; the recent list
-  shows it and the four newest stopped.

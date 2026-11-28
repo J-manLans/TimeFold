@@ -19,10 +19,7 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 5: Handover:
-
-1. Export and import of the record, from **Settle first**: the import's popup, its three lists, ticks and clashes, and
-   "Exporterad" on the export button, drawn in the prototype, then built.
+Phase 6: Reports, from its **Settle first**.
 
 ## The phases
 
@@ -32,27 +29,6 @@ report, and last what carries over to the owner's next project. The owner switch
 keeps the Excel file as a backup until the app is finished ("A first install starts fresh or imports", in
 `design-decisions/`). Every phase starts its code from the owner's cases ("Tests come first, from the owner's rules"),
 and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
-
-### Phase 5: Handover
-
-**Produces:** the looks the screens share, each written once; the flex bar and the ceiling wheel as parts that take
-their figures from outside; the record moving between the work and home machines; old history pruned on its own.
-
-**Settle first:** the import's popup ("Handover between machines"), drawn in the prototype (its import button only shows
-a note), with "Exporterad" on the export button tuned there; the checkbox for the automatic prune in the menu's Tid tab,
-drawn there; the Om tab, drawn in the prototype.
-
-1. `[written]` `[tests]` Export and import of the record, asking before it replaces anything: what the file adds and
-   what only this machine has, and the clashes between them, compared by content from the later opening day, each row
-   ticked to keep, a copy saved before replacing; a newer file shares the start-up's words, its note naming ”HÄMTA
-   SENASTE”, which the start-up's own note in the app takes too.
-2. `[written]` `[tests]` Random ids for new entries and profiles.
-3. `[written]` The onboarding's "Importera": it reads a handover file and asks nothing more.
-4. `[written]` `[tests]` The automatic prune, on by default, one month per start at most, never within three years of
-   the newest entry.
-5. `[written]` The menu's Om tab: the app's version, read from the app, and its one line.
-
-**Done when:** a week worked on both machines, handed over each day, matches on both.
 
 ### Phase 6: Reports
 
@@ -103,6 +79,10 @@ owner has read it through and knows what each part is for, and the prompt reads 
 - **Phase 4: Profiles.** Every kind of work counted apart: profiles made, archived and deleted, each with its colours
   and pay; the menu with Profiler and Tid, every value behind "Ändra" changing from a date; each month of the ceiling on
   its own with its trend beside the estimate; the reason list that learns; pruning on request. Released as `v0.4.0`.
+- **Phase 5: Handover.** The record carried between the two machines: export to a file, and an import that lists what
+  the file adds, what only this machine has and the clashes, each picked to keep; random ids; old history pruned on its
+  own; the Om tab; the looks the screens share, each written once, and the figures as parts. Closed before its week on
+  both machines, which the owner runs after the release. Released as `v0.5.0`.
 
 ## Not on this roadmap
 

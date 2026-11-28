@@ -5,8 +5,6 @@ follows the template in `../README.md`, and is cited by its title.
 
 ## A first install starts fresh or imports (2026-11-14)
 
-**Built by:** Handover, for importing.
-
 **Decision:** an app with no data asks once how to start, in the menu's panel ("The main screen has a controls side and
 a dashboard") grown open over the controls side in a locked stage: no ×, and no click outside or Esc closes it. While
 the prompts show, the panel is solid, in the frost's tint made opaque. The dashboard stays sharp beside it, empty at
@@ -75,28 +73,7 @@ seen every day. "Importera från min andra dator": long, and tied to a machine.
 
 **Revisit if:** the boss or payroll asks for days from before the app.
 
-**Cases:**
-
-- First install on Monday, Excel balance +12:30 at Friday's close: the balance starts at +12:30; 7 h worked on Monday
-  makes it +13:30.
-- `-3:00` typed: the number in the base colour, the bar to the left, the name and then the letter in the base colour.
-  `12:30` with no sign: all in the neon.
-- `12:30` typed: "12h 30min" under it. `5`: "5min". `-105:00`: "−105h".
-- `12:` and Enter: nothing happens; the caret waits. A letter typed into the balance: it does not appear. Enter on an
-  empty name: nothing happens.
-- Esc on the name: back to the balance, `-3:00` still there; Esc there: back to the two buttons.
-- `-3:00` and Enter: the dashboard counts to −3:00 as at a stop; Esc back to the two buttons: it counts back to 0.
-- The pointer on "Importera": the tip says "från fil".
-- The name entered: the text fades, the panel turns to frost with the buttons blurred behind it, shrinks into the menu
-  button, the light sweeps across the buttons, and the letter fades in as the light leaves; nothing can be pressed until
-  it has.
-- Stilla ("Motion can be switched off in the app"): no light sweep; the letter follows the panel's closing.
-- Second machine, first start: "Importera" brings the whole record, opening figures and profile colours included, and
-  asks nothing more.
-
 ## A record that cannot be read offers the newest copy (2026-11-17)
-
-**Built by:** Handover, for importing.
 
 **Decision:** when the record cannot be read at start ("The record is one JSON file"), the app opens on the menu's panel
 locked over the controls side, as at the first start ("A first install starts fresh or imports"), solid, with no way
@@ -144,14 +121,3 @@ simpler. "Importera" after "Hämta senaste": the updated app reads the file itse
 note says it will close, and the browser opens anyway.
 
 **Revisit if:** a broken file turns out to be common, which would point at a cause worth fixing instead.
-
-**Cases:**
-
-- `record.json` edited by hand into invalid JSON, a copy from Tuesday 17 November: the dashboard shows Tuesday's copy
-  under "KOPIA · TIS 17 NOV", breathing into the neon if the copy's balance is in plus, the base if not; "Använd kopian"
-  saves it and the app opens on it.
-- The same in a narrow window: the words say "Dashboarden ovanför".
-- The same, the app closed instead: the broken file is unchanged at the next start.
-- A broken file and no copies: the words say it happened early; "Starta nytt" runs the onboarding from its balance.
-- A record of a newer version: "Hämta senaste" opens the releases page and closes the app; no copy is offered, the
-  dashboard is empty, and the next start shows the same screen until the app is updated.
