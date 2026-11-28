@@ -247,12 +247,12 @@ export function toTimestamp(now: Date): Timestamp {
 }
 
 /**
- * The next free entry id after the highest `eN` among the entries. Used for every new entry, clicked or written by
- * hand: e1 and e2 give e3
+ * A new id, random, so two machines never hand out the same one and an import can keep this machine's entries and
+ * profiles beside the file's ("The record is one JSON file"); ids made before, such as e41 or p2, keep their form. Used
+ * for every new entry, clicked, split or written by hand, and every new profile: 3f2a9c1e-…
  */
-export function nextId(entries: Entry[]): string {
-  const highest = Math.max(0, ...entries.map((e) => Number(/^e(\d+)$/.exec(e.id)?.[1] ?? 0)))
-  return `e${highest + 1}`
+export function newId(): string {
+  return crypto.randomUUID()
 }
 
 // ======================================

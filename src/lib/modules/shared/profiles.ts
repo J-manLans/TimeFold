@@ -4,7 +4,7 @@
  */
 
 import { baseColour, largestGapHue, stripOfHue } from '$lib/modules/shared/colours'
-import type { Profile, TimeRecord } from '$lib/modules/shared/record'
+import { newId, type Profile, type TimeRecord } from '$lib/modules/shared/record'
 
 // ======================================
 //                 API
@@ -54,7 +54,7 @@ export function addProfile(
 ): { record: TimeRecord; id: string } | { refusal: NameRefusal } {
   const refusal = nameRefusal(record, name)
   if (refusal !== null) return { refusal }
-  const id = nextProfileId(record.profiles)
+  const id = newId()
   const hue = largestGapHue(
     record.profiles.map((p) => p.hue),
     random,
@@ -133,9 +133,3 @@ export function openingProfile(record: TimeRecord, kept?: string): string {
 // ======================================
 //               Helpers
 // ======================================
-
-/** The next free profile id after the highest `pN`. Used by `addProfile`: p1 and p2 give p3 */
-function nextProfileId(profiles: Profile[]): string {
-  const highest = Math.max(0, ...profiles.map((p) => Number(/^p(\d+)$/.exec(p.id)?.[1] ?? 0)))
-  return `p${highest + 1}`
-}

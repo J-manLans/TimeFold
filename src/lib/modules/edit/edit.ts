@@ -17,7 +17,7 @@ import {
   type View,
 } from '$lib/modules/edit/line'
 import { timeOfDay } from '$lib/modules/shared/counting'
-import { nextId, toTimestamp, type Entry, type Made, type Profile, type TimeRecord } from '$lib/modules/shared/record'
+import { newId, toTimestamp, type Entry, type Made, type Profile, type TimeRecord } from '$lib/modules/shared/record'
 
 // ======================================
 //                 API
@@ -92,7 +92,6 @@ export function saveLine(record: TimeRecord, line: LineState, reason: string): T
   const parts = resultParts(line)
   const shares = breakShares(line)
   const added: Entry[] = []
-  const newId = (): string => nextId([...record.entries, ...added])
 
   parts.forEach((part, i) => {
     added.push({

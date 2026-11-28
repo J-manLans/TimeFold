@@ -8,7 +8,7 @@
 import { localDay, timeOfDay } from '$lib/modules/shared/counting'
 import { dayInWords } from '$lib/modules/shared/dates'
 import { durationText } from '$lib/modules/shared/timeInput'
-import { nextId, toTimestamp, type Entry, type Timestamp, type TimeRecord, type Day } from '$lib/modules/shared/record'
+import { newId, toTimestamp, type Entry, type Timestamp, type TimeRecord, type Day } from '$lib/modules/shared/record'
 
 // ======================================
 //                 API
@@ -54,7 +54,7 @@ export function press(record: TimeRecord, profileId: string, now: Date): { recor
     return { record: { ...record, entries }, click }
   }
   const started: Entry = {
-    id: nextId(record.entries),
+    id: newId(),
     profile: profileId,
     start: at,
     stop: null,
