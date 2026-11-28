@@ -2,19 +2,34 @@
 
 What leaves the app for the boss. Each decision follows the template in `README.md`, and is cited by its title.
 
-## The report is a PDF (2026-11-14)
+## The report is a PDF (2026-11-28)
 
 **Built by:** Reports.
 
-**Decision:** the report the owner sends to the boss is a PDF file.
+**Decision:** the report the owner sends to the boss is a PDF file. It is a part of the interface, built in Svelte and
+CSS and laid out for paper (`@page` for A4 and its margins, `@media print` for what shows), drawn with the same flex bar
+and ceiling wheel as the screen. The app shows it to the webview and calls `window.print()`; the system's print dialog
+opens, where the owner saves it as PDF and checks the dialog's boxes (paper, orientation, margins, headers, background
+graphics) by eye in its preview. The CSS asks for A4 portrait and keeps colours (`print-color-adjust: exact`).
 
 **Why:** it is sent as it is and looks the same wherever it is opened, and it can carry the flex bar and ceiling wheel
-figures that make a month readable at a glance.
+figures that make a month readable at a glance. Printing through the webview keeps the report's layout in CSS, where
+every screen's is, drawn and tuned in the prototype first, and needs no Rust and no library. The dialog's boxes outrank
+the CSS, but the owner makes the report and sees its preview, so a box left wrong is seen and put right.
+`window.print()` was tried in the dev app on Linux: the dialog opened and saved a PDF. On Windows the webview is
+Chromium, where printing is the common path.
 
 **Rejected:** a spreadsheet (CSV or Excel): no figures, and easy to change by mistake. Text pasted into an email: no
-figures, and its layout depends on the mail program.
+figures, and its layout depends on the mail program. The PDF drawn in TypeScript with jsPDF and svg2pdf.js: the same on
+both machines and testable, but the layout would live twice, in the prototype's CSS and as coordinates in code, page
+breaks and wrapping placed by hand, and the figures redrawn with their colours filled in. Typst as a Rust library: a
+large dependency, and the report written in its own language on the Rust side, where no layout lives. The page turned
+into an image (html2canvas): blurred text that cannot be selected.
 
-**Revisit if:** the boss or payroll needs the hours in a form they can calculate with.
+**Revisit if:** the boss or payroll needs the hours in a form they can calculate with; or the print dialog proves a
+nuisance month after month: then the webview's own print-to-PDF from Rust (WebView2's `PrintToPdf` on Windows, a
+WebKitGTK print operation on Linux, about a hundred lines) saves it with the dialog's settings fixed in code, through
+the save dialog, and the report itself is untouched.
 
 ## A report covers one month (2026-11-14)
 

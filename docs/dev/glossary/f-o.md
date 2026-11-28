@@ -29,7 +29,8 @@ quarter hours; janitor's expected hours and the ceiling divide it.
 day.
 
 **Handover.** Moving the record from one of the owner's machines to the other: export one file on the first, import it
-on the second, replacing everything there.
+on the second, which replaces the record there with the file and the rows and clashes the owner picks to keep ("Handover
+between machines", in `design-decisions/`).
 
 **Hue (a profile's).** Where the hue strip of the profile's colour picker sits; the base colour is it muted and the neon
 its opposite ("Each profile carries its colours", in `design-decisions/`).
