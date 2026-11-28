@@ -52,9 +52,12 @@ opening ("Old history is pruned past three years"), so months one side has prune
 the record comes out as the file has it. A row is an entry, a dated setting (pay, full time, the split), a flex day, a
 profile's name, or a profile only one side has. Two versions that cannot both stand in a record (entries that overlap,
 two values of one setting from one day, two names of one profile) are a clash, so an entry edited on both machines is
-kept in whichever version the owner picks. Ticking an entry of a profile only one side has ticks that profile too, and
-unticking the profile unticks its entries. The profiles' colours, the reason list, the archived mark and the tax follow
-the file, with no rows. A folded line says only how many rows its list holds.
+kept in whichever version the owner picks. A profile is the same on both machines by its id, or failing that by its
+name, since a name belongs to one profile, so a profile made on both under one name is one. Ticking an entry of a
+profile only one side has ticks that profile too, picking this machine's version of a clash ticks the profile it belongs
+to, and unticking the profile unticks its entries and gives its clashes back to the file. A name picked here that
+another profile in the result already carries stays the file's. The profiles' colours, the reason list, the archived
+mark and the tax follow the file, with no rows. A folded line says only how many rows its list holds.
 
 "Ersätt" saves the current record into `copies/` and then makes the record the file, minus the file's rows unticked,
 plus this machine's rows ticked and its versions picked; the rows kept from this machine get new ids. "Avbryt" changes
@@ -82,20 +85,6 @@ than the local data: asking every time is simpler and always checked.
 
 **Cases:**
 
-- The weekend at home: home imported work's file on Thursday 3 December; on Friday it worked 07:00–09:00, exported, and
-  work imported it. At work on Friday, Thursday's 30-minute break was deleted and Vaktmästare ran 10:00–12:00 and
-  12:30–15:00, not exported. At home Saturday 5 Utveckling 10:00–12:00, and Sunday 6 a new profile, Mjukvara,
-  13:00–17:00, exported. Imported at work on Monday: the file adds Saturday's entry, Mjukvara and Sunday's entry,
-  ticked; one clash, Thursday's entry with its break (picked) or without; this machine has Friday's two entries,
-  unticked, in the warning; Friday morning is on both and not listed. Picking "ingen paus · här" and ticking Friday's
-  two gives every hour of the week, and no break on Thursday.
-- The same file imported at home again: nothing listed, the calm question.
-- Unticking Mjukvara: Sunday's entry is unticked with it; ticking Sunday's entry again ticks Mjukvara.
-- An entry deleted here after the export comes back from the file: it is a row the file adds, and unticking it keeps it
-  deleted.
-- Work pruned its oldest month and exported; home has not pruned: the month is not listed, and home comes out pruned.
-- A profile made only here, one of its entries ticked: the profile is ticked and comes along.
-- Utveckling renamed here to "Utv": a clash of the two names, the file's picked.
 - A file that is not JSON, or not a record: refused with a plain message; the record is unchanged.
 - "Ersätt": `copies/` holds the record as it was just before.
 
