@@ -5,6 +5,7 @@
 
 import { invoke } from '@tauri-apps/api/core'
 import { localDay } from '$lib/modules/shared/counting'
+import { exportedText, exportName } from '$lib/modules/shared/handover'
 import { readRecord, type Day, type ReadResult, type TimeRecord } from '$lib/modules/shared/record'
 import { readSettings, type Settings } from '$lib/modules/menu/settings'
 
@@ -39,6 +40,37 @@ export async function saveRecord(record: TimeRecord): Promise<void> {
  */
 export async function copyRecord(now: Date = new Date()): Promise<void> {
   await invoke('copy_record', { today: localDay(now.getTime()) })
+}
+
+/**
+ * Copies the record into the copies folder now, whatever copies the day has, named by the local day and time. Used by
+ * the import before it replaces the record ("Handover between machines"): 16:42 on 7 December is
+ * record-2026-12-07_1642.
+ */
+export async function copyRecordNow(now: Date = new Date()): Promise<void> {
+  const two = (n: number): string => String(n).padStart(2, '0')
+  await invoke('copy_record_now', {
+    stamp: `${localDay(now.getTime())}_${two(now.getHours())}${two(now.getMinutes())}`,
+  })
+}
+
+/**
+ * Exports the record as a handover file through the system's save dialog, opening in Downloads with the day and time as
+ * its suggested name ("Handover between machines"). Used by "Exportera".
+ * @returns whether it was saved; false when the dialog was cancelled
+ */
+export async function exportRecord(record: TimeRecord, now: Date = new Date()): Promise<boolean> {
+  return invoke<boolean>('export_record', { json: exportedText(record, now), name: exportName(now) })
+}
+
+/**
+ * A handover file picked in the system's open dialog, read and checked as a record. Used by "Importera", on the main
+ * screen and at the first start.
+ * @returns null when the dialog was cancelled, otherwise the record or the problem with the file
+ */
+export async function pickHandover(): Promise<ReadResult | null> {
+  const text = await invoke<string | null>('pick_handover')
+  return text === null ? null : readRecord(text)
 }
 
 /** The newest daily copy that can be read: its day and its record */

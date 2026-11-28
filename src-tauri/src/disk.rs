@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 
 /// Saves `contents` to `path` so that a crash at any moment leaves either the old file or the new one whole, never a
 /// mix or an empty file. Writes a temporary file beside `path`, forces it onto the disk, then swaps it into place.
-/// Used by `save_record` for every save of the record, and later for an exported handover file.
+/// Used by `save_record` for every save of the record, and by `export_record` for a handover file.
 ///
 /// Returns an error if the folder cannot be written to; the old file is then left as it was.
 pub fn save_safely(path: &Path, contents: &str) -> io::Result<()> {
@@ -55,6 +55,32 @@ pub fn copy_once_a_day(path: &Path, folder: &Path, today: &str, keep: usize) -> 
         fs::remove_file(old)?;
     }
     Ok(())
+}
+
+/// Copies the file at `path` into `folder` as `<name>-<stamp>.<ext>` whatever copies are there, then deletes the oldest
+/// copies beyond `keep`. `stamp` is the day and time written `YYYY-MM-DD_HHMM`, given by the caller; the underscore
+/// sorts after the dot, so the copy counts as newer than the day's own. Used by `copy_record_now` before an import
+/// replaces the record ("Handover between machines"): `copies/record-2026-12-07_1642.json`.
+pub fn copy_now(path: &Path, folder: &Path, stamp: &str, keep: usize) -> io::Result<()> {
+    let Some(contents) = read_text(path)? else {
+        return Ok(());
+    };
+    let stem = path.file_stem().unwrap_or_default().to_string_lossy();
+    let ext = path.extension().unwrap_or_default().to_string_lossy();
+    fs::create_dir_all(folder)?;
+    fs::write(folder.join(format!("{stem}-{stamp}.{ext}")), &contents)?;
+    for old in list_copies(folder)?.iter().skip(keep) {
+        fs::remove_file(old)?;
+    }
+    Ok(())
+}
+
+/// The day a copy was made, `YYYY-MM-DD`, from its name: the ten characters after the record's name. Used by
+/// `newest_copy`: `record-2026-12-07_1642.json` is 2026-12-07.
+pub fn copy_day(copy: &Path) -> String {
+    let stem = copy.file_stem().unwrap_or_default().to_string_lossy();
+    let start = stem.find('-').map_or(0, |i| i + 1);
+    stem.get(start..start + 10).unwrap_or_default().to_string()
 }
 
 /// Lists the copies in `folder`, newest first. An empty list when the folder does not exist yet. Used by
@@ -224,6 +250,38 @@ mod tests {
         .unwrap();
 
         assert!(list_copies(&copies).unwrap().is_empty());
+    }
+
+    #[test]
+    fn an_import_copy_is_made_even_when_the_day_has_one_and_is_the_newest() {
+        let folder = tempdir().unwrap();
+        let record = folder.path().join("record.json");
+        let copies = folder.path().join("copies");
+        fs::write(&record, OLD).unwrap();
+        copy_once_a_day(&record, &copies, "2026-12-07", KEEP).unwrap();
+        fs::write(&record, NEW).unwrap();
+
+        copy_now(&record, &copies, "2026-12-07_1642", KEEP).unwrap();
+
+        let list = list_copies(&copies).unwrap();
+        assert_eq!(
+            names(&list),
+            ["record-2026-12-07_1642.json", "record-2026-12-07.json"]
+        );
+        assert_eq!(fs::read_to_string(&list[0]).unwrap(), NEW);
+        assert_eq!(copy_day(&list[0]), "2026-12-07");
+    }
+
+    #[test]
+    fn a_copy_names_its_day() {
+        assert_eq!(
+            copy_day(Path::new("copies/record-2026-11-16.json")),
+            "2026-11-16"
+        );
+        assert_eq!(
+            copy_day(Path::new("copies/record-2026-12-07_1642.json")),
+            "2026-12-07"
+        );
     }
 
     #[test]
