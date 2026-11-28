@@ -132,7 +132,7 @@ export function pick(comparison: Comparison, picks: Picks, clashId: string, mine
  * id, and the versions picked here. Never holds the file's time of export. Used by the import, after the copy is saved.
  */
 export function importRecord(here: TimeRecord, file: TimeRecord, picks: Picks): TimeRecord {
-  const result = structuredClone(file)
+  const result = plainCopy(file)
   delete result.exported
   const { adds, only, clashes, hereToFile } = sides(here, file)
   const dropped = new Set<string>()
@@ -208,6 +208,15 @@ interface Setting {
   profile: string | null
   from: Day
   value: number | Pay
+}
+
+/**
+ * A copy as plain data, however the record is held: the screen holds it behind Svelte's proxies, which structuredClone
+ * cannot copy, and a record is JSON by definition ("The record is one JSON file"). Used for the result and the profiles
+ * kept from this machine, so the result shares nothing with the records it was made from
+ */
+function plainCopy<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T
 }
 
 /** A row as the popup sees it, without what it does. Used by `compareRecords` */
@@ -337,7 +346,7 @@ function sides(
         }
         const id = fileIds.has(p.id) ? newId() : p.id
         map.set(p.id, id)
-        result.profiles.push({ ...structuredClone(p), id })
+        result.profiles.push({ ...plainCopy(p), id })
       },
     })
   }

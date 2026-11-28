@@ -156,6 +156,22 @@ describe('the weekend at home, imported at work on Monday', () => {
   })
 })
 
+describe('the import reads records however the screen holds them', () => {
+  it("imports records held behind proxies, as Svelte's state holds them, with Heltid picked here", () => {
+    const here = record([])
+    here.fullTime.push({ from: '2027-01-01', minutes: 459 })
+    const file = { ...record([entry(at('2026-12-05', '10:00'), at('2026-12-05', '12:00'))]), exported: MADE }
+    file.fullTime.push({ from: '2027-01-01', minutes: 480 })
+    const held = (r: TimeRecord): TimeRecord => new Proxy(r, {})
+    const c = compareRecords(held(here), held(file))
+
+    const result = importRecord(held(here), held(file), { ...NO_PICKS, mine: new Set([c.clashes[0].id]) })
+
+    expect(result.entries).toHaveLength(1)
+    expect(result.fullTime.at(-1)).toEqual({ from: '2027-01-01', minutes: 459 })
+  })
+})
+
 describe('the same file imported at home again lists nothing, and asks calmly', () => {
   it('has no rows and no clashes', () => {
     const { home } = weekend()
