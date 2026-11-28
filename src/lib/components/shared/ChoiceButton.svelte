@@ -1,8 +1,8 @@
 <!--
   A choice in the menu's locked panel or a popup, in "Starta jobb"'s height and font scaled by --choice-scale (the
   locked panel's own unless a parent sets it), as wide as its words: "Starta nytt", "Använd
-  kopian", "Stoppa". Greyed out, it still takes the pointer and the focus,
-  so its tip can say why or what: <ChoiceButton label="Importera" greyed tip="från fil" />
+  kopian", "Stoppa". It may carry a tip, shown on hover and keyboard focus:
+  <ChoiceButton label="Importera" tip="från fil" onclick={importFile} />
 -->
 <script lang="ts">
   import TipLabel from '$lib/components/controls/TipLabel.svelte'
@@ -12,15 +12,12 @@
   let {
     label,
     onclick,
-    greyed = false,
     tip = '',
   }: {
     /** The words on the button */
     label: string
-    /** What a press does; a greyed-out button does nothing */
+    /** What a press does */
     onclick?: () => void
-    /** Whether it is greyed out until a later phase */
-    greyed?: boolean
     /** The tip shown on hover and keyboard focus, or none */
     tip?: string
   } = $props()
@@ -50,11 +47,8 @@
 <button
   class="choice plastic"
   type="button"
-  aria-disabled={greyed}
   bind:this={button}
-  onclick={() => {
-    if (!greyed) onclick?.()
-  }}
+  onclick={() => onclick?.()}
   onpointerenter={follow}
   onpointermove={follow}
   onpointerleave={() => (point = null)}

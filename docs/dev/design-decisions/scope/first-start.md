@@ -12,8 +12,8 @@ a dashboard") grown open over the controls side in a locked stage: no ×, and no
 the prompts show, the panel is solid, in the frost's tint made opaque. The dashboard stays sharp beside it, empty at
 first. One centred prompt shows at a time, and each step fades out before the next fades in, 0.1 s each, so the two
 never show together; the two buttons leave at once, with no fade. First, two buttons in "Starta jobb"'s style, its
-height and font, each as wide as its words: **"Starta nytt"**, and **"Importera"**, greyed out until Handover yet still
-showing its tip, "från fil", on hover and keyboard focus.
+height and font, each as wide as its words: **"Starta nytt"**, and **"Importera"**, showing its tip, "från fil", on
+hover and keyboard focus.
 
 **Starta nytt** makes the first profile at once, the one with the balance (janitor work), in its default colours ("Each
 profile carries its colours"), and then asks two things, with no fields: a lone blinking caret, the browser's own, under
@@ -86,7 +86,7 @@ seen every day. "Importera från min andra dator": long, and tied to a machine.
   empty name: nothing happens.
 - Esc on the name: back to the balance, `-3:00` still there; Esc there: back to the two buttons.
 - `-3:00` and Enter: the dashboard counts to −3:00 as at a stop; Esc back to the two buttons: it counts back to 0.
-- The pointer on the greyed-out "Importera": the tip says "från fil".
+- The pointer on "Importera": the tip says "från fil".
 - The name entered: the text fades, the panel turns to frost with the buttons blurred behind it, shrinks into the menu
   button, the light sweeps across the buttons, and the letter fades in as the light leaves; nothing can be pressed until
   it has.
@@ -102,13 +102,13 @@ seen every day. "Importera från min andra dator": long, and tied to a machine.
 locked over the controls side, as at the first start ("A first install starts fresh or imports"), solid, with no way
 out, one centred block of words, buttons and a quiet note in the panel. It says **"Programmet kunde ej startas."**, then
 "Din data är korrupt. Dashboarden till höger visar senaste bra kopian, från tisdag 17 november" ("ovanför" in a narrow
-window, where the dashboard is on top), and offers **"Använd kopian"**, with "Importera" greyed out until Handover with
-its tip, "från fil", and the note "Inget ändras förrän du väljer." The dashboard beside it shows the copy as it would
-be, its balance, wheel and recent entries, under a label in the dashboard's label style, "KOPIA · TIS 17 NOV", which
-breathes between its quiet colour and the colour of where the profile on screen stands in the copy ("Each profile
-carries its colours") for as long as the screen shows. "Använd kopian" saves the copy as the record, and the panel
-closes as the menu closes, the screen ready at once: a repair, not a welcome, so it has none of the onboarding's ending.
-Closing the app instead changes nothing; the broken file stays as it was, to be put right by hand.
+window, where the dashboard is on top), and offers **"Använd kopian"**, with "Importera" and its tip, "från fil", and
+the note "Inget ändras förrän du väljer." The dashboard beside it shows the copy as it would be, its balance, wheel and
+recent entries, under a label in the dashboard's label style, "KOPIA · TIS 17 NOV", which breathes between its quiet
+colour and the colour of where the profile on screen stands in the copy ("Each profile carries its colours") for as long
+as the screen shows. "Använd kopian" saves the copy as the record, and the panel closes as the menu closes, the screen
+ready at once: a repair, not a welcome, so it has none of the onboarding's ending. Closing the app instead changes
+nothing; the broken file stays as it was, to be put right by hand.
 
 With no copy yet, which can only happen in the first session, since a copy is made at every start: "Din data är korrupt,
 och appen hann aldrig spara någon kopia, men det hände tidigt: ladda bara om filen du importerade, eller starta om och

@@ -40,9 +40,13 @@ import {
   type ShownTheme,
   type Theme,
 } from '$lib/modules/menu/settings'
+import { compareRecords, importRecord, NO_PICKS, type Comparison, type Picks } from '$lib/modules/shared/handover'
 import {
   copyRecord,
+  copyRecordNow,
+  exportRecord,
   loadRecord,
+  pickHandover,
   loadSettings,
   newestCopy,
   saveRecord,
@@ -73,6 +77,14 @@ export interface LockedPanel {
   sweeping: boolean
   letter: boolean
 }
+
+/**
+ * The import's popup while it is open ("Handover between machines"): the file and its lists with the owner's picks, or
+ * the reason the file is refused, a file that is not a record or one of a newer version
+ */
+export type Importing =
+  | { kind: 'asking'; file: TimeRecord; comparison: Comparison; picks: Picks }
+  | { kind: 'refused'; why: 'not-a-record' | 'newer' }
 
 /**
  * What the edit popup has open: an entry chosen from a list, or the gap a forgotten entry is written in, and whether it
@@ -144,6 +156,8 @@ class AppState {
   savedId = $state<string | null>(null)
   /** Whether the sides stack, the dashboard over the controls ("A narrow window stacks the dashboard over the controls") */
   stacked = $state(false)
+  /** The import's popup while it is open, or null */
+  importing = $state<Importing | null>(null)
 
   /** The theme in force on screen */
   shownTheme: ShownTheme = $derived(shownTheme(this.theme, this.systemDark))
@@ -374,6 +388,71 @@ class AppState {
     this.newProfileAsked = true
   }
 
+  /**
+   * "Exportera": the record written as a handover file through the save dialog ("Handover between machines"). Used by
+   * the button, greyed out while any job runs
+   * @returns whether it was saved; false when the dialog was cancelled
+   */
+  async exportNow(): Promise<boolean> {
+    if (this.record === null || this.running !== null) return false
+    return exportRecord(this.record)
+  }
+
+  /**
+   * "Importera": a handover file picked and read. On the main screen the popup opens on its lists, or on why the file
+   * is refused; at the first start or on the recovery screen, where there is nothing to keep, the file becomes the
+   * record at once ("A first install starts fresh or imports"). Used by every "Importera"
+   * @returns whether the file became the record at once, so the locked panel's ending may play
+   */
+  async startImport(): Promise<boolean> {
+    if (this.running !== null) return false
+    const read = await pickHandover()
+    if (read === null) return false
+    if (!read.ok) {
+      this.importing = { kind: 'refused', why: read.problem.kind === 'newer-version' ? 'newer' : 'not-a-record' }
+      return false
+    }
+    if (this.phase !== 'ready' || this.record === null) {
+      await this.#takeWhole(read.record)
+      return true
+    }
+    this.importing = {
+      kind: 'asking',
+      file: read.record,
+      comparison: compareRecords(this.record, read.record),
+      picks: NO_PICKS,
+    }
+    return false
+  }
+
+  /** The owner's picks in the import's popup changed. Used by its checkboxes and picks */
+  setPicks(picks: Picks): void {
+    if (this.importing?.kind === 'asking') this.importing = { ...this.importing, picks }
+  }
+
+  /**
+   * "Ersätt": the record copied into copies/ first, then replaced by the file with the owner's picks, and saved; the
+   * screen stays on its profile if the result still has it ("Handover between machines"). Used by the popup
+   */
+  async replaceWithImport(): Promise<void> {
+    if (this.importing?.kind !== 'asking' || this.record === null) return
+    const { file, picks } = this.importing
+    await copyRecordNow()
+    const result = importRecord(this.record, file, picks)
+    this.importing = null
+    this.lastClick = null
+    this.editing = null
+    this.record = result
+    this.onScreen = openingProfile(result, this.onScreen)
+    await saveRecord(result)
+    await this.#saveMachine()
+  }
+
+  /** The import's popup closed, nothing changed. Used by "Avbryt", Esc and a click outside */
+  cancelImport(): void {
+    this.importing = null
+  }
+
   /** The undo pressed. Used by the undo button: reverses the last click if its time is not up, then saves */
   async undo(): Promise<void> {
     if (this.record === null || this.lastClick === null) return
@@ -431,6 +510,21 @@ class AppState {
     this.onboardingFrom = 'balance'
     this.panel = { ...PANEL_OPEN }
     this.phase = 'welcome'
+  }
+
+  /**
+   * A handover file made the record at once, at the first start or over a record that cannot be read: there is nothing
+   * of this machine's to keep, so nothing is asked, and the broken file, if any, is replaced. Used by `startImport`
+   */
+  async #takeWhole(file: TimeRecord): Promise<void> {
+    const record = structuredClone(file)
+    delete record.exported
+    this.record = record
+    this.onScreen = openingProfile(record, this.#kept)
+    this.recovery = null
+    this.copyDay = null
+    if (this.panel !== null) this.panel = { ...this.panel, ending: true }
+    await saveRecord(record)
   }
 
   /** The locked panel's ending moves on a step. Used by the onboarding's and recovery's timelines: { folded: true } */

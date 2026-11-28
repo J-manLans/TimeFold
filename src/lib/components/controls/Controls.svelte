@@ -11,6 +11,7 @@
   import Menu from '$lib/components/menu/Menu.svelte'
   import { neonColour } from '$lib/modules/shared/colours'
   import ButtonBlock from './ButtonBlock.svelte'
+  import ImportPopup from './ImportPopup.svelte'
   import LatePopup from './LatePopup.svelte'
   import ProfilePopup from './ProfilePopup.svelte'
   import PauseField from './PauseField.svelte'
@@ -151,6 +152,7 @@
   <Menu bind:open={menuOpen} />
 
   <LatePopup />
+  <ImportPopup />
 
   <ProfilePopup />
 </section>
