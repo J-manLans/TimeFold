@@ -50,7 +50,7 @@ drawn there; the Om tab, drawn in the prototype.
 3. `[written]` The onboarding's "Importera": it reads a handover file and asks nothing more.
 4. `[written]` `[tests]` The automatic prune, on by default, one month per start at most, never within three years of
    the newest entry.
-5. The menu's Om tab: the app's version, read from the app, and its one line.
+5. `[written]` The menu's Om tab: the app's version, read from the app, and its one line.
 
 **Done when:** a week worked on both machines, handed over each day, matches on both.
 
