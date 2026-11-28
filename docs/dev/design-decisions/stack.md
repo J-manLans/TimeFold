@@ -55,8 +55,6 @@ nearly as safe, but it cannot force the write, and it would leave Rust untried.
 
 ## The record is one JSON file (2026-11-28)
 
-**Built by:** Handover, for the handover file.
-
 **Decision:** each machine keeps the record in one JSON file, `record.json` in the app's data folder (named by the app's
 identifier): profiles, settings, entries with their added break, and opening figures, with a version number for its
 shape. A save writes a temporary file, forces it onto the disk, and then swaps it into place, so a crash leaves the old
@@ -95,22 +93,6 @@ every save would carry it, for what one copy at start does. Checking the file be
 and check on the first click.
 
 **Revisit if:** the file grows past what saves instantly, or the owner needs to query the history in ways memory cannot.
-
-**Cases:**
-
-- A crash during a save: on restart the file is the one before the save.
-- The file edited by hand into invalid JSON: the app names the problem and offers the newest copy.
-- Valid JSON with an entry missing its start: the app names the problem and offers the newest copy.
-- No record file: no record yet; nothing is reported as wrong.
-- The owner's version 2 record opened by the app with added breaks and flex days: upgraded to version 3, with no breaks
-  and no flex days, and every entry, profile, setting and the balance as before.
-- A record of version 3 opened, or imported, by an app that knows version 2: refused with the message to update and a
-  link to the releases page; the file is unchanged.
-- The 32nd copy: the oldest of the 31 is deleted.
-- Started three times on Monday, once on Tuesday with nothing changed, once on Wednesday: one copy made Monday, none on
-  Tuesday (the same as Monday's), one on Wednesday.
-- The file broken while the app runs, then the day's first click: the record is saved whole, and today's copy, made at
-  start, is readable.
 
 ## The app reaches each machine as an installer from a GitHub release (2026-11-16)
 

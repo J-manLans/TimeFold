@@ -19,8 +19,6 @@ leak. A phone app: the owner clicks at a computer, as with the Excel file today.
 
 ## Handover between machines (2026-11-28)
 
-**Built by:** Handover.
-
 **Decision:** the record moves between the two machines by handover, a file the owner carries (for example by email to
 themselves). "Exportera" opens the system's save dialog, suggesting `TimeFold 2026-12-07 16.42.json` in Downloads, the
 time with a dot since Windows refuses a colon in a name. The file holds everything in the record (profiles, settings,
@@ -83,11 +81,6 @@ than the local data: asking every time is simpler and always checked.
 
 **Revisit if:** the owner often ends up picking rows on both sides for the same day.
 
-**Cases:**
-
-- A file that is not JSON, or not a record: refused with a plain message; the record is unchanged.
-- "Ersätt": `copies/` holds the record as it was just before.
-
 ## The app is in Swedish (2026-11-15)
 
 **Built by:** each part, for its own words.
@@ -104,8 +97,6 @@ name ("Varv", "Flexa", "Stämpla"): the owner likes TimeFold, and an English tra
 **Revisit if:** the report goes to someone who does not read Swedish.
 
 ## Old history is pruned past three years (2026-11-28)
-
-**Built by:** Handover, for the automatic prune.
 
 **Decision:** the record keeps a rolling window of three years, pruned automatically by default. "Historik" with "Rensa
 äldre än tre år automatiskt", a checkbox at the top of the menu's **Tid** tab ("The menu has tabs, with every value
@@ -141,10 +132,6 @@ one start under a wrong clock would wipe the record, and within 31 days every co
 month's report and ceiling would be split.
 
 **Revisit if:** the boss or payroll asks for months older than the window.
-
-**Cases:**
-
-- Setting off: the offer line, unchanged.
 
 ## A plain window app (2026-11-14)
 
