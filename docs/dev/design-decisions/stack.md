@@ -66,11 +66,12 @@ offers the newest copy"). No file at all means no record yet, and the welcome sc
 fresh or imports"). A file of an older version is upgraded to the current shape; a file of a newer version, at opening
 or at import, is refused with a plain message to update the app on this machine first, and left untouched. The handover
 file is the same JSON, with the time it was made. Every new entry and profile gets its id from `crypto.randomUUID()`,
-with no check, so two machines never hand out the same one; ids made before keep their old form. The theme, and the
-profile last on screen ("The app opens on the running profile, or the last one on screen"), are in a small settings file
-of the machine's own, which is never exported; the profiles' colours are in the record. On each day the app starts, once
-the file has passed the check, it is copied into `copies/`, a folder beside it, unless that day already has a copy or
-the file is the same as the newest copy; saves copy nothing. The last 31 copies are kept, however many days they span.
+with no check, so two machines never hand out the same one; ids made before keep their old form, and a fresh record's
+first profile is `p1` on every machine, the same profile by design. The theme, and the profile last on screen ("The app
+opens on the running profile, or the last one on screen"), are in a small settings file of the machine's own, which is
+never exported; the profiles' colours are in the record. On each day the app starts, once the file has passed the check,
+it is copied into `copies/`, a folder beside it, unless that day already has a copy or the file is the same as the
+newest copy; saves copy nothing. The last 31 copies are kept, however many days they span.
 
 **Why:** the record has shape (entries hold breaks; settings change from a date), which JSON holds in one readable file.
 At about four entries a day, ten years is a megabyte or two: rewriting it on each save and counting in memory are

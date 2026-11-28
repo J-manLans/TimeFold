@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { freshRecord, readRecord, RECORD_FORMAT, RECORD_VERSION, recoveryFor } from '$lib/modules/shared/record'
+import { freshRecord, newId, readRecord, RECORD_FORMAT, RECORD_VERSION, recoveryFor } from '$lib/modules/shared/record'
+import { UUID } from '$tests/helpers/records'
 import { RECORD } from '$tests/helpers/records'
 
 // === Helpers ===
@@ -258,5 +259,14 @@ describe('a record that cannot be read leads to the copy, a fresh start, or an u
 
   it('asks for an update for a newer record, copy or not', () => {
     expect(recoveryFor({ kind: 'newer-version', version: 3 }, true)).toBe('newer')
+  })
+})
+
+describe('a new id is random, so two machines never hand out the same one', () => {
+  it('is a version 4 UUID, and a thousand are all different', () => {
+    const ids = Array.from({ length: 1000 }, newId)
+
+    ids.forEach((id) => expect(id).toMatch(UUID))
+    expect(new Set(ids).size).toBe(1000)
   })
 })

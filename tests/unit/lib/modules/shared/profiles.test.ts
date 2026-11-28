@@ -1,7 +1,7 @@
 import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import { RUNS } from '$tests/helpers/properties'
-import { at, entry, RECORD } from '$tests/helpers/records'
+import { at, entry, RECORD, UUID } from '$tests/helpers/records'
 import {
   activeProfiles,
   addProfile,
@@ -55,11 +55,12 @@ describe('a name belongs to one profile, active or archived, compared without ca
 })
 
 describe('"Ny profil" makes a profile with its colours at the largest gap', () => {
-  it('adds Städ as p3, active, with no pay and no expected hours', () => {
+  it('adds Städ with a new random id, active, with no pay and no expected hours', () => {
     const made = addProfile(withDev(), 'Städ', FIRST)
 
-    expect(made).toMatchObject({ id: 'p3' })
-    expect('record' in made && made.record.profiles[2]).toMatchObject({ id: 'p3', name: 'Städ' })
+    const id = 'id' in made ? made.id : ''
+    expect(id).toMatch(UUID)
+    expect('record' in made && made.record.profiles[2]).toMatchObject({ id, name: 'Städ' })
     expect('record' in made && made.record.profiles[2].expectedMinutes).toBeUndefined()
   })
 

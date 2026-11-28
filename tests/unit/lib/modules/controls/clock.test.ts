@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { clickLabel, lateWords, press, runningSinceEarlierDay, stopRunning, undo } from '$lib/modules/controls/clock'
 import { setBreak } from '$lib/modules/controls/breaks'
 import { type Entry, type TimeRecord } from '$lib/modules/shared/record'
-import { at, entry, RECORD } from '$tests/helpers/records'
+import { at, entry, RECORD, UUID } from '$tests/helpers/records'
 
 // === Constants ===
 
@@ -29,16 +29,18 @@ function moment(day: string, time: string): Date {
 // === Tests ===
 
 describe('pressing start with nothing running starts an entry', () => {
-  it('starts a clicked entry at the press, to the second, with the next free id', () => {
+  it('starts a clicked entry at the press, to the second, with a new random id', () => {
     const before = record([entry(at('2026-11-13', '08:00'), at('2026-11-13', '14:00'), { id: 'e1' })])
 
     const { record: after, click } = press(before, JANITOR, moment('2026-11-16', '08:02:15'))
 
+    const id = after.entries[1].id
+    expect(id).toMatch(UUID)
     expect(after.entries).toEqual([
       ...before.entries,
-      { id: 'e2', profile: JANITOR, start: at('2026-11-16', '08:02:15'), stop: null, made: 'clicked', breakMinutes: 0 },
+      { id, profile: JANITOR, start: at('2026-11-16', '08:02:15'), stop: null, made: 'clicked', breakMinutes: 0 },
     ])
-    expect(click).toEqual({ kind: 'start', at: at('2026-11-16', '08:02:15'), started: 'e2' })
+    expect(click).toEqual({ kind: 'start', at: at('2026-11-16', '08:02:15'), started: id })
   })
 })
 
@@ -96,10 +98,11 @@ describe('starting one profile while another runs switches, so at most one runs'
 
     const { record: after, click } = press(before, DEVELOPMENT, moment('2026-11-16', '13:00'))
 
+    const id = after.entries[1].id
     expect(after.entries).toEqual([
       { ...before.entries[0], stop: at('2026-11-16', '13:00') },
       {
-        id: 'e2',
+        id,
         profile: DEVELOPMENT,
         start: at('2026-11-16', '13:00'),
         stop: null,
@@ -107,7 +110,7 @@ describe('starting one profile while another runs switches, so at most one runs'
         breakMinutes: 0,
       },
     ])
-    expect(click).toEqual({ kind: 'switch', at: at('2026-11-16', '13:00'), stopped: 'e1', started: 'e2' })
+    expect(click).toEqual({ kind: 'switch', at: at('2026-11-16', '13:00'), stopped: 'e1', started: id })
   })
 })
 
