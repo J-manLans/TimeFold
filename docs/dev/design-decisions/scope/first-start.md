@@ -95,7 +95,7 @@ fyll i för hand om något försvann." It offers **"Starta nytt"**, which runs t
 A record from a newer version of the app is not broken: "Din fil kommer från en nyare version", that this version cannot
 open it, and **"Hämta senaste"**, which opens the repo's releases page ("The app reaches each machine as an installer
 from a GitHub release") and closes the app so the installer can replace it; the note says so beforehand: "Appen stängs
-när du klickar på knappen, så att du kan installera om." No copy is offered and the dashboard stays empty.
+när du klickar på ”HÄMTA SENASTE”, så att du kan installera om." No copy is offered and the dashboard stays empty.
 
 The words and the note wrap at one width, their lines balanced.
 

@@ -13,6 +13,18 @@ tab in the menu, beside the Phase 4 tabs. Not drawn in the prototype.
 
 **See:** The report is a PDF; A report covers one month; The menu has tabs, with every value locked behind "Ändra".
 
+### How the updater reaches both machines (2026-11-28)
+
+The updater ("The app reaches each machine as an installer from a GitHub release") reads a small file attached to the
+release, so a release it finds must be published, not a draft as before `1.0.0`: the release procedure changes. Its
+updates are signed with a key of the owner's own, kept as a GitHub secret. Tauri's updater has long updated the AppImage
+on Linux; whether it updates a `.deb` install, which the home machine uses, is not checked yet; Windows is the common
+path. The first version with the updater is installed by hand, once. Because of the updater, the Windows installer's
+page for an older version ("Avinstallera inte") keeps Tauri's words: a normal update never shows it. Open: the Linux
+install it updates, and the release steps around publishing.
+
+**See:** The app reaches each machine as an installer from a GitHub release.
+
 ## Later, phase not chosen
 
 ### A second profile with a balance (2026-11-26)

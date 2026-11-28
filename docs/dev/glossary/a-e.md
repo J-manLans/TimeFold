@@ -36,6 +36,10 @@ month's hours, the profile on screen's lit and the others' faded ("The ceiling w
 **Controls side.** The left side of the main screen: the start/stop button, the profile button, the status line, "Lägg
 till paus" and the menu. What the owner presses.
 
+**Clash.** At an import, two versions of one thing that cannot both stand, one from the file and one from this machine,
+such as an entry edited on both or a profile's two names; the owner picks one ("Handover between machines", in
+`design-decisions/`).
+
 **Coming value.** A setting saved for a later day, shown as a quiet note under the value in force until its day, when it
 takes over; its "×" takes it back ("The menu has tabs, with every value locked behind "Ändra"", in `design-decisions/`).
 
