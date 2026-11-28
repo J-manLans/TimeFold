@@ -107,9 +107,16 @@
   --late-line: 13px;    /* what runs and since when */
   --late-width: 30ch;   /* the most the words take before they wrap */
   --late-choice-scale: 0.42;  /* Stoppa and Fortfarande igång against Starta jobb, as --ob-choice-scale */
+  /* The import's popup ("Import file" in the toolbar): the late popup's frame, holding two folded lists of rows to tick */
+  --imp-width: 52ch;    /* the popup's width: room for a row's day, profile and times on one line */
+  --imp-list-max: 200px;  /* an unfolded list at its tallest; past it, it scrolls */
+  --imp-row-gap: 2px;   /* between the rows of a list */
+  --imp-warn: #f0605a;  /* the warning: what only this machine has (the popup is dark in both themes) */
   /* A value in the menu: its label, then its text, with "Ändra" (and the field it turns into) under the text */
   --lv-label: 128px;      /* the label's column, as wide as the longest label */
   --lv-note-gap: 14px;    /* from a value to its quieter note, such as Heltid's weekday */
+  /* The Om tab: the version, then the app's one line */
+  --om-gap: 6px;          /* between the version and the line */
   /* A profile's colours in its menu row: the pair it wears, beside "Ändra" */
   --pair-swatch: 18px;    /* each of the two small swatches, the base and the neon */
   /* "Ny profil": a taken name's note under the field, in the removal red as every refused value */
@@ -506,6 +513,10 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .tab { font: inherit; font-size: var(--size-ui); padding: 7px 10px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--c-muted); cursor: pointer; }
 .tab[aria-selected="true"] { color: var(--c-fg); border-bottom-color: var(--accent, var(--c-fg)); }
 .tabpanel { display: grid; gap: 14px; align-content: start; animation: tabfade var(--speed-tab) ease; }
+.om { display: grid; gap: var(--om-gap); }
+.om p { margin: 0; }
+.om-version { font-size: var(--size-ui); }
+.om-line { font-size: var(--size-note); color: var(--c-muted); }
 @keyframes tabfade { from { opacity: 0; } to { opacity: 1; } }
 /* A counting value: locked as text until "Ändra"; Enter confirms, Esc aborts, then "Gäller från" */
 .lv { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px dashed var(--c-line); }
@@ -608,7 +619,8 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 
 /* The app's own colour picker */
 /* Profiler's global settings, above the profiles, set apart from them by the line under them */
-.pay-global { border-bottom: 1px dashed var(--c-line); padding: 10px 0; }
+/* A tab's plain global settings, on top and set apart by a line: Profiler's pay, Tid's pruning */
+.pay-global, .tid-global { border-bottom: 1px dashed var(--c-line); padding: 10px 0; }
 .pg-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 30px; }
 .pg-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .pg-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent, var(--c-fg)); }
@@ -644,6 +656,22 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .late .late-line { font-size: var(--late-line); }
 .late .late-note { font-size: var(--size-note); color: var(--c-muted); }
 .late .late-buttons { display: flex; gap: var(--block-gap); }
+/* The import's popup: the late popup's frame, wider, its lists starting at the left */
+.imp { width: min(var(--imp-width), 92%); box-sizing: border-box; }
+.imp p { max-width: none; }
+.imp-lists { justify-self: stretch; display: grid; gap: 6px; text-align: left; }
+.imp-head { display: flex; align-items: center; gap: 8px; width: 100%; font: inherit; font-size: var(--late-line); text-align: left; padding: 4px 0; background: none; border: 0; color: var(--c-fg); cursor: pointer; }
+.imp-head .chev { color: var(--c-muted); transition: transform var(--speed-fade) ease; }
+.imp-list.open .imp-head .chev { transform: rotate(90deg); }
+.imp-list.open > .prow-wrap { grid-template-rows: 1fr; }
+.imp-list.open > .prow-wrap > .prow-clip { opacity: 1; }
+.imp-list.warn .imp-head { color: var(--imp-warn); }   /* what only this machine has, and the clashes: a loss left at the defaults */
+.imp-rows { list-style: none; margin: 0; padding: 2px 0 4px 22px; display: grid; gap: var(--imp-row-gap); max-height: var(--imp-list-max); overflow-y: auto; font-size: var(--size-note); }
+.imp-rows .pg-check { white-space: nowrap; }
+/* A clash: what it is, then its two versions one under the other, one picked */
+.imp-clash { display: grid; gap: 3px; }
+.imp-picks { display: grid; gap: 2px; justify-items: start; padding-left: 12px; }
+.imp-refused { color: var(--imp-warn); }
 .popup h3 { margin: 4px 8px 6px; font-size: var(--size-label); text-transform: uppercase; letter-spacing: var(--heading-tracking); color: var(--c-muted); }
 .popup button { display: flex; gap: 10px; align-items: center; font: inherit; text-align: left; padding: 8px; border: 0; border-radius: var(--r-small); background: transparent; color: var(--c-fg); cursor: pointer; }
 .popup button:hover, .popup button[aria-current="true"] { background: var(--popup-pick); }
@@ -938,6 +966,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     <button type="button" id="simBrokenBare">Broken, no copy</button>
     <button type="button" id="simNewer">Newer record</button>
     <button type="button" id="simLate">Running since yesterday</button>
+    <label for="simImport">Import file <select id="simImport"><option value="calm">Only new here</option><option value="warn" selected>Both sides changed</option><option value="bad">Not a record</option><option value="newer">Newer version</option></select></label>
     <label for="simReduce"><input type="checkbox" id="simReduce"> System: reduced motion</label>
   </div>
 
@@ -963,7 +992,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
         </div>
         <div class="toast" id="toast"></div>
       </div>
-      <div class="prune" id="prune">
+      <div class="prune" id="prune" hidden>
         <span>Du har över tre års historik. Rensa de äldsta 2 månaderna?</span><span class="spacer"></span>
         <button type="button" id="pruneYes">Rensa<span class="q">?</span></button><button type="button" id="pruneNo">Inte nu</button>
       </div>
@@ -982,6 +1011,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
           <div class="tabs" role="tablist" aria-label="Menyns delar">
             <button class="tab" role="tab" type="button" data-tab="profiler" aria-selected="true">Profiler</button>
             <button class="tab" role="tab" type="button" data-tab="arbetstid" aria-selected="false">Tid</button>
+            <button class="tab" role="tab" type="button" data-tab="om" aria-selected="false">Om</button>
           </div>
           <div class="tabpanel" role="tabpanel" data-panel="profiler">
             <div class="pay-global" id="payGlobal"></div>
@@ -993,6 +1023,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
             </div>
           </div>
           <div class="tabpanel" role="tabpanel" data-panel="arbetstid" hidden>
+            <div class="tid-global"><div class="pg-row"><span class="lv-label">Historik</span><label class="pg-check"><input type="checkbox" id="autoPrune" checked> Rensa äldre än tre år automatiskt</label></div></div>
             <div id="workTime"></div>
             <section>
               <span class="lv-label">Flexledig</span>
@@ -1001,6 +1032,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
                 <div class="cal-ahead" id="flexAhead"></div>
               </div>
             </section>
+          </div>
+          <div class="tabpanel" role="tabpanel" data-panel="om" hidden>
+            <div class="om">
+              <p class="om-version">TimeFold 0.5.0</p>
+              <p class="om-line">Klicka in, klicka ut. Resten räknar TimeFold.</p>
+            </div>
           </div>
         </div>
         <!-- The onboarding: the panel locked open at the first start, one centred prompt at a time. -->
@@ -1047,6 +1084,20 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
             <button class="plastic ob-choice" id="lateStop" type="button"><span class="label">Stoppa</span></button>
             <button class="plastic ob-choice" id="lateGo" type="button"><span class="label">Fortfarande igång</span></button>
           </div>
+        </div>
+      </div>
+
+      <div class="scrim" id="impScrim" hidden>
+        <div class="late imp" role="dialog" aria-label="Importera">
+          <h3>Importera</h3>
+          <p class="late-line" id="impLine"></p>
+          <p class="late-note" id="impMade"></p>
+          <div class="imp-lists" id="impLists"></div>
+          <div class="late-buttons">
+            <button class="plastic ob-choice" id="impYes" type="button"><span class="label">Ersätt</span></button>
+            <button class="plastic ob-choice" id="impNo" type="button"><span class="label">Avbryt</span></button>
+          </div>
+          <p class="late-note" id="impNote" hidden></p>
         </div>
       </div>
 
@@ -1773,8 +1824,110 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   });
   $("scrim").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
   function toast(msg) { $("toast").textContent = msg; clearTimeout(toast.t); toast.t = setTimeout(function () { $("toast").textContent = ""; }, 2200); }
-  $("exportBtn").addEventListener("click", function () { toast("Exporterar överlämningsfilen (skiss)"); });
-  $("importBtn").addEventListener("click", function () { toast("Importerar och frågar först (skiss)"); });
+  // ---- Handover ("Handover between machines") ----
+  // "Exportera", once the system's save dialog, opening in Downloads, has saved the file (skipped in the sketch), reads "Exporterad" for a
+  // moment, the words swapping at once as every button's text does; the pair's grid holds its width.
+  var EXPORTED_MS = 2000;   // how long "Exporterad" stays
+  $("exportBtn").addEventListener("click", function () {
+    var b = this; b.textContent = "Exporterad";
+    clearTimeout(b.t); b.t = setTimeout(function () { b.textContent = "Exportera"; }, EXPORTED_MS);
+  });
+  // "Importera", once the system's open dialog has picked a file (the toolbar's "Import file" stands in), asks before
+  // replacing. Three folded lists, each shown only with rows in it: what the file adds, ticked; what only this machine
+  // has, unticked and the warning; last, the clashes, two versions of one thing, the file's picked. A row of a profile
+  // that is coming in needs that profile: ticking the row ticks it, unticking the profile unticks its rows.
+  // Sketch only: the weekend worked at home, imported at work on Monday 7 December; the comparison itself is the app's.
+  // A file of a newer version, at start-up or at import: its title, its line, the button and the note under it
+  var NEWER_FILE = ["Din fil kommer från en nyare version.", "Den här versionen av TimeFold kan inte öppna den. Hämta den senaste versionen och starta appen igen.", "Hämta senaste", "Appen stängs när du klickar på ”HÄMTA SENASTE”, så att du kan installera om."];
+  function impFiles() {
+    var file = [
+      { id: "f1", text: "lör 5 dec · Utveckling 10:00–12:00" },
+      { id: "f2", text: "Ny profil: Mjukvara" },
+      { id: "f3", text: "sön 6 dec · Mjukvara 13:00–17:00", needs: "f2" } ];
+    return {
+      calm: { made: "Filen skapades: sön 6 dec, 17:10", file: file, clash: [], here: [] },
+      warn: { made: "Filen skapades: sön 6 dec, 17:10", file: file,
+        clash: [ { id: "c1", text: "tor 3 dec · Vaktmästare 07:30–15:00", theirs: "paus 30 min", mine: "ingen paus" } ],
+        here: [ { id: "h1", text: "fre 4 dec · Vaktmästare 10:00–12:00" }, { id: "h2", text: "fre 4 dec · Vaktmästare 12:30–15:00" } ] },
+      bad: { refused: "Filen är ingen TimeFold-fil, så inget importerades." },
+      newer: { newer: true }
+    };
+  }
+  var impRows = {}, impWraps = [];   // id → { row, box }; the lists
+  function impList(kind, title, rows) {
+    var wrap = document.createElement("div"); wrap.className = "imp-list " + kind;
+    var head = document.createElement("button"); head.type = "button"; head.className = "imp-head"; head.setAttribute("aria-expanded", "false");
+    var words = document.createElement("span"), chev = document.createElement("span"); chev.className = "chev"; chev.textContent = "›";
+    head.append(words, chev);
+    var fold = document.createElement("div"); fold.className = "prow-wrap"; fold.inert = true;
+    var clip = document.createElement("div"); clip.className = "prow-clip";
+    var ul = document.createElement("ul"); ul.className = "imp-rows";
+    function box(type, name, on) { var i = document.createElement("input"); i.type = type; if (name) i.name = name; i.checked = on; return i; }
+    function option(input, text) { var l = document.createElement("label"); l.className = "pg-check"; var t = document.createElement("span"); t.textContent = text; l.append(input, t); return l; }
+    rows.forEach(function (r) {
+      var li = document.createElement("li");
+      if (kind.indexOf("clash") === 0) {
+        var theirs = box("radio", r.id, true), mine = box("radio", r.id, false);
+        var what = document.createElement("span"); what.textContent = r.text;
+        var picks = document.createElement("span"); picks.className = "imp-picks";
+        picks.append(option(theirs, r.theirs + " · filens"), option(mine, r.mine + " · här"));
+        li.className = "imp-clash"; li.append(what, picks);
+        impRows[r.id] = { row: r, box: theirs };
+      } else {
+        var cb = box("checkbox", null, kind === "file");
+        li.appendChild(option(cb, r.text));
+        impRows[r.id] = { row: r, box: cb };
+        cb.addEventListener("change", function () { impTick(r.id, cb.checked); });
+      }
+      ul.appendChild(li);
+    });
+    clip.appendChild(ul); fold.appendChild(clip); wrap.append(head, fold);
+    head.addEventListener("click", function () {
+      var open = wrap.classList.toggle("open"); fold.inert = !open; head.setAttribute("aria-expanded", String(open));
+    });
+    words.textContent = title(rows.length);
+    return wrap;
+  }
+  function impTick(id, on) {
+    var r = impRows[id].row;
+    if (on && r.needs) impRows[r.needs].box.checked = true;
+    if (!on) Object.keys(impRows).forEach(function (k) { if (impRows[k].row.needs === id) impRows[k].box.checked = false; });
+  }
+  function openImport() {
+    var f = impFiles()[$("simImport").value], box = $("impLists"); clear(box); impRows = {}; impWraps = [];
+    $("impNote").hidden = !f.newer; $("impYes").dataset.newer = f.newer ? "1" : "";
+    if (f.refused) {
+      $("impLine").textContent = f.refused; $("impLine").className = "late-line imp-refused"; $("impMade").hidden = true;
+      $("impYes").hidden = true; $("impNo").querySelector(".label").textContent = "Stäng";
+    } else if (f.newer) {
+      // The same words and button as at start-up ("The record is one JSON file"), with "Avbryt" beside it, since the
+      // record on this machine still works.
+      $("impLine").textContent = NEWER_FILE[0]; $("impLine").className = "late-line";
+      $("impMade").hidden = false; $("impMade").textContent = NEWER_FILE[1]; $("impNote").textContent = NEWER_FILE[3];
+      $("impYes").hidden = false; $("impYes").querySelector(".label").textContent = NEWER_FILE[2];
+      $("impNo").querySelector(".label").textContent = "Avbryt";
+    } else {
+      $("impLine").textContent = "Importen ersätter den här datorns data med filens, med de val du gör nedan.";
+      $("impLine").className = "late-line"; $("impMade").hidden = false; $("impMade").textContent = f.made;
+      $("impYes").hidden = false; $("impYes").querySelector(".label").textContent = "Ersätt";
+      $("impNo").querySelector(".label").textContent = "Avbryt";
+      function n(k) { return k === 1 ? "1 ändring" : k + " ändringar"; }
+      if (f.file.length) impWraps.push(impList("file", function (k) { return "Filen har " + n(k) + " som saknas här"; }, f.file));
+      if (f.here.length) impWraps.push(impList("here warn", function (k) { return "Den här datorn har " + n(k) + " som saknas i filen"; }, f.here));
+      if (f.clash.length) impWraps.push(impList("clash warn", function (k) { return k === 1 ? "1 krock" : k + " krockar"; }, f.clash));
+      impWraps.forEach(function (w) { box.appendChild(w); });
+    }
+    $("impScrim").hidden = false; (f.refused ? $("impNo") : $("impYes")).focus();
+  }
+  function closeImport() { $("impScrim").hidden = true; $("importBtn").focus(); }
+  $("importBtn").addEventListener("click", openImport);
+  $("impNo").addEventListener("click", closeImport);
+  $("impYes").addEventListener("click", function () {
+    closeImport(); toast(this.dataset.newer ? "Öppnar releasesidan och stänger appen (skiss)" : "Ersatt, efter en kopia (skiss)");
+  });
+  // With "Rensa äldre än tre år automatiskt" on, the prune happens at the day's first start and the line never shows;
+  // off, the line offers it ("Old history is pruned past three years").
+  $("autoPrune").addEventListener("change", function () { $("prune").hidden = this.checked; });
   // "Rensa" asks once, as "Ta bort" does: "Rensa?" in a red border, back to "Rensa" when the focus or a click goes
   // elsewhere
   function disarmPrune() { $("pruneYes").classList.remove("ask"); }
@@ -2764,7 +2917,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       // The dashboard sits right of the panel, or above it in a narrow window
       copy: ["Programmet kunde ej startas.", "Din data är korrupt. Dashboarden " + (app.classList.contains("narrow") ? "ovanför" : "till höger") + " visar senaste bra kopian, från " + DAYS_LONG[copyDay.getDay()] + " " + copyDay.getDate() + " " + MONTHS[copyDay.getMonth()] + ".", "Använd kopian", "Inget ändras förrän du väljer."],
       bare: ["Programmet kunde ej startas.", "Din data är korrupt, och appen hann aldrig spara någon kopia, men det hände tidigt: ladda bara om filen du importerade, eller starta om och fyll i för hand om något försvann.", "Starta nytt", "Den skadade filen ersätts när du är klar."],
-      newer: ["Din fil kommer från en nyare version.", "Den här versionen av TimeFold kan inte öppna den. Hämta den senaste versionen och starta appen igen.", "Hämta senaste", "Appen stängs när du klickar på knappen, så att du kan installera om."]
+      newer: NEWER_FILE
     }[kind];
     $("rcTitle").textContent = words[0]; $("rcLine").textContent = words[1]; $("rcMainLabel").textContent = words[2]; $("rcNote").textContent = words[3];
     $("rcImport").hidden = kind === "newer";
@@ -2816,6 +2969,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   // Esc closes an open "Ändra" or the "Visa alla" popup first, wherever the focus is, and only the next Esc the menu.
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape" || onboarding) return;
+    if (!$("impScrim").hidden) { closeImport(); return; }
     if (openEdit) { e.preventDefault(); openEdit.escape(); return; }
     if (!$("edPop").hidden) { closeEdit(); markPicked(null); return; }
     if (!$("allPop").hidden) { $("allPop").hidden = true; return; }
