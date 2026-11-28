@@ -1,8 +1,8 @@
 <!--
   The menu ("The menu has tabs, with every value locked behind "Ändra""): folded, it is the button in the controls
   side's top-left corner; open, it grows from that corner into a frosted panel over the whole controls side, with the
-  "Meny" heading, the theme button and the motion switch, and the tab row: Profiler, chosen whenever it opens, and Tid,
-  holding full time, the split and the flex-day calendar. A click on the button, a
+  "Meny" heading, the theme button and the motion switch, and the tab row: Profiler, chosen whenever it opens; Tid,
+  holding the automatic prune, full time, the split and the flex-day calendar; and Om, the version and the app's line. A click on the button, a
   click outside or Esc closes it; "Visa alla" and its popup keep it open, and Esc there closes the popup first. At the first start it is locked open with the onboarding in it ("A first install starts fresh or
   imports"), or with the screen for a record that cannot be read: solid while it asks, then frost, then folded into its
   button.
@@ -24,6 +24,7 @@
   import { durationInField, durationText, readDuration, WEEK } from '$lib/modules/shared/timeInput'
   import FlexCalendar from './FlexCalendar.svelte'
   import HistoryRow from './HistoryRow.svelte'
+  import OmTab from './OmTab.svelte'
   import LockedValue from './LockedValue.svelte'
   import ProfilerTab from './ProfilerTab.svelte'
   import SplitSlider from './SplitSlider.svelte'
@@ -49,7 +50,7 @@
   let moving = $state(false)
   let lastOpen = open
   /** The tab shown: Profiler whenever the menu opens */
-  let tab = $state<'profiler' | 'tid'>('profiler')
+  let tab = $state<'profiler' | 'tid' | 'om'>('profiler')
   /** Today, read afresh whenever the menu opens, so a value saved for a later day takes over on its day */
   let today = $state(localDay(Date.now()))
   /** Full time as the menu shows it: in force today, the value saved for later as coming, the earlier ones */
@@ -131,7 +132,7 @@
   }
 
   /** A tab chosen: anything open for editing in the other is dropped */
-  function pick(next: 'profiler' | 'tid'): void {
+  function pick(next: 'profiler' | 'tid' | 'om'): void {
     app.openValue = null
     tab = next
   }
@@ -202,12 +203,19 @@
         <button class="tab" role="tab" type="button" aria-selected={tab === 'tid'} onclick={() => pick('tid')}>
           Tid
         </button>
+        <button class="tab" role="tab" type="button" aria-selected={tab === 'om'} onclick={() => pick('om')}>
+          Om
+        </button>
       </div>
       <!-- Drawn anew when the date has changed, so each value reads today's -->
       {#key today}
         {#if tab === 'profiler'}
           <div class="panel" role="tabpanel" aria-label="Profiler">
             <ProfilerTab />
+          </div>
+        {:else if tab === 'om'}
+          <div class="panel" role="tabpanel" aria-label="Om">
+            <OmTab />
           </div>
         {:else}
           <div class="panel" role="tabpanel" aria-label="Tid">
