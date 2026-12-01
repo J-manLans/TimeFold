@@ -4,6 +4,7 @@
  * goes. What else a calendar locks, and what a click does, is its own.
  */
 
+import { monthOf } from '$lib/modules/shared/counting'
 import { type Day, type TimeRecord } from '$lib/modules/shared/record'
 
 // ======================================
@@ -79,6 +80,20 @@ export function monthAfter(first: Day, step: number): Day {
   const [year, month] = first.split('-').map(Number)
   const next = new Date(Date.UTC(year, month - 1 + step, 1))
   return `${next.getUTCFullYear()}-${String(next.getUTCMonth() + 1).padStart(2, '0')}-01`
+}
+
+/**
+ * The months a report can be made for, each named by its 1st: from the month of the record's first opening, which a
+ * prune moves to its cut, as the counting starts there too (`firstDay` stays where the app was started), to this one,
+ * opening on the last whole month, or on this one when the record began in it ("The report is made in the Rapport
+ * tab"). Used by the Rapport tab: on 1 December, a record from January gives January, December and home November
+ */
+export function reportMonths(record: TimeRecord, today: Day): { first: Day; last: Day; home: Day } {
+  const last = monthOf(today).first
+  const opening = record.openings.map((o) => o.day).sort()[0] as Day | undefined
+  const first = monthOf(opening ?? firstDay(record) ?? today).first
+  const before = monthAfter(last, -1)
+  return { first, last, home: before < first ? last : before }
 }
 
 // ======================================

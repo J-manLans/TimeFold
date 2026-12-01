@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { arrowDay, calendarMonth, dayLocked, firstDay, monthAfter } from '$lib/modules/menu/calendar'
-import { RECORD } from '$tests/helpers/records'
+import { prune } from '$lib/modules/controls/prune'
+import { arrowDay, calendarMonth, dayLocked, firstDay, monthAfter, reportMonths } from '$lib/modules/menu/calendar'
+import { freshRecord } from '$lib/modules/shared/record'
+import { at, entry, RECORD } from '$tests/helpers/records'
 
 // === Tests ===
 
@@ -31,6 +33,32 @@ describe('in every calendar a day gone by is behind the padlock, and one before 
     ['the day before the first', '2025-12-31', true, true],
   ])('on 1 December, %s (%s) with the padlock open %s is locked: %s', (_name, day, unlocked, locked) => {
     expect(dayLocked(day, { first: '2026-01-01', today: '2026-12-01', unlocked })).toBe(locked)
+  })
+})
+
+describe('a report can be made for the months the record still holds, up to this one', () => {
+  it('opens on the last whole month: November on 1 December, from January', () => {
+    expect(reportMonths(freshRecord('Vaktmästare', 0, '2026-01-01'), '2026-12-01')).toEqual({
+      first: '2026-01-01',
+      last: '2026-12-01',
+      home: '2026-11-01',
+    })
+  })
+
+  it('opens on this month when the record began in it', () => {
+    const only = { first: '2026-12-01', last: '2026-12-01', home: '2026-12-01' }
+
+    expect(reportMonths(freshRecord('Vaktmästare', 0, '2026-12-01'), '2026-12-15')).toEqual(only)
+  })
+
+  it('starts after the months a prune has taken', () => {
+    const used = [
+      entry(at('2026-01-05', '08:00'), at('2026-01-05', '14:00')),
+      entry(at('2029-02-01', '08:00'), at('2029-02-01', '14:00')),
+    ]
+    const pruned = prune({ ...freshRecord('Vaktmästare', 0, '2026-01-01'), entries: used }, '2029-02-02')
+
+    expect(reportMonths(pruned, '2029-02-02').first).toBe('2026-02-01')
   })
 })
 

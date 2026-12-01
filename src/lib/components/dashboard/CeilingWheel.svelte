@@ -37,7 +37,7 @@
   import { Tween } from 'svelte/motion'
   import { cubicOut } from 'svelte/easing'
   import { colourRoles, dimmed, faded } from '$lib/modules/shared/colours'
-  import { balanceText } from '$lib/modules/dashboard/figures'
+  import { balanceText } from '$lib/modules/shared/figures'
   import { shownMinutes, type CeilingMonth } from '$lib/modules/shared/counting'
   import type { Profile } from '$lib/modules/shared/record'
 

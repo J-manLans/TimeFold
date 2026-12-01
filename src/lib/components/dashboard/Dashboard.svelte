@@ -16,7 +16,7 @@
 
 <script lang="ts">
   import { app } from '$lib/app.svelte'
-  import { flexBarFigures, payFigure, wheelFigures } from '$lib/modules/dashboard/figures'
+  import { flexBarFigures, payFigure, wheelFigures } from '$lib/modules/shared/figures'
   import { colourRoles } from '$lib/modules/shared/colours'
   import { localDay } from '$lib/modules/shared/counting'
   import { dayLabel } from '$lib/modules/shared/dates'

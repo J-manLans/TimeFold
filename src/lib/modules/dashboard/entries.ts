@@ -6,6 +6,7 @@
 import { localDay, secondsByDay, shownMinutes, timeOfDay } from '$lib/modules/shared/counting'
 import { dayShort, monthInWords } from '$lib/modules/shared/dates'
 import { neonColour } from '$lib/modules/shared/colours'
+import { isCorrected, reasonText } from '$lib/modules/shared/made'
 import { durationText } from '$lib/modules/shared/timeInput'
 import { type Day, type Entry, type TimeRecord } from '$lib/modules/shared/record'
 
@@ -139,8 +140,8 @@ export function entryRow(entry: Entry, record: TimeRecord): EntryRow {
     short: !running && minutes <= SHORT_MINUTES,
     running,
     neon: profile ? neonColour(profile.hue) : '',
-    edited: entry.made !== 'clicked',
-    reason: entry.reason ? `${REASON_PREFIX[entry.made]}${entry.reason}` : '',
+    edited: isCorrected(entry),
+    reason: reasonText(entry),
   }
 }
 
@@ -150,9 +151,6 @@ export function entryRow(entry: Entry, record: TimeRecord): EntryRow {
 
 /** A length of this many minutes or less is likely a slip, such as a click on the wrong profile */
 const SHORT_MINUTES = 5
-
-/** What a reason opens with under its row in "Visa alla", by how the entry was made */
-const REASON_PREFIX: Record<Entry['made'], string> = { clicked: '', edited: 'ändrad: ', hand: 'tillagd: ' }
 
 /**
  * The calendar days from one day to a later one, counted on the dates alone, so no clock or summer time can move it.

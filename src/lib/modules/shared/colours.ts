@@ -129,8 +129,29 @@ export function colourRoles(profile: Profile, panel: string): ColourRoles {
   return { base: profile.base, dimmed: dimmed(profile.base, panel), neon: neonColour(profile.hue) }
 }
 
-/** The least contrast black must reach on a colour to be written on it (WCAG AA for text) */
-const INK_CONTRAST = 4.5
+/** The least contrast text needs (WCAG AA): black written on a colour, and the report's colours on white */
+const TEXT_CONTRAST = 4.5
+
+/**
+ * A colour as the report prints it: its hue kept, darkened only until it stands out from white by 4.5:1 ("The overview
+ * has a column for each account"). Used by `paperRoles`: #3d5afe already does, and is left alone.
+ */
+export function onPaper(colour: string): string {
+  const [lightness, chroma, hue] = labToLch(rgbToOklab(hexToRgb(colour)))
+  let shown = colour
+  for (let l = lightness - 0.01; 1.05 / (luminance(shown) + 0.05) < TEXT_CONTRAST && l > 0; l -= 0.01)
+    shown = rgbToHex(lchToRgb([l, chroma, hue]))
+  return shown
+}
+
+/**
+ * A profile's colours by role, for the report's white page. Used by its flex bar and ceiling wheel, as `colourRoles` is
+ * by the screen's
+ */
+export function paperRoles({ base, hue }: Pick<Profile, 'base' | 'hue'>): ColourRoles {
+  const printed = onPaper(base)
+  return { base: printed, dimmed: dimmed(printed, '#ffffff'), neon: onPaper(neonColour(hue)) }
+}
 
 /**
  * Black or white, whichever reads on a colour: black while it reaches 4.5:1 there (WCAG: luminance from linear RGB,
@@ -138,9 +159,7 @@ const INK_CONTRAST = 4.5
  * − and + on a profile's neon: on #3d5afe white, on #00e4fd black.
  */
 export function inkOn(colour: string): '#000000' | '#ffffff' {
-  const [r, g, b] = hexToRgb(colour).map(toLinear)
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
-  return (luminance + 0.05) / 0.05 >= INK_CONTRAST ? '#000000' : '#ffffff'
+  return (luminance(colour) + 0.05) / 0.05 >= TEXT_CONTRAST ? '#000000' : '#ffffff'
 }
 
 // ======================================
@@ -251,6 +270,12 @@ function hsvToRgb(hue: number): Rgb {
 }
 
 // === Small helpers ===
+
+/** A colour's luminance, 0 to 1 (WCAG). Used by every contrast here */
+function luminance(colour: string): number {
+  const [r, g, b] = hexToRgb(colour).map(toLinear)
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
 
 /** Whether a linear colour lies within sRGB, with the prototype's small tolerance. Used by `maxChroma` */
 function inGamut(rgb: Rgb): boolean {

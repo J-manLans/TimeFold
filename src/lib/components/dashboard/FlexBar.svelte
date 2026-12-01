@@ -36,7 +36,7 @@
   import { onMount, untrack } from 'svelte'
   import { Tween } from 'svelte/motion'
   import { cubicOut } from 'svelte/easing'
-  import { balanceText, barReach, barScale, barSide } from '$lib/modules/dashboard/figures'
+  import { balanceText, barReach, barScale, barSide } from '$lib/modules/shared/figures'
 
   // === Props ===
 

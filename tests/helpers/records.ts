@@ -64,15 +64,15 @@ let ids = 0
 
 /**
  * A clicked entry, of the janitor unless another profile is given, running when there is no stop, with any added
- * break. Used by every test that needs work: entry(at('2026-11-16', '08:00'), null) is still running
+ * break, and how it was made and why when that is not a click alone. Used by every test that needs work: entry(at('2026-11-16', '08:00'), null) is still running
  */
 export function entry(
   start: string,
   stop: string | null,
-  { profile = 'p1', id, breakMinutes = 0 }: { profile?: string; id?: string; breakMinutes?: number } = {},
+  { profile = 'p1', id, breakMinutes = 0, ...rest }: Partial<Entry> = {},
 ): Entry {
   ids += 1
-  return { id: id ?? `t${ids}`, profile, start, stop, made: 'clicked', breakMinutes }
+  return { id: id ?? `t${ids}`, profile, start, stop, made: 'clicked', breakMinutes, ...rest }
 }
 
 /** A new random id's shape: a version 4 UUID, as `newId` makes them */

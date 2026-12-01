@@ -6,7 +6,7 @@
   import EditPopup from '$lib/components/edit/EditPopup.svelte'
   import { neonColour } from '$lib/modules/shared/colours'
   import { localDay } from '$lib/modules/shared/counting'
-  import { standsOver } from '$lib/modules/dashboard/figures'
+  import { standsOver } from '$lib/modules/shared/figures'
 
   // Where the profile on screen stands, as a colour: its neon past its line, its base before it. The profile
   // letter and every focus ring wear it
