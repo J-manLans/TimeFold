@@ -1,11 +1,12 @@
 <!--
-  The import's popup ("Handover between machines"), in the popups' frame over the controls side, its heading centred.
-  It asks before anything is replaced: "Importen ersätter den här datorns data med filens, med de val du gör nedan.",
-  when the file was made, then up to three folded lists, each shown only with rows in it: what the file adds, every row
-  ticked; what only this machine has, every row unticked, in the warning colour; and the clashes, one row each with its
-  two versions one under the other as a pick, the file's picked, in the warning colour too. A folded line says how many
-  rows its list holds. "Ersätt" replaces after a copy; "Avbryt", Esc or a click outside changes nothing. A file that is
-  not a record is refused in the same popup; one of a newer version gets the start-up's words and "Hämta senaste".
+  The handover's popup ("Handover between machines"), in the popups' frame over the controls side, its heading
+  centred. It asks before anything is replaced: "Importen ersätter den här datorns data med filens, med de val du
+  gör nedan.", when the file was made, then up to three folded lists, each shown only with rows in it: what the file
+  adds, every row ticked; what only this machine has, every row unticked, in the warning colour; and the clashes,
+  one row each with its two versions one under the other as a pick, the file's picked, in the warning colour too. A
+  folded line says how many rows its list holds. "Ersätt" replaces after a copy; "Avbryt", Esc or a click outside
+  changes nothing. A file that is not a record is refused in the same popup; one of a newer version gets the
+  start-up's words and "Hämta senaste". An export that could not be saved is said here too, under "Exportera".
 -->
 <script lang="ts">
   import { app } from '$lib/app.svelte'
@@ -20,6 +21,10 @@
   let main: ChoiceButton | undefined = $state()
   let asking = $derived(app.importing?.kind === 'asking' ? app.importing : null)
   let refused = $derived(app.importing?.kind === 'refused' ? app.importing.why : null)
+  /** An export that could not be saved, which the popup says in place of an import */
+  let notSaved = $derived(app.importing?.kind === 'not-saved')
+  /** Whether there is nothing to choose, only words to read */
+  let closeOnly = $derived(notSaved || refused === 'not-a-record')
   let made = $derived(asking ? madeLine(asking.file) : null)
   /** Which lists are unfolded; every one starts folded */
   let unfolded = $state<Record<string, boolean>>({})
@@ -81,14 +86,16 @@
 
 <Popup
   open={app.importing !== null}
-  heading="Importera"
+  heading={notSaved ? 'Exportera' : 'Importera'}
   surface="popup"
   over="side"
   centred
   onclose={() => app.cancelImport()}
 >
   <div class="body">
-    {#if refused === 'not-a-record'}
+    {#if notSaved}
+      <p class="line warn">Filen kunde inte sparas.</p>
+    {:else if refused === 'not-a-record'}
       <p class="line warn">Filen är ingen TimeFold-fil, så inget importerades.</p>
     {:else if refused === 'newer'}
       <p class="line">{NEWER.title}</p>
@@ -171,10 +178,10 @@
       </div>
     {/if}
     <div class="buttons">
-      {#if refused !== 'not-a-record'}
+      {#if !closeOnly}
         <ChoiceButton label={refused === 'newer' ? NEWER.main : 'Ersätt'} onclick={confirm} bind:this={main} />
       {/if}
-      <ChoiceButton label={refused === 'not-a-record' ? 'Stäng' : 'Avbryt'} onclick={() => app.cancelImport()} />
+      <ChoiceButton label={closeOnly ? 'Stäng' : 'Avbryt'} onclick={() => app.cancelImport()} />
     </div>
     {#if refused === 'newer'}
       <p class="note">{NEWER.note}</p>

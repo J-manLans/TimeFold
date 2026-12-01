@@ -79,12 +79,13 @@ export interface LockedPanel {
 }
 
 /**
- * The import's popup while it is open ("Handover between machines"): the file and its lists with the owner's picks, or
- * the reason the file is refused, a file that is not a record or one of a newer version
+ * The handover's popup while it is open ("Handover between machines"): a file to import and its lists with the owner's
+ * picks, the reason a file is refused, one that is not a record or of a newer version, or an export that was not saved
  */
 export type Importing =
   | { kind: 'asking'; file: TimeRecord; comparison: Comparison; picks: Picks }
   | { kind: 'refused'; why: 'not-a-record' | 'newer' }
+  | { kind: 'not-saved' }
 
 /**
  * What the edit popup has open: an entry chosen from a list, or the gap a forgotten entry is written in, and whether it
@@ -156,7 +157,7 @@ class AppState {
   savedId = $state<string | null>(null)
   /** Whether the sides stack, the dashboard over the controls ("A narrow window stacks the dashboard over the controls") */
   stacked = $state(false)
-  /** The import's popup while it is open, or null */
+  /** The handover's popup while it is open, or null */
   importing = $state<Importing | null>(null)
 
   /** The theme in force on screen */
@@ -389,13 +390,18 @@ class AppState {
   }
 
   /**
-   * "Exportera": the record written as a handover file through the save dialog ("Handover between machines"). Used by
+   * "Exportera": the record written as a handover file through the save dialog ("Handover between machines"). A file
+   * saved and a cancelled dialog show nothing; a file that could not be saved opens the popup, which says so. Used by
    * the button, greyed out while any job runs
-   * @returns whether it was saved; false when the dialog was cancelled
    */
-  async exportNow(): Promise<boolean> {
-    if (this.record === null || this.running !== null) return false
-    return exportRecord(this.record)
+  async exportNow(): Promise<void> {
+    if (this.record === null || this.running !== null) return
+    try {
+      await exportRecord(this.record)
+    } catch (error) {
+      console.error('The export could not be saved', error)
+      this.importing = { kind: 'not-saved' }
+    }
   }
 
   /**
@@ -448,7 +454,7 @@ class AppState {
     await this.#saveMachine()
   }
 
-  /** The import's popup closed, nothing changed. Used by "Avbryt", Esc and a click outside */
+  /** The handover's popup closed, nothing changed. Used by "Avbryt", "Stäng", Esc and a click outside */
   cancelImport(): void {
     this.importing = null
   }
