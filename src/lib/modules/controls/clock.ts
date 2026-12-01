@@ -5,7 +5,7 @@
  * record.
  */
 
-import { localDay, timeOfDay } from '$lib/modules/shared/counting'
+import { localDay, minuteOf, timeOfDay } from '$lib/modules/shared/counting'
 import { dayInWords } from '$lib/modules/shared/dates'
 import { durationText } from '$lib/modules/shared/timeInput'
 import { newId, toTimestamp, type Entry, type Timestamp, type TimeRecord, type Day } from '$lib/modules/shared/record'
@@ -20,43 +20,48 @@ export interface LateKept {
   day: Day
 }
 
-/** What a click did, kept by the app (never in the record) so it can be undone */
+/**
+ * What a click did, kept by the app (never in the record) so it can be undone. `at` is the click itself, to the second,
+ * which the undo's time counts from; the record has its minute
+ */
 export type Click =
   | { kind: 'start'; at: Timestamp; started: string }
   | { kind: 'stop'; at: Timestamp; stopped: string }
   | { kind: 'switch'; at: Timestamp; stopped: string; started: string }
-  | { kind: 'continue'; at: Timestamp; continued: string; stopped?: string }
+  | { kind: 'continue'; at: Timestamp; continued: string; stoppedAt: Timestamp; stopped?: string }
   | { kind: 'break'; at: Timestamp; entry: string; from: number; to: number }
 
 /**
  * The start/stop button pressed with `profileId` on screen, at `now`: stops that profile's running entry, or else
- * stops whatever runs and starts an entry for it, so at most one entry runs. A start in the same second the profile's
- * own entry stopped would touch it, and touching entries of one profile are one, so it runs that entry on instead
+ * stops whatever runs and starts an entry for it, so at most one entry runs. The record gets the minute on the clock,
+ * 15:40:50 as 15:40 ("A click is saved as the minute on the clock"). A start in the same minute the profile's own entry
+ * stopped would touch it, and touching entries of one profile are one, so it runs that entry on instead
  * ("Two entries join by docking"). Used by the button on every click.
  * @returns the changed record, and the click for the undo
  */
 export function press(record: TimeRecord, profileId: string, now: Date): { record: TimeRecord; click: Click } {
   const at = toTimestamp(now)
+  const minute = toTimestamp(new Date(minuteOf(now.getTime())))
   const running = record.entries.find((e) => e.stop === null)
 
   if (running?.profile === profileId) {
-    const entries = record.entries.map((e) => (e.id === running.id ? { ...e, stop: at } : e))
+    const entries = record.entries.map((e) => (e.id === running.id ? { ...e, stop: minute } : e))
     return { record: { ...record, entries }, click: { kind: 'stop', at, stopped: running.id } }
   }
 
-  const stoppedFirst = record.entries.map((e) => (e === running ? { ...e, stop: at } : e))
-  const touched = stoppedFirst.find((e) => e.profile === profileId && e.stop === at)
+  const stoppedFirst = record.entries.map((e) => (e === running ? { ...e, stop: minute } : e))
+  const touched = stoppedFirst.find((e) => e.profile === profileId && e.stop === minute)
   if (touched) {
     const entries = stoppedFirst.map((e) => (e === touched ? { ...e, stop: null } : e))
     const click: Click = running
-      ? { kind: 'continue', at, continued: touched.id, stopped: running.id }
-      : { kind: 'continue', at, continued: touched.id }
+      ? { kind: 'continue', at, continued: touched.id, stoppedAt: minute, stopped: running.id }
+      : { kind: 'continue', at, continued: touched.id, stoppedAt: minute }
     return { record: { ...record, entries }, click }
   }
   const started: Entry = {
     id: newId(),
     profile: profileId,
-    start: at,
+    start: minute,
     stop: null,
     made: 'clicked',
     breakMinutes: 0,
@@ -122,7 +127,7 @@ export function undo(record: TimeRecord, click: Click, now: Date, windowSeconds:
 
   const runsOn = (e: Entry): Entry => ({ ...e, stop: null })
   if (click.kind === 'continue') {
-    const stopsAgain = (e: Entry): Entry => ({ ...e, stop: click.at })
+    const stopsAgain = (e: Entry): Entry => ({ ...e, stop: click.stoppedAt })
     const entries = record.entries.map((e) =>
       e.id === click.continued ? stopsAgain(e) : e.id === click.stopped ? runsOn(e) : e,
     )

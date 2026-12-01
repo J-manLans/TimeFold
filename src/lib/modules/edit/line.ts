@@ -7,6 +7,8 @@
  * milliseconds since the epoch.
  */
 
+import { minuteOf } from '$lib/modules/shared/counting'
+
 // ======================================
 //                 API
 // ======================================
@@ -805,11 +807,6 @@ function minutesOf(part: View): number {
  */
 function snapNear(time: number, points: number[]): number {
   return points.reduce((best, p) => (Math.abs(time - p) < Math.abs(time - best) ? p : best), snap(time))
-}
-
-/** A time with its seconds dropped. Used by the minute steps, so a stepped time is at :00 */
-function minuteOf(time: number): number {
-  return Math.floor(time / MINUTE) * MINUTE
 }
 
 /** One step from a time toward another, never past it. Used by the break's wall */

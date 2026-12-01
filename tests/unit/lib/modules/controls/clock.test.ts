@@ -29,7 +29,7 @@ function moment(day: string, time: string): Date {
 // === Tests ===
 
 describe('pressing start with nothing running starts an entry', () => {
-  it('starts a clicked entry at the press, to the second, with a new random id', () => {
+  it('starts a clicked entry at the minute of the press, with a new random id', () => {
     const before = record([entry(at('2026-11-13', '08:00'), at('2026-11-13', '14:00'), { id: 'e1' })])
 
     const { record: after, click } = press(before, JANITOR, moment('2026-11-16', '08:02:15'))
@@ -38,7 +38,7 @@ describe('pressing start with nothing running starts an entry', () => {
     expect(id).toMatch(UUID)
     expect(after.entries).toEqual([
       ...before.entries,
-      { id, profile: JANITOR, start: at('2026-11-16', '08:02:15'), stop: null, made: 'clicked', breakMinutes: 0 },
+      { id, profile: JANITOR, start: at('2026-11-16', '08:02'), stop: null, made: 'clicked', breakMinutes: 0 },
     ])
     expect(click).toEqual({ kind: 'start', at: at('2026-11-16', '08:02:15'), started: id })
   })
@@ -55,40 +55,65 @@ describe('pressing stop ends the running entry', () => {
   })
 })
 
-describe("a start that touches the end of the profile's own entry continues that entry", () => {
-  // Stopped at 08:02:15, and started again in the same second: the two would touch, and touching entries are one
-  const stopped = (): TimeRecord =>
-    record([entry(at('2026-11-16', '07:58'), at('2026-11-16', '08:02:15'), { id: 'e1' })])
+describe('a click is saved as the minute on the clock, its seconds dropped', () => {
+  it('saves a start at 07:58:24 and a stop at 12:10:50 as 07:58 and 12:10', () => {
+    const started = press(record([]), JANITOR, moment('2026-11-16', '07:58:24')).record
+    const { record: after } = press(started, JANITOR, moment('2026-11-16', '12:10:50'))
 
-  it('runs the entry on rather than starting a new one', () => {
-    const { record: after, click } = press(stopped(), JANITOR, moment('2026-11-16', '08:02:15'))
-
-    expect(after.entries).toEqual([{ ...stopped().entries[0], stop: null }])
-    expect(click).toEqual({ kind: 'continue', at: at('2026-11-16', '08:02:15'), continued: 'e1' })
+    expect(after.entries[0]).toMatchObject({ start: at('2026-11-16', '07:58'), stop: at('2026-11-16', '12:10') })
   })
 
-  it('starts a new entry a second later, when the two would not touch', () => {
-    const { record: after } = press(stopped(), JANITOR, moment('2026-11-16', '08:02:16'))
+  it('keeps a start at 23:59:40 on its day', () => {
+    const { record: after } = press(record([]), JANITOR, moment('2026-11-16', '23:59:40'))
+
+    expect(after.entries[0].start).toBe(at('2026-11-16', '23:59'))
+  })
+
+  it('saves 20 seconds across a change of minute as a minute', () => {
+    const started = press(record([]), JANITOR, moment('2026-11-16', '10:00:50')).record
+    const { record: after } = press(started, JANITOR, moment('2026-11-16', '10:01:10'))
+
+    expect(after.entries[0]).toMatchObject({ start: at('2026-11-16', '10:00'), stop: at('2026-11-16', '10:01') })
+  })
+
+  it('stays in the second 03:30 on the night the clocks go back', () => {
+    const { record: after } = press(record([]), JANITOR, new Date('2026-10-25T03:30:40+02:00'))
+
+    expect(after.entries[0].start).toBe('2026-10-25T03:30:00+02:00')
+  })
+})
+
+describe("a start that touches the end of the profile's own entry continues that entry", () => {
+  // Stopped at 08:02:10, saved as 08:02: a start in the same minute touches it, and touching entries are one
+  const stopped = (): TimeRecord => record([entry(at('2026-11-16', '07:58'), at('2026-11-16', '08:02'), { id: 'e1' })])
+
+  it('runs the entry on rather than starting a new one', () => {
+    const { record: after } = press(stopped(), JANITOR, moment('2026-11-16', '08:02:50'))
+
+    expect(after.entries).toEqual([{ ...stopped().entries[0], stop: null }])
+  })
+
+  it('starts a new entry a minute later, when the two would not touch', () => {
+    const { record: after } = press(stopped(), JANITOR, moment('2026-11-16', '08:03:00'))
 
     expect(after.entries).toHaveLength(2)
   })
 
-  it('is undone by stopping it again where it stopped, its label a start', () => {
-    const { record: after, click } = press(stopped(), JANITOR, moment('2026-11-16', '08:02:15'))
+  it('is undone by stopping it again at the minute it stopped, its label a start', () => {
+    const { record: after, click } = press(stopped(), JANITOR, moment('2026-11-16', '08:02:50'))
 
-    expect(undo(after, click, moment('2026-11-16', '08:02:20'), UNDO_SECONDS)).toEqual(stopped())
+    expect(undo(after, click, moment('2026-11-16', '08:02:55'), UNDO_SECONDS)).toEqual(stopped())
     expect(clickLabel(after, click)).toBe('start 08:02')
   })
 
-  it('continues it in a switch too, the other profile stopped, and undoes both', () => {
-    const before = record([
-      entry(at('2026-11-16', '07:58'), at('2026-11-16', '08:02:15'), { id: 'e1' }),
-      entry(at('2026-11-16', '08:02:15'), null, { id: 'e2', profile: DEVELOPMENT }),
-    ])
-    const { record: after, click } = press(before, JANITOR, moment('2026-11-16', '08:02:15'))
+  it('continues it in a switch away and back, leaving the other profile 0 minutes, and undoes both', () => {
+    const running = record([entry(at('2026-11-16', '08:00'), null, { id: 'e1' })])
+    const away = press(running, DEVELOPMENT, moment('2026-11-16', '10:00:10')).record
+    const { record: after, click } = press(away, JANITOR, moment('2026-11-16', '10:00:40'))
 
-    expect(after.entries.filter((e) => e.stop === null).map((e) => e.id)).toEqual(['e1'])
-    expect(undo(after, click, moment('2026-11-16', '08:02:20'), UNDO_SECONDS)).toEqual(before)
+    expect(after.entries[0]).toEqual(running.entries[0])
+    expect(after.entries[1]).toMatchObject({ start: at('2026-11-16', '10:00'), stop: at('2026-11-16', '10:00') })
+    expect(undo(after, click, moment('2026-11-16', '10:00:45'), UNDO_SECONDS)).toEqual(away)
   })
 })
 
@@ -134,6 +159,15 @@ describe('the undo reverses exactly the last click within its seconds', () => {
     const { record: switched, click } = press(before, DEVELOPMENT, moment('2026-11-16', '13:00'))
 
     expect(undo(switched, click, moment('2026-11-16', '13:00:14'), UNDO_SECONDS)).toEqual(before)
+  })
+})
+
+describe("the undo's seconds count from the click itself, not from the minute it is saved as", () => {
+  it('lets a stop at 10:05:50 run on when undone at 10:05:55', () => {
+    const before = record([entry(at('2026-11-16', '07:58'), null, { id: 'e1' })])
+    const { record: stopped, click } = press(before, JANITOR, moment('2026-11-16', '10:05:50'))
+
+    expect(undo(stopped, click, moment('2026-11-16', '10:05:55'), UNDO_SECONDS)).toEqual(before)
   })
 })
 

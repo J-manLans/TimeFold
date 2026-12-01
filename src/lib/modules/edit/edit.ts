@@ -16,7 +16,7 @@ import {
   type Span,
   type View,
 } from '$lib/modules/edit/line'
-import { timeOfDay } from '$lib/modules/shared/counting'
+import { minuteOf, timeOfDay } from '$lib/modules/shared/counting'
 import { newId, toTimestamp, type Entry, type Made, type Profile, type TimeRecord } from '$lib/modules/shared/record'
 
 // ======================================
@@ -31,7 +31,8 @@ import { newId, toTimestamp, type Entry, type Made, type Profile, type TimeRecor
 export function lineForEntry(record: TimeRecord, entryId: string, now: number): LineState | null {
   const entry = record.entries.find((e) => e.id === entryId)
   if (!entry) return null
-  return openLine(spanOf(entry, now), othersThan(record, entryId, now), now, entry.stop === null)
+  const minute = minuteOf(now)
+  return openLine(spanOf(entry, minute), othersThan(record, entryId, minute), minute, entry.stop === null)
 }
 
 /**
@@ -39,7 +40,8 @@ export function lineForEntry(record: TimeRecord, entryId: string, now: number): 
  * "+": the always-shown one runs up to `now`.
  */
 export function lineForGap(record: TimeRecord, gap: View, profile: string, now: number): LineState {
-  return openGap(gap, othersThan(record, '', now), profile, now)
+  const minute = minuteOf(now)
+  return openGap(gap, othersThan(record, '', minute), profile, minute)
 }
 
 /**

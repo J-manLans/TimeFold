@@ -35,10 +35,11 @@ calendar, and a period's edge would take hours from the wrong side.
 **Built by:** Reports.
 
 **Decision:** a click saves the minute the clock shows, its seconds dropped: 15:40:50 is saved as 15:40:00. This holds
-for a start, a stop and both halves of a switch, and it is how a time set by the minute is already saved ("A clicked
-handle steps by the minute"). So the times on screen, an entry's length, the days, the balance and the ceiling are whole
-minutes that add up, on the screen and in the report. The times keep their written form, the seconds as ":00". The exact
-moment of the last click is kept only by the app, for the undo ("The last click can be undone for a few seconds").
+for a start, a stop and both halves of a switch, and it is how a time set by the minute is saved ("A clicked handle
+steps by the minute"). The edit line's now is that minute too, so an entry dragged to now, or written against it, has no
+seconds. So the times on screen, an entry's length, the days, the balance and the ceiling are whole minutes that add up,
+on the screen and in the report. The times keep their written form, the seconds as ":00". The exact moment of the last
+click is kept only by the app, for the undo ("The last click can be undone for a few seconds").
 
 A profile started again in the minute it stopped touches its own entry, so that entry runs on ("Two entries join by
 docking"). Every click's entry is kept, however short, one of 0 minutes too, until the owner deletes it; its length is
@@ -67,16 +68,6 @@ would also have to keep the exact start while closed. ":00" cut from the saved t
 ways, where a restart compares them as text.
 
 **Revisit if:** very short entries have to be deleted often.
-
-**Cases:**
-
-- Started at 07:58:24 and stopped at 12:10:50, no break: saved 07:58:00–12:10:00, 4:12.
-- A start at 23:59:40: saved as 23:59:00, on the same day.
-- A stop at 10:05:50, undone at 10:05:55: the entry runs on.
-- Stopped at 10:00:10 and started again on the same profile at 10:00:50: one entry, running on.
-- Janitor work from 08:00, a switch to Utveckling at 10:00:10 and back at 10:00:40: the janitor entry runs on, and
-  Utveckling has an entry 10:00–10:00.
-- Started at 10:00:50 and stopped at 10:01:10: saved as 1 minute.
 
 ## A day owes its expected hours only when work started on it (2026-11-14)
 
