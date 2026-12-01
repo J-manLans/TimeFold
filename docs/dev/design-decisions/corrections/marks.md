@@ -10,7 +10,7 @@ The mark is stored from the first entry, and an edited or hand-written entry als
 a reason"). In the lists, an entry that was not clicked carries an "e" tag after its break's, from _editera_, in
 "Senaste" and "Visa alla" alike, the same for an edited entry and a written one; "Visa alla" also shows its reason under
 the row, "ändrad: …" for an edited entry and "tillagd: …" for a written one. Showing the mark itself in the report is
-not decided; see "Corrected entries in the report", in `codebase-ideas.md`.
+not decided; see "Corrected entries in the report", in `open-questions.md`.
 
 **Why:** honesty in reporting: the boss can trust that a time set by hand is known to be one. Stored from the start, the
 mark is right for every entry; added later, it would be missing on all entries before it.

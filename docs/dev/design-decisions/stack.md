@@ -110,8 +110,8 @@ record, its copies and the settings) untouched, and uninstalling keeps it unless
 version is major.minor.patch, raised by hand in `tauri.conf.json`, `package.json` and `Cargo.toml` alike, by the release
 procedure: one minor version per phase (Phase 1 ships as `0.1.0`), a patch for a fix between phases, and `1.0.0` the day
 the app is finished and the Excel backup goes. A record from a newer version, refused with the message to update ("The
-record is one JSON file"), offers the releases page. In the last phase the app gains an updater: it notices a new
-release and offers to install it.
+record is one JSON file"), offers the releases page. In Reports the app gains an updater: it notices a new release and
+offers to install it.
 
 **Why:** the dual-boot Windows has no dev setup and should never need one; it only receives a finished app, as the work
 machine will every time the app changes. A tag builds only what the owner means to use. Releases for Linux too mean the
@@ -125,7 +125,7 @@ meant to use. The `.exe` alone: no backup if it fails, and no form for an IT dep
 installs per machine. The updater from the start: signing keys and setup for a problem that does not exist while one
 person installs by hand.
 
-**Revisit if:** releases come so often that installing by hand is a chore, before the last phase.
+**Revisit if:** releases come so often that installing by hand is a chore, before Reports builds the updater.
 
 **Cases:**
 

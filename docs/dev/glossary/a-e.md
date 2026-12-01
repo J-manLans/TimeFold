@@ -33,9 +33,6 @@ shown as signed hours beside the pay estimate ("The ceiling's trend", in `design
 colours of the profile on screen (grey for the balance profile), with hours over it in the neon; a timeline of the
 month's hours, the profile on screen's lit and the others' faded ("The ceiling wheel", in `design-decisions/`).
 
-**Controls side.** The left side of the main screen: the start/stop button, the profile button, the status line, "Lägg
-till paus" and the menu. What the owner presses.
-
 **Clash.** At an import, two versions of one thing that cannot both stand, one from the file and one from this machine,
 such as an entry edited on both or a profile's two names; the owner picks one ("Handover between machines", in
 `design-decisions/`).
@@ -43,11 +40,17 @@ such as an entry edited on both or a profile's two names; the owner picks one ("
 **Coming value.** A setting saved for a later day, shown as a quiet note under the value in force until its day, when it
 takes over; its "×" takes it back ("The menu has tabs, with every value locked behind "Ändra"", in `design-decisions/`).
 
+**Controls side.** The left side of the main screen: the start/stop button, the profile button, the status line, "Lägg
+till paus" and the menu. What the owner presses.
+
 **Daily copy.** The record as it stood when the app started on a day, kept in `copies/` beside it once it has passed the
 check, unless it is the same as the newest; the last 31 are kept. What the **Recovery screen** offers.
 
 **Dashboard.** The right side of the main screen, a dark or slate-blue panel: the balance, the flex bar, the ceiling
 wheel, the pay estimate and the recent entries. What the owner reads.
+
+**Date button.** The date a value counts from, with a calendar icon, between "från" and "Spara"; it opens the calendar
+("A value's date is picked in a calendar", in `design-decisions/`).
 
 **Day total.** The time worked on one calendar day, midnight to midnight, minus added breaks. What a day adds to the
 balance, and what the day's result shows at stop.

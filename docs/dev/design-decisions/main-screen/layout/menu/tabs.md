@@ -1,15 +1,18 @@
-# Main screen: the menu
+# Main screen: the menu's tabs
 
-The menu's tabs and its values locked behind "Ändra". Each decision follows the template in `../../README.md`, and is
-cited by its title.
+The menu's tabs, and its values locked behind "Ändra". How a value's date is picked has its own file beside this one.
+Each decision follows the template in `../../../README.md`, and is cited by its title.
 
-## The menu has tabs, with every value locked behind "Ändra" (2026-11-17)
+## The menu has tabs, with every value locked behind "Ändra" (2026-12-01)
 
-**Decision:** the menu has three tabs across its top: **Profiler**, **Tid** and **Om** ("The Om tab shows the version").
-Profiler is selected when the menu opens, and one tab's content shows at a time; switching fades from one to the next.
-The head ("Meny", the theme and motion buttons, and the × the menu button became) sits close on the tabs, and both stay
-put: only the tab's content scrolls, up to the tabs' line, so nothing passes under the × and the tabs are always in
-reach. Beside the "Meny" heading sits the theme button ("A light or dark theme, following the system").
+**Built by:** Reports, for the Rapport tab, and for the date button with "Spara" and "Avbryt" after it.
+
+**Decision:** the menu has four tabs across its top: **Profiler**, **Tid**, **Rapport** ("The report is made in the
+Rapport tab") and **Om** ("The Om tab shows the version"). Profiler is selected when the menu opens, and one tab's
+content shows at a time; switching fades from one to the next. The head ("Meny", the theme and motion buttons, and the ×
+the menu button became) sits close on the tabs, and both stay put: only the tab's content scrolls, up to the tabs' line,
+so nothing passes under the × and the tabs are always in reach. Beside the "Meny" heading sits the theme button ("A
+light or dark theme, following the system").
 
 - **Profiler:** first, one row of the settings for every profile, set apart from the profiles by a line: "Efter skatt",
   a checkbox drawn as the app's own, so every engine shows it alike (checked, the neon of the profile on screen with a
@@ -34,28 +37,30 @@ reach. Beside the "Meny" heading sits the theme button ("A light or dark theme, 
 
 Every value is locked: its label, then its text, with "Ändra" under the text. "Ändra" turns into the value's field in
 its own place, and the text above stays as it was, so the old value reads while the new one is typed; the text changes
-only when the value is saved. Enter confirms, and Esc or a click anywhere outside the open value aborts; Enter on a
-value as it opened does what Esc does, nothing saved and no date asked. Esc closes only the open value, wherever the
-focus is, and the next Esc closes the menu. The flex-day calendar is not a value and has no "Ändra". Values that change
-the counting (full time, the split, a salary or rate) then ask "Gäller från": on Enter the field turns, in the same
-place, into what waits and its date ("38h 30min från", a date field opening on the first of next month, which the owner
-may move to any day, "Settings change from a date"), and a second Enter saves it. A value shows what is in force today;
-one saved for a later day shows as a quiet note in the note size under it ("2 100 € från 1 dec"), until its day, when it
-takes over by itself, the menu reading the date each time it opens. A small "×" after the note takes it back: the first
-click turns it red, the second takes it back, refused with its reason in the warning red when the janitor's hours would
-then pass full time, as a save would be. Under each, "Tidigare värden" with a count opens its earlier values and the
-dates they held. The split's slider has no "Ändra": it can always be moved, and its first move folds open "från", the
-date and "Spara" and "Avbryt" under it, as a profile row unfolds; moved back to the saved value, they fold shut again,
-as if nothing was moved; "Spara" or Enter saves, and "Avbryt", Esc or a click outside drops the move, the slider and its
-numbers going back, and folds it shut. A value saved from a date that would not fit beside another setting on some day
-from that date is refused, its date left open with the reason in the warning red ("The other profiles share a ceiling");
-changing the date clears it. A name is saved at once on Enter, with no date and no history, since no count depends on
-them. Closing the menu drops anything left open in it. Only one value is open for editing at a time: "Ändra" on another
-aborts the open one, and saving one value never resets another or moves the focus away from where the owner is. Colours
-and the theme change at once, from their pickers and button. "Efter skatt" changes at once too. "Skatt och avgifter" is
-a tag drawn as an edit's "paus" tag, in its size and border, lighting under the pointer, that opens a field in its own
-border, as the "paus" tag does ("An edited entry's break"): Enter keeps it, and Esc or a click outside drops it; a value
-out of 0 to under 100 is refused, its field red and open.
+only when the value is saved. Enter confirms, and Esc or a click anywhere outside the open value aborts, an open
+calendar closing first ("A value's date is picked in a calendar"); Enter on a value as it opened does what Esc does,
+nothing saved and no date asked. Esc closes only the open value, wherever the focus is, and the next Esc closes the
+menu. The flex-day calendar is not a value and has no "Ändra". Values that change the counting (full time, the split, a
+salary or rate) then ask "Gäller från": on Enter the field turns, in the same place, into what waits, its date button,
+"Spara" and "Avbryt" ("38h 30min från", then the first of next month, which the owner may move, "Settings change from a
+date"); "Spara" has the focus, so a second Enter saves it. On a button, Enter presses that button. Where the row wraps,
+"Spara" and "Avbryt" move together. A value shows what is in force today; one saved for a later day shows as a quiet
+note in the note size under it ("2 100 € från 1 dec"), until its day, when it takes over by itself, the menu reading the
+date each time it opens. A small "×" after the note takes it back: the first click turns it red, the second takes it
+back, refused with its reason in the warning red when the janitor's hours would then pass full time, as a save would be.
+Under each, "Tidigare värden" with a count opens its earlier values and the dates they held. The split's slider has no
+"Ändra": it can always be moved, and its first move folds open "från", the date button and "Spara" and "Avbryt" under
+it, as a profile row unfolds; moved back to the saved value, they fold shut again, as if nothing was moved; "Spara", or
+Enter on the slider, saves, and "Avbryt", Esc or a click outside drops the move, the slider and its numbers going back,
+and folds it shut. A value saved from a date that would not fit beside another setting on some day from that date is
+refused, its date left open with the reason in the warning red ("The other profiles share a ceiling"); changing the date
+clears it. A name is saved at once on Enter, with no date and no history, since no count depends on them. Closing the
+menu drops anything left open in it. Only one value is open for editing at a time: "Ändra" on another aborts the open
+one, and saving one value never resets another or moves the focus away from where the owner is. Colours and the theme
+change at once, from their pickers and button. "Efter skatt" changes at once too. "Skatt och avgifter" is a tag drawn as
+an edit's "paus" tag, in its size and border, lighting under the pointer, that opens a field in its own border, as the
+"paus" tag does ("An edited entry's break"): Enter keeps it, and Esc or a click outside drops it; a value out of 0 to
+under 100 is refused, its field red and open.
 
 **Why:** tabs keep the names in a fixed place while the content swaps calmly below them. A value that changes past and
 future counts should not move by a stray click, and Enter, Esc and a click outside work as they do everywhere else
@@ -82,11 +87,15 @@ one pushes the others down, and one is always open anyway. One long menu to scro
 "saldo" tag on the profile with the balance: it named a concept without showing it, and even the owner did not read it
 right; the colour ring ties every profile to its figures instead.
 
-**Revisit if:** the menu needs more than three or four sections.
+**Revisit if:** the menu needs more than four sections.
+
+**Cases:**
+
+- The split moved and the focus on "Avbryt": Enter drops the move, and nothing is saved.
 
 ## The Om tab shows the version (2026-11-28)
 
-**Decision:** the menu's third tab, **Om**, holds the app's version, "TimeFold 0.5.0", read from the app itself so it is
+**Decision:** the menu's last tab, **Om**, holds the app's version, "TimeFold 0.5.0", read from the app itself so it is
 never typed by hand, and under it one line: "Klicka in, klicka ut. Resten räknar TimeFold." Nothing else: no about or
 help pages. It is built as the other tabs are, with their fade and their sizes.
 

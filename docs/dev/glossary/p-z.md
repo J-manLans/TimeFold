@@ -2,14 +2,16 @@
 
 Terms P–Z, in alphabetical order. The index and the rules for terms are in `README.md`.
 
-**Padlock.** In the flex-day calendar, the small lock beside the month name: opened, days gone by can be marked or
-unmarked as flex days; it shuts again when the menu closes. A weekend and a day worked stay locked either way.
-
-**Pay kind.** How a profile is paid: the profile with the balance a monthly salary (Månadslön), every other profile a
-rate per hour (Timlön). Shown after the profile's name on the report.
+**Padlock.** In a calendar, the small lock beside the month name: opened, days gone by can be marked or unmarked as flex
+days, or picked as a value's date. The flex days' shuts again on leaving the tab or closing the menu, and the date's
+each time its calendar opens. A day before the record's first day stays locked either way, and for flex days a weekend
+and a day worked too.
 
 **Pay estimate.** A rough figure of the month's pay: salaries plus hours times rates, for the owner only; never in the
 report.
+
+**Pay kind.** How a profile is paid: the profile with the balance a monthly salary (Månadslön), every other profile a
+rate per hour (Timlön). Shown after the profile's name on the report.
 
 **Peek.** Resting the pointer on something to see what it hides: on the ceiling wheel's band, which winds the over lap
 back so the first lap shows whole; on the "Visa alla" card behind the edit popup, which fades the edit so the list reads
@@ -48,6 +50,15 @@ one of them, such as `--spacing-md`.
 **Settings file.** Each machine's own `settings.json` beside the record, holding what belongs to that computer: the
 theme and the motion; never in the record or the handover.
 
+**Shared look.** A look more than one part of the screen wears, written once as a class, an attachment or a component:
+the tag, the small button, the caps heading, the fields.
+
+**Sketch.** A quick try of one look before it is decided, in `docs/dev/sketches/`; what it settles goes to its decision,
+and it goes once that is built. Not the **Prototype**.
+
+**Small deviations.** In a report, the days whose net change is under 5 minutes, left off the list of days and summed in
+its closing line, "Små avvikelser under månaden".
+
 **Spill (a break's).** In a divided entry, the part of the break that no longer fits its part moving to the other, as a
 drag shrinks it; only until a tag is set, after which each part keeps its own.
 
@@ -59,25 +70,16 @@ room on both sides. Called **narrow** in the prototype.
 not (at 0 or below). Its letter, its small circle and the focus outline wear it, the neon past the line and the base
 before it.
 
-**Shared look.** A look more than one part of the screen wears, written once as a class, an attachment or a component:
-the tag, the small button, the caps heading, the fields.
-
-**Sketch.** A quick try of one look before it is decided, in `docs/dev/sketches/`; what it settles goes to its decision,
-and it goes once that is built. Not the **Prototype**.
-
-**Small deviations.** In a report, the days whose net change is under 5 minutes, left off the list of days and summed in
-its closing line, "Små avvikelser under månaden".
-
 **Surface.** A part of the screen with its own colours that the shared looks sit on: the controls side, the dashboard,
 the menu, a popup. Each names its colours under the same five names.
 
-**Type set.** One of the four text styles all text outside the figures wears: heading, body, label and caps.
+**Tip.** The small label that follows the pointer over a button, to its right, edged in a profile's colour: what the
+undo would undo, or what the start button would stop. With keyboard focus it shows under the button.
 
 **Today's pie.** The small ring of slices beside the status line: one per hour the profile with the balance is expected
 to work today, filling as each is worked, live, and the neon lapping over it past them.
 
-**Tip.** The small label that follows the pointer over a button, to its right, edged in a profile's colour: what the
-undo would undo, or what the start button would stop. With keyboard focus it shows under the button.
+**Type set.** One of the four text styles all text outside the figures wears: heading, body, label and caps.
 
 **Walk (an entry).** On the entry line, to move an entry past a neighbour of its own profile: dock onto it, stretch past
 it, and bring the other handle over; the neighbour is let go whole and the entry carries on beyond it.

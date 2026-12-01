@@ -50,6 +50,9 @@ and pruning count by it.
 **Month line.** In the "Visa alla" popup, the quiet line where the list crosses into a month, naming it and its year
 ("november 2026"). The recent list has none.
 
+**Month nav.** A month's name between its arrows, "‹ november 2026 ›": over a calendar's days, and alone in the Rapport
+tab. Not a **Month line**.
+
 **Motion.** The app's own setting for whether anything moves: **Animerat** or **Stilla** (nothing moves), set with the
 motion switch beside the theme button and following the system's reduced-motion setting until it is first clicked; in
 the settings file.

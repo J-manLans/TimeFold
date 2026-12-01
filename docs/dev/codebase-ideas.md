@@ -4,15 +4,6 @@ Ideas that are not a problem now, one entry each, opening with **Returns when:**
 make it matter). Read at a docs sweep, when the owner asks about the subject, or when the owner says to. Problems in
 what is built go to `open-questions.md` instead.
 
-## Corrected entries in the report
-
-**Returns when:** the Reports part is built.
-
-The record marks each entry clicked, written by hand or edited ("Entries remember how they were made", in
-`design-decisions/`), and the report already shows an edit's reason on a day it lists ("The report lists the days the
-balance moved"). The report could also show the mark itself, such as a small sign beside a hand-set time on the days
-page. Not vital: the reason already tells the boss a time was set afterwards, and a clean report may read better.
-
 ## Merging two machines' records at import
 
 **Returns when:** the owner often picks rows on both sides of an import for the same day, or wants a handover with no
@@ -37,11 +28,12 @@ record reads fine, so getting the copy back means closing the app and copying th
 ## A tray icon, with autostart
 
 **Returns when:** the owner wants to learn how a tray app is made, or opens the app many times a day just to see what
+runs.
 
-runs. An icon in the system tray: closing the window hides it instead of quitting; clicking the icon brings it back; its
-menu offers start and stop; the icon could take the running profile's colour. With it, autostart becomes worth having,
-the app starting at login into the tray only, through Tauri's autostart plugin (the Windows run-at-login entry, a file
-in `~/.config/autostart/` on Linux). On GNOME, tray icons need an extension. Mainly a way for the owner to learn the
+An icon in the system tray: closing the window hides it instead of quitting; clicking the icon brings it back; its menu
+offers start and stop; the icon could take the running profile's colour. With it, autostart becomes worth having, the
+app starting at login into the tray only, through Tauri's autostart plugin (the Windows run-at-login entry, a file in
+`~/.config/autostart/` on Linux). On GNOME, tray icons need an extension. Mainly a way for the owner to learn the
 process; the app gains little ("A plain window app", in `design-decisions/`).
 
 ## Winding the wheel back by dragging
@@ -54,9 +46,10 @@ full on release. It would replace the hover peek on the same wheel, and adds the
 ## An English translation
 
 **Returns when:** someone who does not read Swedish wants to use the app ("The app is in Swedish", in
+`design-decisions/`).
 
-`design-decisions/`). The interface and the report in English beside Swedish, chosen per machine like the theme. The
-name, TimeFold, is English already.
+The interface and the report in English beside Swedish, chosen per machine like the theme. The name, TimeFold, is
+English already.
 
 ## Coverage and mutation testing, as one sweep
 
@@ -129,8 +122,8 @@ owner's:
 4. **Hardening.** A Content Security Policy in `tauri.conf.json`, now `null`, tested against the pointer light and the
    fonts; the Rust side refusing a copy's date not shaped `YYYY-MM-DD`; two-factor login on the GitHub account the
    installers come from.
-5. **Updating.** The updater, planned for the last phase, signs releases with a key of its own, kept out of the repo.
-   For machines IT installs, IT may rather push each `.msi` itself; asked of IT.
+5. **Updating.** The updater, planned for Reports, signs releases with a key of its own, kept out of the repo. For
+   machines IT installs, IT may rather push each `.msi` itself; asked of IT.
 6. **Upkeep.** Who answers questions and fixes faults, and on whose time. Agreed with the school before the rollout,
    with what upkeep covers (faults, new Windows versions, small requests) and what is new work.
 7. **Phones.** The others want it on Android or iPhone. Tauri builds the same app for both: Android on the owner's Linux
