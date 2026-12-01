@@ -89,10 +89,6 @@ right; the colour ring ties every profile to its figures instead.
 
 **Revisit if:** the menu needs more than four sections.
 
-**Cases:**
-
-- The split moved and the focus on "Avbryt": Enter drops the move, and nothing is saved.
-
 ## The Om tab shows the version (2026-11-28)
 
 **Decision:** the menu's last tab, **Om**, holds the app's version, "TimeFold 0.5.0", read from the app itself so it is

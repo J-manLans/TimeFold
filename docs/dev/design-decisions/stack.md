@@ -105,20 +105,23 @@ installs for the Windows user alone and needs no admin rights, and is the one th
 installs for the whole machine and needs admin rights, a backup should the `.exe` fail, and the form an IT department
 deploys. One machine gets one of them, never both, or it holds two copies of the program. Either way the record is the
 Windows user's own, in their data folder. The action stops if the tag and the app's version disagree. The owner installs
-on each machine from that page; a newer installer updates the program in place and leaves the app's data folder (the
-record, its copies and the settings) untouched, and uninstalling keeps it unless the owner ticks to delete it. The
-version is major.minor.patch, raised by hand in `tauri.conf.json`, `package.json` and `Cargo.toml` alike, by the release
-procedure: one minor version per phase (Phase 1 ships as `0.1.0`), a patch for a fix between phases, and `1.0.0` the day
-the app is finished and the Excel backup goes. A record from a newer version, refused with the message to update ("The
-record is one JSON file"), offers the releases page. In Reports the app gains an updater: it notices a new release and
-offers to install it.
+on each machine from that page, and the owner's hours are in the installed app on both; the dev app at home has a data
+folder of its own, with made-up hours for testing; a newer installer updates the program in place and leaves the app's
+data folder (the record, its copies and the settings) untouched, and uninstalling keeps it unless the owner ticks to
+delete it. The version is major.minor.patch, raised by hand in `tauri.conf.json`, `package.json` and `Cargo.toml` alike,
+by the release procedure: one minor version per phase (Phase 1 ships as `0.1.0`), a patch for a release within a phase
+or between two, and `1.0.0` the day the app is finished and the Excel backup goes. A record from a newer version,
+refused with the message to update ("The record is one JSON file"), offers the releases page. In Reports the app gains
+an updater: it notices a new release and offers to install it.
 
 **Why:** the dual-boot Windows has no dev setup and should never need one; it only receives a finished app, as the work
 machine will every time the app changes. A tag builds only what the owner means to use. Releases for Linux too mean the
-home machine runs what the work machine runs. The data folder is separate from the program, so updating can never cost
-the record; the refusal of a newer record keeps an old installer from harming it, and its link says where to go. A minor
-version per phase names each step on the way, and 1.0 marks the app standing alone, without the Excel backup. The `.exe`
-installs on a work machine without admin rights; the `.msi` costs nothing to build and keeps a wider rollout open.
+home machine runs what the work machine runs, and real hours stay apart from code still being changed. The data folder
+is separate from the program, so updating can never cost the record; the refusal of a newer record keeps an old
+installer from harming it, and its link says where to go. A minor version per phase names each step on the way, a patch
+within one lets the owner try what is built on both machines while each release is still small, and 1.0 marks the app
+standing alone, without the Excel backup. The `.exe` installs on a work machine without admin rights; the `.msi` costs
+nothing to build and keeps a wider rollout open.
 
 **Rejected:** building on Windows: a second dev setup to keep up. A build on every push: slow, and installers nobody
 meant to use. The `.exe` alone: no backup if it fails, and no form for an IT department. A per-user `.msi`: Tauri's

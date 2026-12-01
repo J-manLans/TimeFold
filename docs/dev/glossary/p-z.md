@@ -41,7 +41,8 @@ the dashboard under a breathing "KOPIA" label; with no copy, a fresh start; for 
 Linux on the repo's releases page ("The app reaches each machine as an installer from a GitHub release", in
 `design-decisions/`). Not the record's version, which numbers the file's shape.
 
-**Report.** A period's record, exported from the app for the owner to send to their boss.
+**Report.** A month's figures and days as a PDF, made in the Rapport tab for the owner to send to their boss: the
+**Overview**, then the **Full lists**.
 
 **Scale.** A few steps of one kind of value that every part picks from: room (`--spacing-xxs` to `-xxl`, clothes sizes),
 corners, text sizes, weights, tracking and line height ("The look is a few scales, picked in each part"). A **step** is
