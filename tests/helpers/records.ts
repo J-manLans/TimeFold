@@ -1,8 +1,10 @@
 /** Records several test files share */
 
+import { prune } from '$lib/modules/controls/prune'
 import {
   FIRST_REASONS,
   FIRST_TAX,
+  freshRecord,
   RECORD_FORMAT,
   RECORD_VERSION,
   type Entry,
@@ -73,6 +75,15 @@ export function entry(
 ): Entry {
   ids += 1
   return { id: id ?? `t${ids}`, profile, start, stop, made: 'clicked', breakMinutes, ...rest }
+}
+
+/**
+ * A record started on 1 January 2026, used until 1 February 2029 and pruned the day after, which cuts at 1 February
+ * 2026. Used for what a prune's cut locks
+ */
+export function prunedRecord(): TimeRecord {
+  const entries = ['2026-01-05', '2029-02-01'].map((day) => entry(at(day, '08:00'), at(day, '14:00')))
+  return prune({ ...freshRecord('Vaktmästare', 0, '2026-01-01'), entries }, '2029-02-02')
 }
 
 /** A new random id's shape: a version 4 UUID, as `newId` makes them */
