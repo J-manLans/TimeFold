@@ -15,6 +15,7 @@
   import { localDay } from '$lib/modules/shared/counting'
   import { nameRefusal, removalOf, renameProfile, restoreProfile } from '$lib/modules/shared/profiles'
   import type { Day, Pay, Profile } from '$lib/modules/shared/record'
+  import { fitsAmount } from '$lib/modules/shared/takes'
   import ColourField from './ColourField.svelte'
   import LockedValue from './LockedValue.svelte'
 
@@ -118,6 +119,7 @@
           label={salaried ? 'Månadslön' : 'Timpris'}
           text={pay ? payText(pay) : 'Inget satt'}
           fieldText={pay ? String(pay.amount).replace('.', ',') : ''}
+          fits={fitsAmount}
           read={readAmount}
           waiting={(amount) => payText({ kind: salaried ? 'salary' : 'rate', amount })}
           save={savePayFrom}

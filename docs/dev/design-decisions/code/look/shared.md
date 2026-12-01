@@ -103,12 +103,3 @@ found after the choice only dressed it up. A closed field as wide as its chosen 
 it changed width as a choice was made, and a reason renamed or added longer was cut though it was a choice.
 
 **Revisit if:** a part needs a size between two sets more than once, or a surface needs a sixth variable.
-
-**Cases:**
-
-- "2a4" typed in Timpris: the field holds "24". "24,5" and "24.5" are taken; a second comma does not appear.
-- "2 100" typed in Månadslön: taken.
-- "Anna2" typed as the owner's name: the field holds "Anna". "Anna-Karin", "O'Brien", "F. Berg" and "Åsa Nyström" are
-  taken.
-- "René" typed as the owner's name, the "é" as "´" then "e": taken.
-- "Dev 2.0" as a profile's name: taken.

@@ -1913,6 +1913,20 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   }
   // Only these characters reach a length field, and only in its shape: anything else typed or pasted does not appear,
   // and a keystroke that would break the shape (a third digit of minutes) is refused.
+  // A field takes only what its value can hold: a change that does not fit is undone, the caret kept where it was. A
+  // letter made in two steps, "´" then "e", is checked once it is whole. Called before the field's other listeners.
+  function takesOnly(input, fits) {
+    var kept = input.value, composing = false;
+    function check() {
+      if (composing || fits.test(input.value)) return;
+      var at = Math.max(0, input.selectionStart - (input.value.length - kept.length)); input.value = kept; input.setSelectionRange(at, at);
+    }
+    input.addEventListener("beforeinput", function () { if (!composing) kept = input.value; });
+    input.addEventListener("input", check);
+    input.addEventListener("compositionstart", function () { kept = input.value; composing = true; });
+    input.addEventListener("compositionend", function () { composing = false; check(); });
+  }
+  var AMOUNT = /^(\d[\d\s]*)?([.,]\d*)?$/, PERSON = /^[\p{L}\p{M} .'’-]*$/u;
   function keepOnly(input, allowed, shape) {
     var last = "";
     input.addEventListener("input", function () {
@@ -2994,6 +3008,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     if (e.key === "Enter") { e.preventDefault(); var v = readBalance(this.value); if (v !== null) { obSetBalance(v); obStep("owner"); } }
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); obSetBalance(0); obStep("choice"); }
   });
+  takesOnly($("obOwner"), PERSON);
   $("obOwner").addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); if (this.value.trim()) { ownerName = this.value.trim(); obStep("name"); } }
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); obStep("balance"); }
@@ -3486,6 +3501,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       stage = "edit"; btn.hidden = true; keys.textContent = (o.undated ? "Enter sparar" : "Enter fortsätter") + " · Esc avbryter"; keys.hidden = false;
       input = document.createElement("input"); input.type = "text"; input.value = o.hist().length ? o.toText(now(o.hist())) : "";
       input.setAttribute("aria-label", o.label); act.insertBefore(input, keys); input.focus(); input.select();
+      if (o.fits) takesOnly(input, o.fits);
       input.addEventListener("input", function () { if (o.cap) capFirst(input); if (keys.classList.contains("warn")) { keys.classList.remove("warn"); keys.textContent = (o.undated ? "Enter sparar" : "Enter fortsätter") + " · Esc avbryter"; } });
     });
     wrap.addEventListener("keydown", function (e) {
@@ -3634,7 +3650,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
           onCommit: function () { nm.textContent = q.name; d.textContent = q.name.charAt(0).toUpperCase(); drawControls(); }
         });
         var payCtl = lockedValue({
-          label: q.pay.kind === "salary" ? "Månadslön" : "Timpris", fromMonth: true,
+          label: q.pay.kind === "salary" ? "Månadslön" : "Timpris", fromMonth: true, fits: AMOUNT,
           hist: function () { return q.pay.hist; },
           show: function (v) { return v.toLocaleString("sv-SE") + (q.pay.kind === "salary" ? " € / månad" : " € / h"); },
           toText: function (v) { return String(v); },
@@ -3800,6 +3816,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       var w = slot.firstChild ? slot.firstChild.getBoundingClientRect().width : 0;   // the field keeps the tag's width
       openEdit = me; clear(slot);
       var inp = document.createElement("input"); inp.type = "text"; inp.className = "pg-in"; if (w) inp.style.width = w + "px"; inp.value = pctText(payTax.pct); inp.placeholder = "0";
+      takesOnly(inp, AMOUNT);
       inp.addEventListener("input", function () { inp.classList.remove("warn"); });
       inp.addEventListener("keydown", function (e) {
         if (e.key !== "Enter") return;
@@ -3834,7 +3851,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     repMonth = null; renderRepMonth();
     // The owner's name, as a profile's: no date and no history, but no other name to clash with.
     clear($("repName")); $("repName").appendChild(lockedValue({
-      label: "Namn", undated: true, cap: true, hist: function () { return ownerName ? [{ v: ownerName }] : []; },
+      label: "Namn", undated: true, cap: true, fits: PERSON, hist: function () { return ownerName ? [{ v: ownerName }] : []; },
       show: function (v) { return v; }, toText: function (v) { return v; },
       parse: function (s) { return s.trim() ? s.trim() : null; },
       save: function (v) { ownerName = v; }

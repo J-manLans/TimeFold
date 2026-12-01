@@ -9,6 +9,7 @@
   import { app } from '$lib/app.svelte'
   import { saveTax } from '$lib/modules/menu/workTime'
   import { field, widthOf } from '$lib/modules/shared/field'
+  import { fitsAmount, takes } from '$lib/modules/shared/takes'
   import SettingsRow from './SettingsRow.svelte'
 
   // === State ===
@@ -45,7 +46,7 @@
 
   /** Enter: the percentage saved, or refused, red and still open */
   function keep(): void {
-    const text = typed.replace(',', '.').replace('%', '').trim()
+    const text = typed.replace(',', '.').replace(/\s/g, '')
     const result = app.record && text !== '' ? saveTax(app.record, { ...tax, percent: Number(text) }) : null
     if (result === null || 'refusal' in result) {
       refused = true
@@ -77,8 +78,9 @@
       type="text"
       aria-label="Skatt och avgifter"
       placeholder="0"
-      bind:value={typed}
+      value={typed}
       oninput={() => (refused = false)}
+      {@attach takes(fitsAmount, (text) => (typed = text))}
       {@attach field({ keep, drop: close })}
     />
   {:else}
