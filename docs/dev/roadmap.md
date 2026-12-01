@@ -19,8 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 6: Reports: `v0.5.1` released and installed on both machines, then the import seen and the report printed on
-Windows; then the updater, whose question comes first.
+Phase 6: Reports: `v0.5.1` is released and installed at home; next it is installed at work, the import seen and the
+report printed on Windows; then the updater, whose question comes first.
 
 ## The phases
 
@@ -38,7 +38,7 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 **Settle first:** nothing is left but the updater's question (`open-questions.md`), before its step.
 
 1. `[written]` `[tests]` `[seen: linux]` Clicks saved as the minute on the clock, first, so as few months as possible
-   have seconds in them. Both machines are updated, and the owner then sets to ":00" the seconds clicked before the
+   have seconds in them. Once `v0.5.1` is installed at work, the owner sets to ":00" the seconds clicked before the
    update, in an exported file imported on both.
 2. `[written]` `[tests]` The record's next version, both its additions at once, so both machines are updated once: the
    owner's name, asked at the onboarding ("Ditt namn?") and a row or a clash at import; and the month the ceiling's

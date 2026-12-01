@@ -8,8 +8,8 @@ The owner makes each release by hand; the agent guides, one step at a time.
 
 ## Which version
 
-major.minor.patch: one minor version per phase (Phase 1 ships as `0.1.0`), a patch for a fix between phases, and `1.0.0`
-the day the app is finished and the Excel backup goes.
+major.minor.patch: one minor version per phase (Phase 1 ships as `0.1.0`), a patch for a release within a phase or
+between two, and `1.0.0` the day the app is finished and the Excel backup goes.
 
 ## Steps
 
@@ -20,8 +20,9 @@ the day the app is finished and the Excel backup goes.
    - `src-tauri/Cargo.toml`: `version` under `[package]`; `Cargo.lock` follows on the next build
 2. **Check and commit:** `npm run tidy` and `npm test` pass, then a commit named after the version, such as "Version
    0.1.0", pushed with the branch.
-3. **The phase is merged.** Its pull request is merged into `main` with rebase, and `main` is pulled:
-   `git switch main && git pull --rebase`. The version goes in with the phase.
+3. **The branch is merged.** Its pull request is merged into `main` with rebase, and `main` is pulled:
+   `git switch main && git pull --rebase`. The version goes in with the branch. The pull comes before the tag: without
+   it the tag lands on the last release's code.
 4. **Tag and push the tag:** `git tag v0.1.0`, then `git push origin v0.1.0`. This starts the build.
 5. **Watch the build** on the repo's Actions page. It first checks that the tag and the three versions agree, then
    builds on Windows and on Linux, each in about ten to fifteen minutes.
@@ -31,6 +32,26 @@ the day the app is finished and the Excel backup goes.
 7. **Install** on each machine from the release, draft or published: on Windows the `-setup.exe` (the `.msi`, with admin
    rights, only if it fails, and never both on one machine), on Linux the `.deb`. A newer installer updates the program
    in place and leaves the record, its copies and the settings untouched.
+
+## Within a phase
+
+A patch can go out before its phase is done, to try what is built on both machines. The steps are the same, with this
+around them:
+
+- **Before:** everything on the branch goes out, so nothing on it is half-built: each thing begun is finished, with what
+  depends on it, or taken out. A release with a new record version is not undone by installing the old one, which
+  refuses the record.
+- **After the tag is pushed,** and before any new commit, a phase branch that is kept moves onto `main`. Merging with
+  rebase gave `main` copies of its commits under new hashes, so without this the next pull request lists the old ones
+  again and can conflict:
+  1. `git switch` to the phase branch, then `git fetch` and `git status`: the working tree is clean, and the branch is
+     level with its own copy on GitHub. If it is not, find out why first.
+  2. `git rebase origin/main` skips each commit `main` has a copy of.
+  3. `git push --force-with-lease`: a plain push is refused, since the rebase replaced the commits. No `git pull` in
+     between, which could bring the old ones back.
+  4. `git rev-list --left-right --count origin/main...HEAD` gives `0 0`.
+
+  A branch deleted after the merge, with the next one made from the pulled `main`, needs none of this.
 
 ## When the build stops
 
