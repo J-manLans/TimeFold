@@ -35,8 +35,6 @@ date: no past estimate is shown, so no history is read.
 
 ## Settings change from a date (2026-12-01)
 
-**Built by:** Reports, for the padlock and the stop at the record's first day.
-
 **Decision:** settings that counting depends on, such as janitor's expected hours and full time, are changed in a small
 settings menu. Each change takes effect from a date the owner may move to any day from the record's first day on; a day
 gone by is behind the padlock ("A value's date is picked in a calendar"). Every one opens on the first day of next

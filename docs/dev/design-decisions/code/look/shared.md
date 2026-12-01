@@ -5,7 +5,7 @@ dropdowns and the surfaces. Each decision follows the template in `../../README.
 
 ## Shared looks are written once (2026-12-01)
 
-**Built by:** Reports, for amounts and the owner's name taking only what they can hold.
+**Built by:** Reports, for the owner's name in the Rapport tab.
 
 **Decision:** a look more than one part of the screen wears is written once and worn, never copied into each component.
 It takes one of three forms, by what it brings:

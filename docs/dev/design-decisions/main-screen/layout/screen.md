@@ -5,8 +5,6 @@ cited by its title.
 
 ## The main screen has a controls side and a dashboard (2026-12-01)
 
-**Built by:** Reports, for a short entry's red length.
-
 **Decision:** the main screen has two sides, the controls side on the left and the dashboard on the right, split by a
 thin line. The left side holds the controls and stays still: the start/stop button ("One start/stop button and a profile
 list"), "Exportera" and "Importera" side by side under it, together as wide as it, greyed out while any profile runs;

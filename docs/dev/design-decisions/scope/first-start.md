@@ -5,8 +5,6 @@ follows the template in `../README.md`, and is cited by its title.
 
 ## A first install starts fresh or imports (2026-12-01)
 
-**Built by:** Reports, for "Ditt namn?".
-
 **Decision:** an app with no data asks once how to start, in the menu's panel ("The main screen has a controls side and
 a dashboard") grown open over the controls side in a locked stage: no ×, and no click outside or Esc closes it. While
 the prompts show, the panel is solid, in the frost's tint made opaque. The dashboard stays sharp beside it, empty at

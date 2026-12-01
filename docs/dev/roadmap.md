@@ -19,7 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 6: Reports: build it, from step 1, in the mode the owner names.
+Phase 6: Reports: the report printed on Windows, and the other written steps seen; then the updater, whose question
+comes first.
 
 ## The phases
 
@@ -36,35 +37,28 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 
 **Settle first:** nothing is left but the updater's question (`open-questions.md`), before its step.
 
-1. `[written]` `[tests]` Clicks saved as the minute on the clock, first, so as few months as possible have seconds in
-   them. Both machines are updated, and the owner then sets to ":00" the seconds clicked before the update, in an
-   exported file imported on both.
-2. `[written]` `[tests]` Short entries: their length red in both lists, and the edit line's view never less than a
-   minute.
-3. `[written]` The menu's tabs from one `TABS` list, as the dashboard's `PARTS`, each with its content.
-4. `[written]` `[tests]` One calendar: `MonthNav` and `Calendar`, shared by the flex days and the date button that
-   replaced the date fields. Enter and Tab on its buttons are tried in the app's window: headless Firefox presses no
-   button by key.
-5. `[written]` `[tests]` Every field takes only what its value can hold ("Shared looks are written once"), in the app
-   and the prototype; the owner's name in the app comes with the next step. Accents typed in two steps are tried in the
-   app's window.
-6. `[written]` `[tests]` The record's next version, both its additions at once, so both machines are updated once: the
+1. `[written]` `[tests]` `[seen: linux]` Clicks saved as the minute on the clock, first, so as few months as possible
+   have seconds in them. Both machines are updated, and the owner then sets to ":00" the seconds clicked before the
+   update, in an exported file imported on both.
+2. `[written]` `[tests]` The record's next version, both its additions at once, so both machines are updated once: the
    owner's name, asked at the onboarding ("Ditt namn?") and a row or a clash at import; and the month the ceiling's
-   trend started in, kept by a prune ("Old history is pruned past three years").
-7. `[written]` "Exportera" without "Exporterad", and a failed save said in the popup.
-8. `[written]` `[tests]` The Rapport tab: the month, "Skapa rapport" and "Namn", the month nav's arrows greyed at its
+   trend started in, kept by a prune ("Old history is pruned past three years"). Its onboarding is seen; the import is
+   not.
+3. `[written]` "Exportera" without "Exporterad", and a failed save said in the popup.
+4. `[written]` `[tests]` The Rapport tab: the month, "Skapa rapport" and "Namn", the month nav's arrows greyed at its
    ends.
-9. `[written]` `[tests]` The report's overview, its two columns, words and colours as drawn in the prototype: name and
-   month, the flex bar with its carried balance, the ceiling wheel and the ceiling's trend, hours per profile, with the
-   pay kind in each account's heading; the days the balance moved, with flex days, the "rättad" tag and the "Små
-   avvikelser" line.
-10. `[written]` `[tests]` The report's full lists, on pages of their own: janitor work and "Särskilda uppdrag", a row
-    per profile and day, with "rättad", the reasons and the totals, laid out and paged as in the prototype.
-11. The updater: the app notices a new release and offers to install it.
-12. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
-    the window's least size.
-13. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
-    time's calendar covers its date button.
+5. `[written]` `[tests]` `[seen: linux]` The report's overview, its two columns, words and colours as drawn in the
+   prototype: name and month, the flex bar with its carried balance, the ceiling wheel and the ceiling's trend, hours
+   per profile, with the pay kind in each account's heading; the days the balance moved, with flex days, the "rättad"
+   tag and the "Små avvikelser" line. Printed on Windows too.
+6. `[written]` `[tests]` `[seen: linux]` The report's full lists, on pages of their own: janitor work and "Särskilda
+   uppdrag", a row per profile and day, with "rättad", the reasons and the totals, laid out and paged as in the
+   prototype. Printed on Windows too.
+7. The updater: the app notices a new release and offers to install it.
+8. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
+   the window's least size.
+9. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
+   time's calendar covers its date button.
 
 **Done when:** the owner sends a real month's report and it reads without explanation. Then the Excel backup goes, and
 the app is `1.0.0`. Once the app is validated in that use, the prototype goes.
