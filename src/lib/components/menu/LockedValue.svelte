@@ -12,9 +12,8 @@
   import { app } from '$lib/app.svelte'
   import { localDay } from '$lib/modules/shared/counting'
   import { dateInWords } from '$lib/modules/shared/dates'
-  import { durationShape } from '$lib/modules/shared/durationShape'
+  import { takes } from '$lib/modules/shared/takes'
   import type { Day } from '$lib/modules/shared/record'
-  import type { DurationField } from '$lib/modules/shared/timeInput'
   import ComingNote from './ComingNote.svelte'
   import DateButton from './DateButton.svelte'
 
@@ -27,7 +26,7 @@
     coming = '',
     cancelComing = () => null,
     fieldText,
-    field,
+    fits = () => true,
     read,
     waiting,
     save,
@@ -48,8 +47,8 @@
     cancelComing?: () => string | null
     /** What the field opens with: "38:15" */
     fieldText: string
-    /** A length's shape, keeping the field to it as it is typed; none for plain text */
-    field?: DurationField
+    /** Whether a text, as it is typed, can become the value, which is all the field takes; any text without it */
+    fits?: (text: string) => boolean
     /** The typed text read as a value, or null while it is not one: Enter waits */
     read: (typed: string) => T | null
     /** What waits to be saved, before "från": "38h 30min" */
@@ -183,28 +182,18 @@
     {#if stage === 'locked'}
       <button class="button-small" type="button" bind:this={change} onclick={open}>Ändra</button>
     {:else if stage === 'edit'}
-      {#if field}
-        <input
-          class="field"
-          type="text"
-          aria-label={label}
-          value={typed}
-          {@attach durationShape(field, (t) => (typed = t))}
-          {@attach focus}
-        />
-      {:else}
-        <input
-          class="field"
-          type="text"
-          aria-label={label}
-          bind:value={typed}
-          oninput={(event) => {
-            refusal = ''
-            if (capital) capitalise(event.currentTarget)
-          }}
-          {@attach focus}
-        />
-      {/if}
+      <input
+        class="field"
+        type="text"
+        aria-label={label}
+        value={typed}
+        oninput={(event) => {
+          refusal = ''
+          if (capital) capitalise(event.currentTarget)
+        }}
+        {@attach takes(fits, (text) => (typed = text))}
+        {@attach focus}
+      />
       <span class="keys" class:warn={refusal !== ''}>
         {refusal || `${dated ? 'Enter fortsätter' : 'Enter sparar'} · Esc avbryter`}
       </span>

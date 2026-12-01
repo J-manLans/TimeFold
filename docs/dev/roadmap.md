@@ -45,9 +45,8 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 4. `[written]` `[tests]` One calendar: `MonthNav` and `Calendar`, shared by the flex days and the date button that
    replaced the date fields. Enter and Tab on its buttons are tried in the app's window: headless Firefox presses no
    button by key.
-5. Every field takes only what its value can hold ("Shared looks are written once"), in the app and the prototype. Now
-   letters can be typed in Timpris, seen by the owner; read but not run, also in Månadslön and "Skatt och avgifter"
-   (`LockedValue.svelte`, `TaxRow.svelte`), where only Enter checks them. Accents typed in two steps are tried in the
+5. `[written]` `[tests]` Every field takes only what its value can hold ("Shared looks are written once"), in the app
+   and the prototype; the owner's name in the app comes with the next step. Accents typed in two steps are tried in the
    app's window.
 6. The record's next version, both its additions at once, so both machines are updated once: the owner's name, asked at
    the onboarding ("Ditt namn?") and a row or a clash at import; and the month the ceiling's trend started in, kept by a

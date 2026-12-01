@@ -17,7 +17,7 @@
   import { localDay } from '$lib/modules/shared/counting'
   import { dayAndMonth } from '$lib/modules/shared/dates'
   import type { Day } from '$lib/modules/shared/record'
-  import { durationInField, durationText, readDuration, WEEK } from '$lib/modules/shared/timeInput'
+  import { durationInField, durationText, fitsShape, readDuration, WEEK } from '$lib/modules/shared/timeInput'
   import FlexCalendar from './FlexCalendar.svelte'
   import HistoryRow from './HistoryRow.svelte'
   import LockedValue from './LockedValue.svelte'
@@ -69,7 +69,7 @@
     coming={full.coming ? `${weekText(full.coming.minutes * WEEKDAYS)} från ${dayAndMonth(full.coming.from)}` : ''}
     cancelComing={() => (full.coming ? cancelFull(full.coming.from) : null)}
     fieldText={durationInField(fullWeek)}
-    field={WEEK}
+    fits={(text) => fitsShape(text, WEEK)}
     read={(typed) => readDuration(typed, WEEK)}
     waiting={weekText}
     save={saveFull}
