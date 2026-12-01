@@ -41,8 +41,7 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
    exported file imported on both.
 2. `[written]` `[tests]` Short entries: their length red in both lists, and the edit line's view never less than a
    minute.
-3. The menu's tabs from one `TABS` list, as the dashboard's `PARTS`, Tid moved out of `Menu.svelte` into its own
-   `TidTab.svelte`; the parts inside a tab stay placed by hand until a second setup needs them listed.
+3. `[written]` The menu's tabs from one `TABS` list, as the dashboard's `PARTS`, each with its content.
 4. One calendar: `MonthNav` and `Calendar` lifted out of the flex calendar, and the date button that opens them, in
    place of the date field in `LockedValue.svelte` and `SplitSlider.svelte`. Enter presses the button it is on: in
    `SplitSlider.svelte`, read but not run, Enter on "Avbryt" saves.

@@ -11,8 +11,10 @@ Each decision follows the template in `../../../README.md`, and is cited by its 
 Rapport tab") and **Om** ("The Om tab shows the version"). Profiler is selected when the menu opens, and one tab's
 content shows at a time; switching fades from one to the next. The head ("Meny", the theme and motion buttons, and the ×
 the menu button became) sits close on the tabs, and both stay put: only the tab's content scrolls, up to the tabs' line,
-so nothing passes under the × and the tabs are always in reach. Beside the "Meny" heading sits the theme button ("A
-light or dark theme, following the system").
+so nothing passes under the × and the tabs are always in reach. The menu draws its tabs, each with its content, from one
+list in their order on screen, as the dashboard draws its parts ("The main screen has a controls side and a dashboard"),
+so a tab is added or moved in that list; what is inside a tab is placed by hand until a second setup needs it listed.
+Beside the "Meny" heading sits the theme button ("A light or dark theme, following the system").
 
 - **Profiler:** first, one row of the settings for every profile, set apart from the profiles by a line: "Efter skatt",
   a checkbox drawn as the app's own, so every engine shows it alike (checked, the neon of the profile on screen with a

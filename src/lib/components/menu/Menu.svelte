@@ -1,33 +1,34 @@
 <!--
   The menu ("The menu has tabs, with every value locked behind "Ändra""): folded, it is the button in the controls
   side's top-left corner; open, it grows from that corner into a frosted panel over the whole controls side, with the
-  "Meny" heading, the theme button and the motion switch, and the tab row: Profiler, chosen whenever it opens; Tid,
-  holding the automatic prune, full time, the split and the flex-day calendar; and Om, the version and the app's line. A click on the button, a
-  click outside or Esc closes it; "Visa alla" and its popup keep it open, and Esc there closes the popup first. At the first start it is locked open with the onboarding in it ("A first install starts fresh or
-  imports"), or with the screen for a record that cannot be read: solid while it asks, then frost, then folded into its
-  button.
+  "Meny" heading, the theme button and the motion switch, and the tabs of TABS, in its order, Profiler chosen whenever
+  it opens. A click on the button, a click outside or Esc closes it; "Visa alla" and its popup keep it open, and Esc
+  there closes the popup first. At the first start it is locked open with the onboarding in it ("A first install
+  starts fresh or imports"), or with the screen for a record that cannot be read: solid while it asks, then frost,
+  then folded into its button.
 -->
+<script lang="ts" module>
+  import OmTab from './OmTab.svelte'
+  import ProfilerTab from './ProfilerTab.svelte'
+  import TidTab from './TidTab.svelte'
+
+  /**
+   * The menu's tabs, left to right, each with its content: their order here is their order on screen. A setup would one
+   * day write this list, as the dashboard's PARTS ("The app for the whole school", in codebase-ideas.md)
+   */
+  const TABS = [
+    { name: 'Profiler', Content: ProfilerTab },
+    { name: 'Tid', Content: TidTab },
+    { name: 'Om', Content: OmTab },
+  ] as const
+
+  type TabName = (typeof TABS)[number]['name']
+</script>
+
 <script lang="ts">
   import { app, NEW_PROFILE } from '$lib/app.svelte'
-  import {
-    cancelComing,
-    firstOfNextMonth,
-    saveFullTime,
-    valuesOn,
-    weekText,
-    WEEKDAYS,
-  } from '$lib/modules/menu/workTime'
-  import { dayAndMonth } from '$lib/modules/shared/dates'
   import { localDay } from '$lib/modules/shared/counting'
   import { popupClosed, popupOpened, type Input } from '$lib/modules/shared/focusRing'
-  import type { Day } from '$lib/modules/shared/record'
-  import { durationInField, durationText, readDuration, WEEK } from '$lib/modules/shared/timeInput'
-  import FlexCalendar from './FlexCalendar.svelte'
-  import HistoryRow from './HistoryRow.svelte'
-  import OmTab from './OmTab.svelte'
-  import LockedValue from './LockedValue.svelte'
-  import ProfilerTab from './ProfilerTab.svelte'
-  import SplitSlider from './SplitSlider.svelte'
   import Onboarding from './Onboarding.svelte'
   import Recovery from './Recovery.svelte'
   import MotionButton from './MotionButton.svelte'
@@ -50,21 +51,10 @@
   let moving = $state(false)
   let lastOpen = open
   /** The tab shown: Profiler whenever the menu opens */
-  let tab = $state<'profiler' | 'tid' | 'om'>('profiler')
+  let tab = $state<TabName>('Profiler')
+  let Content = $derived(TABS.find((t) => t.name === tab)?.Content)
   /** Today, read afresh whenever the menu opens, so a value saved for a later day takes over on its day */
   let today = $state(localDay(Date.now()))
-  /** Full time as the menu shows it: in force today, the value saved for later as coming, the earlier ones */
-  let full = $derived(
-    app.record ? valuesOn(app.record.fullTime, today) : { now: undefined, coming: undefined, earlier: [] },
-  )
-  let fullWeek = $derived((full.now?.minutes ?? 0) * WEEKDAYS)
-  let fullEarlier = $derived(
-    full.earlier.map((e) => ({
-      text: `${weekText(e.value.minutes * WEEKDAYS)} / vecka`,
-      from: e.from,
-      until: e.until,
-    })),
-  )
 
   // === Logic ===
 
@@ -90,7 +80,7 @@
   $effect(() => {
     if (!open) {
       app.openValue = null
-      tab = 'profiler'
+      tab = 'Profiler'
     } else today = localDay(Date.now())
   })
 
@@ -99,7 +89,7 @@
   $effect(() => {
     if (!app.newProfileAsked) return
     app.newProfileAsked = false
-    tab = 'profiler'
+    tab = 'Profiler'
     open = true
     app.openValue = NEW_PROFILE
   })
@@ -132,27 +122,9 @@
   }
 
   /** A tab chosen: anything open for editing in the other is dropped */
-  function pick(next: 'profiler' | 'tid' | 'om'): void {
+  function pick(next: TabName): void {
     app.openValue = null
     tab = next
-  }
-
-  /** Heltid saved for a later day taken back, or the reason it is refused */
-  function cancelFull(from: Day): string | null {
-    if (!app.record) return null
-    const result = cancelComing(app.record, 'full', from)
-    if ('refusal' in result) return result.refusal
-    void app.saveSettings(result)
-    return null
-  }
-
-  /** Heltid saved as a week from its date, or the reason it is refused */
-  function saveFull(week: number, from: Day): string | null {
-    if (!app.record) return null
-    const result = saveFullTime(app.record, week, from)
-    if ('refusal' in result) return result.refusal
-    void app.saveSettings(result)
-    return null
   }
 </script>
 
@@ -191,64 +163,19 @@
         <MotionButton />
       </div>
       <div class="tabs" role="tablist" aria-label="Menyns delar">
-        <button
-          class="tab"
-          role="tab"
-          type="button"
-          aria-selected={tab === 'profiler'}
-          onclick={() => pick('profiler')}
-        >
-          Profiler
-        </button>
-        <button class="tab" role="tab" type="button" aria-selected={tab === 'tid'} onclick={() => pick('tid')}>
-          Tid
-        </button>
-        <button class="tab" role="tab" type="button" aria-selected={tab === 'om'} onclick={() => pick('om')}>
-          Om
-        </button>
+        {#each TABS as { name } (name)}
+          <button class="tab" role="tab" type="button" aria-selected={tab === name} onclick={() => pick(name)}>
+            {name}
+          </button>
+        {/each}
       </div>
       <!-- Drawn anew when the date has changed, so each value reads today's -->
       {#key today}
-        {#if tab === 'profiler'}
-          <div class="panel" role="tabpanel" aria-label="Profiler">
-            <ProfilerTab />
+        {#key tab}
+          <div class="panel" role="tabpanel" aria-label={tab}>
+            <Content />
           </div>
-        {:else if tab === 'om'}
-          <div class="panel" role="tabpanel" aria-label="Om">
-            <OmTab />
-          </div>
-        {:else}
-          <div class="panel" role="tabpanel" aria-label="Tid">
-            <HistoryRow />
-            <div>
-              <LockedValue
-                label="Heltid"
-                text={`${weekText(fullWeek)} / vecka`}
-                note={`${durationText(fullWeek / WEEKDAYS)} / dag`}
-                coming={full.coming
-                  ? `${weekText(full.coming.minutes * WEEKDAYS)} från ${dayAndMonth(full.coming.from)}`
-                  : ''}
-                cancelComing={() => (full.coming ? cancelFull(full.coming.from) : null)}
-                fieldText={durationInField(fullWeek)}
-                field={WEEK}
-                read={(typed) => readDuration(typed, WEEK)}
-                waiting={weekText}
-                save={saveFull}
-                dated
-                opensOn={firstOfNextMonth(today)}
-                earlier={fullEarlier}
-              />
-              <SplitSlider />
-            </div>
-            <section>
-              <span class="label">Flexledig</span>
-              <!-- Drawn anew each time the menu opens, so the padlock is shut again and today's month shows -->
-              {#key open}
-                <FlexCalendar />
-              {/key}
-            </section>
-          </div>
-        {/if}
+        {/key}
       {/key}
     </div>
   {/if}
@@ -393,16 +320,6 @@
     from {
       opacity: 0;
     }
-  }
-
-  section {
-    display: grid;
-    gap: var(--spacing-md);
-  }
-
-  .label {
-    min-width: var(--menu-label-width);
-    color: var(--menu-text-muted);
   }
 
   /* === States === */
