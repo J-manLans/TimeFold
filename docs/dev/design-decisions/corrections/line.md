@@ -41,10 +41,6 @@ it was grabbed: growing a short entry took a let go per step. One stopped at the
 view the popup leaves about half a minute, so the handle could not move at all. Entries cut at the view's ends, with
 rounded or straight corners: drawn on to the popup's edges, the line reads more naturally.
 
-**Cases:**
-
-- An entry 10:00–10:00 opened: the view is as wide as for an entry of a minute, centred on 10:00.
-
 ## A clicked handle steps by the minute (2026-11-22)
 
 **Decision:** a dragged handle snaps to 5 minutes of the clock, and to the entry's own start and end as it was where

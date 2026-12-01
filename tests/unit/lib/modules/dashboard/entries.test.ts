@@ -43,6 +43,7 @@ describe("an entry's row reads its day, its times, its profile and its length", 
       base: '#7ed6d5',
       tag: '',
       length: '3:32',
+      short: false,
       running: false,
       neon: neonColour(195),
       edited: false,
@@ -66,6 +67,23 @@ describe("an entry's row reads its day, its times, its profile and its length", 
     const row = entryRow(entry(at('2026-11-14', '21:30'), at('2026-11-16', '07:00')), RECORD)
 
     expect(row).toMatchObject({ day: 'lör 14', times: '21:30–07:00', later: 2 })
+  })
+})
+
+describe('a stopped entry of 5 minutes or less, as its row shows it, is marked short', () => {
+  it.each([
+    ['0:00', '10:00', 0, true],
+    ['0:05', '10:05', 0, true],
+    ['0:06', '10:06', 0, false],
+    ['0:05', '10:30', 25, true],
+  ])('reads %s for 10:00–%s with a break of %i min, short: %s', (length, stop, breakMinutes, short) => {
+    const row = entryRow(entry(at('2026-11-16', '10:00'), at('2026-11-16', stop), { breakMinutes }), RECORD)
+
+    expect(row).toMatchObject({ length, short })
+  })
+
+  it('never marks a running entry', () => {
+    expect(entryRow(entry(at('2026-11-16', '10:00'), null), RECORD).short).toBe(false)
   })
 })
 
