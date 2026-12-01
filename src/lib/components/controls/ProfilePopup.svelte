@@ -7,7 +7,7 @@
 -->
 <script lang="ts">
   import { app } from '$lib/app.svelte'
-  import { standsOver } from '$lib/modules/dashboard/figures'
+  import { standsOver } from '$lib/modules/shared/figures'
   import { neonColour } from '$lib/modules/shared/colours'
   import { localDay } from '$lib/modules/shared/counting'
   import { activeProfiles } from '$lib/modules/shared/profiles'

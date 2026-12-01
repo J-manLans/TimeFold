@@ -8,7 +8,7 @@
 -->
 <script lang="ts">
   import { app } from '$lib/app.svelte'
-  import { standsOver } from '$lib/modules/dashboard/figures'
+  import { standsOver } from '$lib/modules/shared/figures'
   import { cancelComing, firstOfNextMonth, savePay, valuesOn } from '$lib/modules/menu/workTime'
   import { dayAndMonth } from '$lib/modules/shared/dates'
   import { neonColour } from '$lib/modules/shared/colours'

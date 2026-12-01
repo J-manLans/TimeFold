@@ -9,6 +9,8 @@ import {
   hueOfStrip,
   inkOn,
   neonColour,
+  onPaper,
+  paperRoles,
   stripOfHue,
 } from '$lib/modules/shared/colours'
 
@@ -85,5 +87,32 @@ describe("a new profile's thumb sits on the strip where its hue is most vivid", 
         expect(Math.min(off, 360 - off)).toBeLessThanOrEqual(2.5)
       }),
     )
+  })
+})
+
+describe('on paper a colour is darkened only until it stands out from white by 4.5:1', () => {
+  /** A colour's contrast against white (WCAG) */
+  function onWhite(colour: string): number {
+    const [r, g, b] = [1, 3, 5]
+      .map((i) => parseInt(colour.slice(i, i + 2), 16) / 255)
+      .map((c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)))
+    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05)
+  }
+
+  it('reaches it for the base and the neon of every hue', () => {
+    const colours = Array.from({ length: 360 }, (_, hue) => [baseColour(hue), neonColour(hue)]).flat()
+
+    expect(Math.min(...colours.map((colour) => onWhite(onPaper(colour))))).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('leaves alone one that already does', () => {
+    expect(onPaper('#3d5afe')).toBe('#3d5afe')
+  })
+
+  it("gives a profile's base and neon that way, and its dimmed against white", () => {
+    const roles = paperRoles({ base: baseColour(FIRST_HUE), hue: FIRST_HUE })
+
+    expect([roles.base, roles.neon]).toEqual([onPaper('#7ed6d5'), onPaper('#fc0055')])
+    expect(roles.dimmed).toBe(dimmed(roles.base, '#ffffff'))
   })
 })

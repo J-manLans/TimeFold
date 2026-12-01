@@ -1,7 +1,7 @@
 /**
- * The dashboard's figures as numbers: what the dashboard hands each figure, so no figure reads the app; the flex bar's
- * scale, how far it reaches and which side it is on, and the balance as text ("The flex bar"). Works in seconds, as the
- * counting does; what is shown goes by the whole minutes shown.
+ * The figures as numbers: what the dashboard hands each figure, so no figure reads the app; the flex bar's scale, how
+ * far it reaches and which side it is on, and a balance and hours as text ("The flex bar"). The dashboard and the report
+ * share them. Works in seconds, as the counting does; what is shown goes by the whole minutes shown.
  */
 
 import {
@@ -101,6 +101,14 @@ export function balanceText(seconds: number): string {
   const sign = minutes < 0 ? '−' : minutes > 0 ? '+' : ''
   const size = Math.abs(minutes)
   return `${sign}${Math.floor(size / 60)}:${String(size % 60).padStart(2, '0')}`
+}
+
+/**
+ * Hours and minutes with no sign. Used for hours worked and the ceiling, in the wheel and the report: 42:00
+ */
+export function hoursText(seconds: number): string {
+  const minutes = Math.max(0, shownMinutes(seconds))
+  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`
 }
 
 /**

@@ -9,7 +9,7 @@ import {
   payFigure,
   standsOver,
   wheelFigures,
-} from '$lib/modules/dashboard/figures'
+} from '$lib/modules/shared/figures'
 import { balanceOnScreen, ceilingMonth, ceilingTrend, payShown } from '$lib/modules/shared/counting'
 import { type TimeRecord } from '$lib/modules/shared/record'
 
