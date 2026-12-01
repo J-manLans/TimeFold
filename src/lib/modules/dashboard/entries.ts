@@ -29,6 +29,8 @@ export interface EntryRow {
   tag: string
   /** Its length worked in hours and minutes, its break taken off: "3:32"; "--:--" while it runs */
   length: string
+  /** Whether that length is so short that it is likely a slip, which turns it red; never while it runs */
+  short: boolean
   /** Whether it runs, which shows its start alone and the whole row in its profile's neon */
   running: boolean
   /** Its profile's neon, which a running row wears */
@@ -112,7 +114,8 @@ export function gapsAbove(entries: Entry[], upTo: number): Gap[] {
 
 /**
  * What a stopped entry's row says. Used by every row in both lists: Monday 16 November 07:58 to 11:30 for the janitor
- * gives { day: 'mån 16', times: '07:58–11:30', later: 0, letter: 'V', base: '#7ed6d5', tag: '', length: '3:32' }. An
+ * gives { day: 'mån 16', times: '07:58–11:30', later: 0, letter: 'V', base: '#7ed6d5', tag: '', length: '3:32',
+ * short: false }. An
  * entry across midnight reads on the day it started, with its whole length, and says how many days later it stops;
  * its added break comes off the length and shows as a tag.
  */
@@ -133,6 +136,7 @@ export function entryRow(entry: Entry, record: TimeRecord): EntryRow {
     base: profile?.base ?? '',
     tag: breakMinutes > 0 ? `paus ${durationText(breakMinutes)}` : '',
     length: running ? '--:--' : `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`,
+    short: !running && minutes <= SHORT_MINUTES,
     running,
     neon: profile ? neonColour(profile.hue) : '',
     edited: entry.made !== 'clicked',
@@ -143,6 +147,9 @@ export function entryRow(entry: Entry, record: TimeRecord): EntryRow {
 // ======================================
 //               Helpers
 // ======================================
+
+/** A length of this many minutes or less is likely a slip, such as a click on the wrong profile */
+const SHORT_MINUTES = 5
 
 /** What a reason opens with under its row in "Visa alla", by how the entry was made */
 const REASON_PREFIX: Record<Entry['made'], string> = { clicked: '', edited: 'ändrad: ', hand: 'tillagd: ' }

@@ -1,11 +1,12 @@
 <!--
   One entry's row, as both entry lists show it: its day, its times (with a small "+1" when it stops a day later), its
   profile's letter in the profile's base colour, its tags (its break, and "e" when it was set by hand), and its length
-  worked, on a row a step darker than the panel. A running entry's row shows its start alone and "--:--", all in its
-  profile's neon. A fresh row, the entry just stopped, lights in the wheel's base colour and fades. The row opens its
-  entry in the edit popup ("Editing an entry on its line"), a step lighter on hover; the one being edited from "Visa
-  alla" is outlined, and there each row with a reason shows it under itself. A blank row holds a row's height with
-  nothing in it, so a short list keeps its room: <EntryRow entry={e} fresh onpick={…} />, <EntryRow />
+  worked, in the removal red when it is so short that it is likely a slip, on a row a step darker than the panel. A
+  running entry's row shows its start alone and "--:--", all in its profile's neon. A fresh row, the entry just
+  stopped, lights in the wheel's base colour and fades. The row opens its entry in the edit popup ("Editing an entry
+  on its line"), a step lighter on hover; the one being edited from "Visa alla" is outlined, and there each row with a
+  reason shows it under itself. A blank row holds a row's height with nothing in it, so a short list keeps its room:
+  <EntryRow entry={e} fresh onpick={…} />, <EntryRow />
 -->
 <script lang="ts">
   import { app } from '$lib/app.svelte'
@@ -64,7 +65,7 @@
     <span class="tags"
       >{#if row.tag}<span class="tag">{row.tag}</span>{/if}{#if row.edited}<span class="tag">e</span>{/if}</span
     >
-    <span class="length">{row.length}</span>
+    <span class="length" class:short={row.short}>{row.length}</span>
     {#if withReason && row.reason}<span class="reason">{row.reason}</span>{/if}
   </li>
 {:else}
@@ -118,6 +119,10 @@
 
   .blank {
     visibility: hidden;
+  }
+
+  .short {
+    color: var(--edit-remove);
   }
 
   /* A row opens its entry: a step lighter on hover, a hand pointer; the one being edited outlined */

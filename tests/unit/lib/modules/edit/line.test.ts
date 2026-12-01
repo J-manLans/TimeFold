@@ -467,6 +467,14 @@ describe("the line's view fits what is being edited", () => {
     expect((view.to - view.from) / HOUR).toBeCloseTo(2 / 0.65)
   })
 
+  it('opens an entry of 0 minutes as wide as one of a minute, centred on its time', () => {
+    const none = openLine(span('10:00', '10:00'), [], t('17:00')).view
+    const minute = openLine(span('10:00', '10:01'), [], t('17:00')).view
+
+    expect(none.to - none.from).toBeCloseTo(minute.to - minute.from)
+    expect((none.from + none.to) / 2).toBe(t('10:00'))
+  })
+
   it('stays wide enough for an 8 h entry shortened to 1 h', () => {
     const short = turn(openLine(span('08:00', '16:00'), [], t('17:00')), 'end', t('09:00'))
 

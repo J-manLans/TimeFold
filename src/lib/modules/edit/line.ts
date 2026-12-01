@@ -630,14 +630,15 @@ export function docked(state: LineState): { before: boolean; after: boolean } {
 
 /**
  * The view that fits what is being edited, centred and filling 65% of the line: the entry as it was and as it is
- * becoming while the two overlap, the entry alone once it has left its original or never had one. Used after every
- * let go and step: a 2 h entry gets a view of about 3 h.
+ * becoming while the two overlap, the entry alone once it has left its original or never had one, and never less than
+ * a minute, so an entry of 0 minutes has a line to stand on. Used as an entry opens and after every let go and step: a
+ * 2 h entry gets a view of about 3 h.
  */
 export function fittedView(state: LineState): View {
   const overlaps = !state.isNew && state.start < state.originalEnd && state.end > state.originalStart
   const from = overlaps ? Math.min(state.start, state.originalStart) : state.start
   const to = overlaps ? Math.max(state.end, state.originalEnd) : state.end
-  const width = (to - from) / VIEW_FILL
+  const width = Math.max(to - from, MINUTE) / VIEW_FILL
   const centre = (from + to) / 2
   return { from: centre - width / 2, to: centre + width / 2 }
 }

@@ -39,9 +39,8 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 1. `[written]` `[tests]` Clicks saved as the minute on the clock, first, so as few months as possible have seconds in
    them. Both machines are updated, and the owner then sets to ":00" the seconds clicked before the update, in an
    exported file imported on both.
-2. Short entries: their length red in both lists, and the edit line's view never less than a minute. Now an entry of 0
-   minutes gives the line no width and its places as `NaN`, run in the app's code (`fittedView`) but not seen in the
-   app.
+2. `[written]` `[tests]` Short entries: their length red in both lists, and the edit line's view never less than a
+   minute.
 3. The menu's tabs from one `TABS` list, as the dashboard's `PARTS`, Tid moved out of `Menu.svelte` into its own
    `TidTab.svelte`; the parts inside a tab stay placed by hand until a second setup needs them listed.
 4. One calendar: `MonthNav` and `Calendar` lifted out of the flex calendar, and the date button that opens them, in

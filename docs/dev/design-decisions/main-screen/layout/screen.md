@@ -96,7 +96,3 @@ wants the direction, not the costume.
 
 **Revisit if:** the frosted blur is slow on WebKitGTK (then the panel is more opaque, without blur); or real jobs of 5
 minutes or less are common, so the red stops meaning anything.
-
-**Cases:**
-
-- Lengths of 0:00 and 0:05 are red, 0:06 is not; 30 minutes with a break of 25 is red; a running entry's "--:--" is not.
