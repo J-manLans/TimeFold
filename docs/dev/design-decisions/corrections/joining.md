@@ -3,7 +3,7 @@
 How two entries of the same profile become one on the line. Each decision follows the template in `../README.md`, and is
 cited by its title.
 
-## Two entries join by docking (2026-11-25)
+## Two entries join by docking (2026-12-01)
 
 **Decision:** two entries of the same profile join on the line ("Editing an entry on its line"): a handle dragged to the
 neighbour's near end docks there, and the gap between them fills in green as time added, the neighbour outlined 1 px
@@ -55,8 +55,7 @@ left: a handle could stop anywhere on it, and an entry moved away had no way bac
 toward a neighbour taking it in, counted by whole steps: one stopping on an edge while walking away showed the two
 docked yet kept its place, and a handle dragged back to a joined neighbour's far end trimmed it to nothing and deleted
 it on save. A new entry pushed 5 minutes from a neighbour it was placed against: a forgotten entry often starts where
-another ended. Merging a stop and a start clicked within the same minute: they are seconds apart, not touching, and the
-undo puts a slip right.
+another ended.
 
 Docked at rest without being taken in, after a switch or a placement: the handle said the entry ended where it touched,
 while the colours and the words said it was joined. A switch back letting go what the switch took in: the entry would

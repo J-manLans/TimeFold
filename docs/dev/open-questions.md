@@ -6,22 +6,6 @@ its answer goes to `design-decisions/`. A question half answered stays with what
 
 ## Phase 6: Reports
 
-### Corrected entries in the report (2026-12-01)
-
-The record marks each entry clicked, written by hand or edited, and the report shows an edit's reason on a day it lists.
-It could also show the mark itself, such as a small sign on the days page, which has hours per profile but no clock
-times, so a sign could not sit beside a time. Options: no mark, since the reason already tells the boss and a clean
-report may read better; or a mark, and where it sits. Lean, the agent's: no mark. The owner is thinking about it.
-
-**See:** Entries remember how they were made; A report covers one month; The report lists the days the balance moved.
-
-### A running job in the current month's report (2026-12-01)
-
-"Skapa rapport" works while a job runs, and the current month can be exported partway through. Open: whether the running
-job's hours so far count in that report, and whether the report says so.
-
-**See:** The report is made in the Rapport tab; A report covers one month.
-
 ### How the updater reaches both machines (2026-11-28)
 
 The updater ("The app reaches each machine as an installer from a GitHub release") reads a small file attached to the

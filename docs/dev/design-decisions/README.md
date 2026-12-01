@@ -46,14 +46,14 @@ title.
 
 ### Scope (`scope/`)
 
-**[Boundaries](scope/boundaries.md)**
+**Boundaries (`scope/boundaries/`)**
 
-- One user, offline, on the owner's machines
-- Handover between machines
-- The app is in Swedish
-- Old history is pruned past three years
-- A plain window app
-- What the app does
+- [One user, offline, on the owner's machines](scope/boundaries/app.md)
+- [The app is in Swedish](scope/boundaries/app.md)
+- [A plain window app](scope/boundaries/app.md)
+- [What the app does](scope/boundaries/app.md)
+- [Handover between machines](scope/boundaries/record.md)
+- [Old history is pruned past three years](scope/boundaries/record.md)
 
 **[First start](scope/first-start.md)**
 
@@ -117,7 +117,7 @@ title.
 
 - Expected hours: 6 a day, Monday to Friday
 - Time counts on the day it was worked
-- Time is counted to the second and shown to the minute
+- A click is saved as the minute on the clock
 - A day owes its expected hours only when work started on it
 - The app's month is the calendar month
 
@@ -184,9 +184,17 @@ title.
 
 - Each profile carries its colours
 
-### [Reports](reports.md)
+### Reports (`reports/`)
+
+**[How it is made](reports/making.md)**
 
 - The report is a PDF
-- A report covers one month
 - The report is made in the Rapport tab
-- The report lists the days the balance moved
+
+**What it shows (`reports/contents/`)**
+
+- [A report covers one month](reports/contents/overview.md)
+- [The overview has a column for each account](reports/contents/overview.md)
+- [The report lists the days the balance moved](reports/contents/overview.md)
+- [The report's full lists keep each account apart](reports/contents/full-lists.md)
+- [The full lists follow the overview's columns](reports/contents/full-lists.md)

@@ -3,7 +3,9 @@
 How the entry line shows time and how exactly a handle is set: its view and its steps. Each decision follows the
 template in `../README.md`, and is cited by its title.
 
-## The line's view holds still while a handle is dragged (2026-11-25)
+## The line's view holds still while a handle is dragged (2026-12-01)
+
+**Built by:** Reports, for an entry of no length.
 
 **Decision:** the entry line shows what is being edited, the entry as it was and as it is becoming, centred and filling
 65% of the line. While a handle is dragged the view does not change, and the handle follows the pointer at the line's
@@ -15,10 +17,11 @@ once in Stilla), to that fit again, growing or shrinking, so the line always loo
 part of the entry and fitted with it; one only docked, while a handle is held, runs off the edge as any other entry
 does, and the joined result is spelled out under the day. While the entry still overlaps where it started, the view
 holds the original too, so a shortened entry shows where it began; once it has left its original altogether, or never
-had one, the view fits the entry alone. The scale under the line shows at most eight labels, in the smallest unit and
-step that fits: minutes every 5, 10, 15 or 30 ("10:05"); hours every 1, 2, 3, 6 or 12 ("08", midnight as its day,
-"tor"); days every 1 or 2 ("tor 20"); weeks, on Mondays ("v. 47"); months every 1, 3 or 6 ("nov", January as its year,
-"2027"); years every 1, 2, 5 or 10, and wider steps beyond.
+had one, the view fits the entry alone. The view never fits less than a minute, so an entry of 0 minutes ("A click is
+saved as the minute on the clock") opens centred on its time, as one of a minute would. The scale under the line shows
+at most eight labels, in the smallest unit and step that fits: minutes every 5, 10, 15 or 30 ("10:05"); hours every 1,
+2, 3, 6 or 12 ("08", midnight as its day, "tor"); days every 1 or 2 ("tor 20"); weeks, on Mondays ("v. 47"); months
+every 1, 3 or 6 ("nov", January as its year, "2027"); years every 1, 2, 5 or 10, and wider steps beyond.
 
 **Why:** a view that changes under a dragged handle changes the time the pointer reads, which moves the handle and so
 the view again: it ran away growing or shrinking, and every patch on it added a feel to learn. Held still, the line
@@ -37,6 +40,10 @@ the minutes on the scale make it needless. A handle stopped at the view's edges,
 it was grabbed: growing a short entry took a let go per step. One stopped at the popup's edges: past a short entry's
 view the popup leaves about half a minute, so the handle could not move at all. Entries cut at the view's ends, with
 rounded or straight corners: drawn on to the popup's edges, the line reads more naturally.
+
+**Cases:**
+
+- An entry 10:00–10:00 opened: the view is as wide as for an entry of a minute, centred on 10:00.
 
 ## A clicked handle steps by the minute (2026-11-22)
 

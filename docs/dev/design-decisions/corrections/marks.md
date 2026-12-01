@@ -3,14 +3,16 @@
 How an entry remembers that it was set by hand, and why. Each decision follows the template in `../README.md`, and is
 cited by its title.
 
-## Entries remember how they were made (2026-11-14)
+## Entries remember how they were made (2026-12-01)
+
+**Built by:** Reports, for the report's "rättad" tag.
 
 **Decision:** every entry keeps one mark of how it was made: clicked, written by hand, or edited after it was recorded.
 The mark is stored from the first entry, and an edited or hand-written entry also keeps its reason ("Every edit carries
 a reason"). In the lists, an entry that was not clicked carries an "e" tag after its break's, from _editera_, in
 "Senaste" and "Visa alla" alike, the same for an edited entry and a written one; "Visa alla" also shows its reason under
-the row, "ändrad: …" for an edited entry and "tillagd: …" for a written one. Showing the mark itself in the report is
-not decided; see "Corrected entries in the report", in `open-questions.md`.
+the row, "ändrad: …" for an edited entry and "tillagd: …" for a written one. The report writes the tag out as "rättad"
+("The report's full lists keep each account apart").
 
 **Why:** honesty in reporting: the boss can trust that a time set by hand is known to be one. Stored from the start, the
 mark is right for every entry; added later, it would be missing on all entries before it.
@@ -22,7 +24,9 @@ edit.
 
 **Revisit if:** the boss asks to see what an edit changed.
 
-## Every edit carries a reason (2026-11-26)
+## Every edit carries a reason (2026-12-01)
+
+**Built by:** Reports, for the reasons in the report.
 
 **Decision:** an edit that changes an entry's time or its profile, on its line or by writing a forgotten entry by hand,
 needs a reason before it is saved. Under the entry line sits one closed field, "Välj orsak"; clicked, it opens the list
@@ -63,8 +67,8 @@ its caret. Esc or a click outside puts the line back as it was, as a locked valu
 with every value locked behind "Ändra""), not as "Annan orsak", which keeps its text, since typing there chooses the
 edit's reason while the pen changes the list. Every line can be edited, the six the list starts with too. A removed
 reason is remembered, so it is never learned again, though it can still be written after "Annan orsak". Renaming or
-removing a reason changes no entry. "Visa alla" shows each edited entry's reason; the report shows it only on a day it
-lists ("The report lists the days the balance moved").
+removing a reason changes no entry. "Visa alla" shows every entry's reason, and so do the report's full lists, in the
+same words ("The report's full lists keep each account apart").
 
 **Why:** honesty in reporting: a time set by hand comes with why, so the owner and the boss can trust it. A short list
 keeps the reason one click and keeps notes readable; a required free text after "Annan orsak" stops it becoming an empty

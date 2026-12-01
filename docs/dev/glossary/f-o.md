@@ -22,6 +22,9 @@ calendar in the menu's Tid tab, a weekday per click, ahead or, behind its padloc
 **Focus outline.** The ring around whatever has keyboard focus, in the colour of where the profile on screen stands (see
 **Standing**). Not the running ring around "Stoppa jobb", which is always the neon.
 
+**Full list.** In a report, one account's days, a row for each profile's day with its reasons: janitor work's, and
+"Särskilda uppdrag" for every other profile. After the **Overview**.
+
 **Full time.** The hours of a full working week (38 h 15 min, so 7 h 39 min a weekday), a setting, entered as a week in
 quarter hours; janitor's expected hours and the ceiling divide it.
 
@@ -67,3 +70,6 @@ letter arriving.
 **Opening figures.** Figures brought over from before the app, kept in the record apart from the entries and dated the
 day they start from: the janitor balance, typed in when the app starts fresh, and the ceiling hours already used, whose
 asking is still open; the balance and the ceiling count from them.
+
+**Overview.** A report's first part: its figures, the days the balance moved and each profile's hours, with no reasons.
+The **Full lists** follow.

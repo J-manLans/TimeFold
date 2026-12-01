@@ -19,8 +19,7 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 6: Reports: the owner tries the Rapport tab, drawn in the prototype; then talk through the report itself and draw
-it.
+Phase 6: Reports: build it, from step 1, in the mode the owner names.
 
 ## The phases
 
@@ -35,28 +34,38 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 
 **Produces:** the monthly report to the boss, as a PDF.
 
-**Settle first:** the Rapport tab's look, drawn in the prototype, once the owner has tried it; whether corrected entries
-are marked in the report, and how a running job counts in the current month's (both in `open-questions.md`); everything
-the PDF shows, its pages with the flex bar, the ceiling wheel, the days the balance moved and the "Små avvikelser" line,
-drawn in the prototype. Before its step, the updater's question (`open-questions.md`).
+**Settle first:** nothing is left but the updater's question (`open-questions.md`), before its step.
 
-1. The menu's tabs from one `TABS` list, as the dashboard's `PARTS`, Tid moved out of `Menu.svelte` into its own
+1. Clicks saved as the minute on the clock, first, so as few months as possible have seconds in them; the undo keeps the
+   exact click, and the comment at the top of `counting.ts` follows. Both machines are updated, and the owner then sets
+   to ":00" the seconds clicked before the update, in an exported file imported on both.
+2. Short entries: their length red in both lists, and the edit line's view never less than a minute. Now an entry of 0
+   minutes gives the line no width and its places as `NaN`, run in the app's code (`fittedView`) but not seen in the
+   app.
+3. The menu's tabs from one `TABS` list, as the dashboard's `PARTS`, Tid moved out of `Menu.svelte` into its own
    `TidTab.svelte`; the parts inside a tab stay placed by hand until a second setup needs them listed.
-2. One calendar: `MonthNav` and `Calendar` lifted out of the flex calendar, and the date button that opens them, in
+4. One calendar: `MonthNav` and `Calendar` lifted out of the flex calendar, and the date button that opens them, in
    place of the date field in `LockedValue.svelte` and `SplitSlider.svelte`. Enter presses the button it is on: in
    `SplitSlider.svelte`, read but not run, Enter on "Avbryt" saves.
-3. The owner's name: kept in the record, asked at the onboarding ("Ditt namn?"), and a row or a clash at import.
-4. "Exportera" without "Exporterad", and a failed save said in the popup. Until then, read but not run, a failed save
+5. Every field takes only what its value can hold ("Shared looks are written once"), in the app and the prototype. Now
+   letters can be typed in Timpris, seen by the owner; read but not run, also in Månadslön and "Skatt och avgifter"
+   (`LockedValue.svelte`, `TaxRow.svelte`), where only Enter checks them. Accents typed in two steps are tried in the
+   app's window.
+6. The record's next version, both its additions at once, so both machines are updated once: the owner's name, asked at
+   the onboarding ("Ditt namn?") and a row or a clash at import; and the month the ceiling's trend started in, kept by a
+   prune ("Old history is pruned past three years").
+7. "Exportera" without "Exporterad", and a failed save said in the popup. Until then, read but not run, a failed save
    shows nothing (`ButtonBlock.svelte`).
-5. The Rapport tab: the month, "Inkludera dagar", "Skapa rapport" and "Namn", the month nav's arrows greyed at its ends.
-6. The month's report: name and month, the flex bar with its carried balance, the ceiling wheel and the ceiling's trend,
-   hours per profile with each one's pay kind; the days the balance moved, with flex days, edit reasons and the "Små
-   avvikelser" line.
-7. Each day's hours in the report, with "Inkludera dagar" ticked.
-8. The updater: the app notices a new release and offers to install it.
-9. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
-   the window's least size.
-10. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
+8. The Rapport tab: the month, "Skapa rapport" and "Namn", the month nav's arrows greyed at its ends.
+9. The report's overview, its two columns, words and colours as drawn in the prototype: name and month, the flex bar
+   with its carried balance, the ceiling wheel and the ceiling's trend, hours per profile, with the pay kind in each
+   account's heading; the days the balance moved, with flex days, the "rättad" tag and the "Små avvikelser" line.
+10. The report's full lists, on pages of their own: janitor work and "Särskilda uppdrag", a row per profile and day,
+    with "rättad", the reasons and the totals, laid out and paged as in the prototype.
+11. The updater: the app notices a new release and offers to install it.
+12. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
+    the window's least size.
+13. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
     time's calendar covers its date button.
 
 **Done when:** the owner sends a real month's report and it reads without explanation. Then the Excel backup goes, and

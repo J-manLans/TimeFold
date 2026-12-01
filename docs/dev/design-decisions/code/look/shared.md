@@ -5,6 +5,8 @@ dropdowns and the surfaces. Each decision follows the template in `../../README.
 
 ## Shared looks are written once (2026-12-01)
 
+**Built by:** Reports, for amounts and the owner's name taking only what they can hold.
+
 **Decision:** a look more than one part of the screen wears is written once and worn, never copied into each component.
 It takes one of three forms, by what it brings:
 
@@ -40,6 +42,12 @@ It takes one of three forms, by what it brings:
   wide enough for a name; "Ny profil"'s field has no placeholder, only the caret. Every field shows its focus as its
   edge in the colour of where the profile on screen stands, in place of the ring. "Annan orsak"'s underline and the
   onboarding's lone fields keep their own look.
+- **What a field takes:** only what its value can hold; a keystroke or paste that breaks it does not appear, as in a
+  length ("Entering a length of time"). An amount (a salary, a rate, "Skatt och avgifter") takes digits, spaces between
+  them and one comma or point. The owner's name, at the onboarding and in Rapport, takes letters of any language with
+  their accents, spaces, hyphens, apostrophes and points ("Anna-Karin", "O'Brien", "F. Berg"). A profile's name and a
+  reason can hold any text, so they take any. An accented letter typed in two steps, "´" then "e", is checked only once
+  it is whole.
 - **Dropdowns:** a field you choose into, a closed control that opens a list to choose from ("Välj orsak", the edit's
   profile picker), carries a chevron after its text, in its text's colour, which points up while its list is open. Every
   dropdown is the app's own, one look written once: the closed field, as wide as its widest choice and never wider than
@@ -71,9 +79,10 @@ It takes one of three forms, by what it brings:
 
 **Why:** a look copied into each part drifts, and aligning one to another took several tries: the tag was three copies,
 the small button five, identical. Nine text sizes half a pixel apart were not decisions, and three read better side by
-side. A value larger than its label reads as a heading over it, as the calendar's month did over "Flexledig". A unit
-tells the reader what moves when something else changes. Surface names let one class fit the dashboard, the frost and a
-popup without a variant for each.
+side. A value larger than its label reads as a heading over it, as the calendar's month did over "Flexledig". A wrong
+character that never appears needs no warning; a digit or a symbol in the owner's name would be a typo on a report the
+boss reads. A unit tells the reader what moves when something else changes. Surface names let one class fit the
+dashboard, the frost and a popup without a variant for each.
 
 **Rejected:** each component styling its own copy: see Why. The month nav in the heading set: it outranked its label,
 "Flexledig" or "Månad". Popups as plain boxes over a scrim, with Esc, the click outside and the focus written by hand:
@@ -94,3 +103,12 @@ found after the choice only dressed it up. A closed field as wide as its chosen 
 it changed width as a choice was made, and a reason renamed or added longer was cut though it was a choice.
 
 **Revisit if:** a part needs a size between two sets more than once, or a surface needs a sixth variable.
+
+**Cases:**
+
+- "2a4" typed in Timpris: the field holds "24". "24,5" and "24.5" are taken; a second comma does not appear.
+- "2 100" typed in Månadslön: taken.
+- "Anna2" typed as the owner's name: the field holds "Anna". "Anna-Karin", "O'Brien", "F. Berg" and "Åsa Nyström" are
+  taken.
+- "René" typed as the owner's name, the "é" as "´" then "e": taken.
+- "Dev 2.0" as a profile's name: taken.
