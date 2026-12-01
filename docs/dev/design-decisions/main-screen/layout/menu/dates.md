@@ -5,8 +5,6 @@ decision follows the template in `../../../README.md`, and is cited by its title
 
 ## A value's date is picked in a calendar (2026-12-01)
 
-**Built by:** Reports.
-
 **Decision:** the date a value counts from is a small button, the date and a calendar icon, the same for a salary, a
 rate, full time and the split. It opens a calendar floating under it, or over it without the room, inside the menu on
 every side, placed and surfaced as the colour picker is, on the date's month and with room for six weeks, so paging
