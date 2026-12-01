@@ -60,8 +60,9 @@ the settings file.
 **Neon.** A profile's colour for "more than expected": hours over the ceiling, a plus balance, and the numbers that show
 them; the opposite of the profile's hue at its most vivid, never picked. The one hot accent.
 
-**Onboarding.** The first start on a machine with no record: "Starta nytt" or "Importera", then the balance and the
-profile's name, in the **Locked panel**, ending with the **Light sweep** and the letter arriving.
+**Onboarding.** The first start on a machine with no record: "Starta nytt" or "Importera", then, on a fresh start, the
+balance, the owner's name and the profile's name, in the **Locked panel**, ending with the **Light sweep** and the
+letter arriving.
 
 **Opening figures.** Figures brought over from before the app, kept in the record apart from the entries and dated the
 day they start from: the janitor balance, typed in when the app starts fresh, and the ceiling hours already used, whose

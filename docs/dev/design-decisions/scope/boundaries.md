@@ -17,14 +17,16 @@ leak. A phone app: the owner clicks at a computer, as with the Excel file today.
 
 **Revisit if:** the owner needs to record away from both computers.
 
-## Handover between machines (2026-11-28)
+## Handover between machines (2026-12-01)
+
+**Built by:** Reports, for the owner's name, the failed export, and "Exportera" keeping its words.
 
 **Decision:** the record moves between the two machines by handover, a file the owner carries (for example by email to
 themselves). "Exportera" opens the system's save dialog, suggesting `TimeFold 2026-12-07 16.42.json` in Downloads, the
 time with a dot since Windows refuses a colon in a name. The file holds everything in the record (profiles, settings,
-entries, flex days and opening figures) and the time it was made; the theme and the machine's own settings stay behind.
-Once it is saved, the button reads "Exporterad" for about two seconds, the words swapping at once as every button's text
-does, and its width held, then "Exportera" again; a cancelled dialog shows nothing.
+entries, flex days, opening figures and the owner's name) and the time it was made; the theme and the machine's own
+settings stay behind. A saved file and a cancelled dialog show nothing. A file that could not be saved is said in the
+popup a refused import uses, headed "Exportera": "Filen kunde inte sparas.", with "Stäng".
 
 "Importera" opens the system's open dialog, showing `.json` files. A file that is not a record is refused with a plain
 message in the same popup, and nothing changes. A file of a newer version is refused in the same popup with the words
@@ -48,14 +50,17 @@ When this machine has anything the file lacks, whole or as a version, the questi
 The two records are compared by content, not by id, and only from the later of their two opening days: a prune moves the
 opening ("Old history is pruned past three years"), so months one side has pruned are not listed, and before that day
 the record comes out as the file has it. A row is an entry, a dated setting (pay, full time, the split), a flex day, a
-profile's name, or a profile only one side has. Two versions that cannot both stand in a record (entries that overlap,
-two values of one setting from one day, two names of one profile) are a clash, so an entry edited on both machines is
-kept in whichever version the owner picks. A profile is the same on both machines by its id, or failing that by its
-name, since a name belongs to one profile, so a profile made on both under one name is one. Ticking an entry of a
-profile only one side has ticks that profile too, picking this machine's version of a clash ticks the profile it belongs
-to, and unticking the profile unticks its entries and gives its clashes back to the file. A name picked here that
-another profile in the result already carries stays the file's. The profiles' colours, the reason list, the archived
-mark and the tax follow the file, with no rows. A folded line says only how many rows its list holds.
+profile's name, the owner's name, or a profile only one side has. Two versions that cannot both stand in a record
+(entries that overlap, two values of one setting from one day, two names of one profile, two names of the owner) are a
+clash, so an entry edited on both machines is kept in whichever version the owner picks. A profile is the same on both
+machines by its id, or failing that by its name, since a name belongs to one profile, so a profile made on both under
+one name is one. Ticking an entry of a profile only one side has ticks that profile too, picking this machine's version
+of a clash ticks the profile it belongs to, and unticking the profile unticks its entries and gives its clashes back to
+the file. A name picked here that another profile in the result already carries stays the file's. The profiles' colours,
+the reason list, the archived mark and the tax follow the file, with no rows. The owner's name ("The report is made in
+the Rapport tab") follows the same rules: two different names are a clash, and a name only one side has is a row in that
+side's list, so one only this machine has goes unless it is ticked. Its rows call it "Ditt namn", since a profile's
+clash says "Namn". A folded line says only how many rows its list holds.
 
 "Ersätt" saves the current record into `copies/` and then makes the record the file, minus the file's rows unticked,
 plus this machine's rows ticked and its versions picked; the rows kept from this machine get new ids. "Avbryt" changes
@@ -67,19 +72,29 @@ import is a full replace, simple and unable to double hours. The comparison show
 replacing, whether this machine holds something the file lacks, and names it; the ticks let the owner keep it, which
 covers forgetting to export without an automatic merge. Comparing content knows what a date only hints at, and needs no
 time of the last change kept in the record. The copy covers a bad pick, since the copies made at start would otherwise
-lose the day.
+lose the day. Choosing where to save already tells the owner the export was made; a failed one is what they can act on,
+before they are at the other machine.
 
-**Rejected:** saving straight to Downloads with no dialog: one click, but an export with no step to see it happen is
-easy to forget. Mailing the file from the app: no standard way attaches a file, and webmail cannot be reached. Merging
-two copies automatically: the hardest part of the design, guessing what the ticks let the owner choose ("Merging two
-machines' records at import", in `codebase-ideas.md`). A warning from dates, the file's time against this machine's last
-change: it only hints, needs a time of the last change patched at every import, and cannot name what would be lost. One
-tick for all of this machine's entries: a deleted entry coming back from the file could not be dropped. A clash as two
-ticked rows, one in each list: its halves sat apart, joined only by a note. Keeping this machine's profile and setting
-changes as a block, apart from rows: a partial import with a rule for every clash. Warning only when the file is older
-than the local data: asking every time is simpler and always checked.
+**Rejected:** "Exporterad" on the button for two seconds after a save: nothing to act on, and its absence was the only
+sign of a failed save. Saving straight to Downloads with no dialog: one click, but an export with no step to see it
+happen is easy to forget. Mailing the file from the app: no standard way attaches a file, and webmail cannot be reached.
+Merging two copies automatically: the hardest part of the design, guessing what the ticks let the owner choose ("Merging
+two machines' records at import", in `codebase-ideas.md`). A warning from dates, the file's time against this machine's
+last change: it only hints, needs a time of the last change patched at every import, and cannot name what would be lost.
+One tick for all of this machine's entries: a deleted entry coming back from the file could not be dropped. A clash as
+two ticked rows, one in each list: its halves sat apart, joined only by a note. Keeping this machine's profile and
+setting changes as a block, apart from rows: a partial import with a rule for every clash. Warning only when the file is
+older than the local data: asking every time is simpler and always checked.
 
 **Revisit if:** the owner often ends up picking rows on both sides for the same day.
+
+**Cases:**
+
+- The file's name and this machine's differ: one clash, "Ditt namn", the file's picked.
+- Only the file has a name: a ticked row in what the file adds. Only this machine has one: an unticked row in what only
+  this machine has; left so, the name is gone after "Ersätt".
+- Neither has a name, or both the same: no row.
+- The export's save fails: the popup says "Filen kunde inte sparas."; a cancelled dialog shows nothing.
 
 ## The app is in Swedish (2026-11-15)
 

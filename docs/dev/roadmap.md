@@ -19,7 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 6: Reports: talk through the Rapport tab and draw it in the prototype, then the report itself.
+Phase 6: Reports: the owner tries the Rapport tab, drawn in the prototype; then talk through the report itself and draw
+it.
 
 ## The phases
 
@@ -34,25 +35,29 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 
 **Produces:** the monthly report to the boss, as a PDF.
 
-**Settle first:** the Rapport tab drawn in the prototype, "Namn"'s place in it included; how "Namn" comes through an
-import, and whether corrected entries are marked in the report (both in `open-questions.md`); everything the PDF shows,
-its pages with the flex bar, the ceiling wheel, the days the balance moved and the "Små avvikelser" line, drawn in the
-prototype. Before its step, the updater's question (`open-questions.md`).
+**Settle first:** the Rapport tab's look, drawn in the prototype, once the owner has tried it; whether corrected entries
+are marked in the report, and how a running job counts in the current month's (both in `open-questions.md`); everything
+the PDF shows, its pages with the flex bar, the ceiling wheel, the days the balance moved and the "Små avvikelser" line,
+drawn in the prototype. Before its step, the updater's question (`open-questions.md`).
 
 1. The menu's tabs from one `TABS` list, as the dashboard's `PARTS`, Tid moved out of `Menu.svelte` into its own
    `TidTab.svelte`; the parts inside a tab stay placed by hand until a second setup needs them listed.
 2. One calendar: `MonthNav` and `Calendar` lifted out of the flex calendar, and the date button that opens them, in
    place of the date field in `LockedValue.svelte` and `SplitSlider.svelte`. Enter presses the button it is on: in
    `SplitSlider.svelte`, read but not run, Enter on "Avbryt" saves.
-3. The month's report: name and month, the flex bar with its carried balance, the ceiling wheel and the ceiling's trend,
+3. The owner's name: kept in the record, asked at the onboarding ("Ditt namn?"), and a row or a clash at import.
+4. "Exportera" without "Exporterad", and a failed save said in the popup. Until then, read but not run, a failed save
+   shows nothing (`ButtonBlock.svelte`).
+5. The Rapport tab: the month, "Inkludera dagar", "Skapa rapport" and "Namn", the month nav's arrows greyed at its ends.
+6. The month's report: name and month, the flex bar with its carried balance, the ceiling wheel and the ceiling's trend,
    hours per profile with each one's pay kind; the days the balance moved, with flex days, edit reasons and the "Små
    avvikelser" line.
-4. The export option for each day's hours: "Inkludera dagar".
-5. The updater: the app notices a new release and offers to install it.
-6. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
+7. Each day's hours in the report, with "Inkludera dagar" ticked.
+8. The updater: the app notices a new release and offers to install it.
+9. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
    the window's least size.
-7. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
-   time's calendar covers its date button.
+10. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
+    time's calendar covers its date button.
 
 **Done when:** the owner sends a real month's report and it reads without explanation. Then the Excel backup goes, and
 the app is `1.0.0`. Once the app is validated in that use, the prototype goes.

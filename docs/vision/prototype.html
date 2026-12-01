@@ -77,8 +77,9 @@
   --tip-y: 5px;         /* up or down from centred on the pointer */
   --tip-focus-gap: 6px; /* under a button with keyboard focus */
   /* The onboarding: the menu's panel, locked, at the first start ("Replay onboarding" in the toolbar) */
-  --ob-prompt: var(--size-heading);   /* "Nuvarande flextimmar?" and "Profilnamn?" */
-  --ob-name: 26px;      /* the name as it is typed; the balance is typed at the dashboard's --size-balance */
+  --ob-prompt: var(--size-heading);   /* "Nuvarande flextimmar?", "Ditt namn?" and "Profilnamn?" */
+  --ob-ask-gap: 4px;    /* from "Ditt namn?" to its line, "Används för PDF-rapporter" */
+  --ob-name: 26px;      /* a name as it is typed; the balance is typed at the dashboard's --size-balance */
   --ob-gap: 14px;       /* between a prompt, what is typed and how it is read */
   --ob-step-fade: 0.1s; /* a step fading out, then the next fading in after it: twice this in all */
   --ob-frost-in: 0.8s;  /* after the name: the solid panel turning to frost, before it shrinks into the menu button */
@@ -115,6 +116,9 @@
   /* A value in the menu: its label, then its text, with "Ändra" (and the field it turns into) under the text */
   --lv-label: 128px;      /* the label's column, as wide as the longest label */
   --lv-note-gap: 14px;    /* from a value to its quieter note, such as Heltid's weekday */
+  /* The Rapport tab: the month, "Inkludera dagar" and "Skapa rapport", then "Namn" */
+  --rep-gap: 10px;        /* between the month, the checkbox and the button */
+  --rep-month-w: 16ch;    /* the month's room between its arrows, as wide as "september 2026", so the arrows stay put */
   /* The Om tab: the version, then the app's one line */
   --om-gap: 6px;          /* between the version and the line */
   /* A profile's colours in its menu row: the pair it wears, beside "Ändra" */
@@ -444,6 +448,9 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .app .menu .onboard input.ob-bal { font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--size-balance); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .app .menu .onboard input.ob-name { font-family: var(--mono); font-size: var(--ob-name); }
 .ob-reading { min-height: 1.3em; font-size: var(--size-small); color: var(--c-muted); }
+/* "Ditt namn?" and the line that says what it is for, close together, in the look of how the balance is read */
+.ob-ask { display: grid; justify-items: center; gap: var(--ob-ask-gap); }
+.ob-why { font-size: var(--size-small); color: var(--c-muted); }
 /* A record that cannot be read: the words, then the choices, then a quiet note, centred in the locked panel. */
 .recover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--rc-gap); padding: 0 24px; text-align: center; transition: opacity var(--speed-ui) ease; }
 .recover.fading { opacity: 0; }
@@ -570,7 +577,8 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .cal-home:hover { text-decoration: underline; }
 .cal-lock svg { width: var(--cal-lock); height: var(--cal-lock); }
 .cal-nav { font: inherit; font-size: var(--size-heading); line-height: 1; width: var(--cal-head-h); height: var(--cal-head-h); padding: 0; background: none; border: 0; border-radius: var(--r-small); color: var(--c-muted); cursor: pointer; }
-.cal-nav:hover { color: var(--c-fg); }
+.cal-nav:hover:enabled { color: var(--c-fg); }
+.cal-nav:disabled { opacity: var(--disabled-o); cursor: default; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, var(--cal-cell)); gap: var(--cal-gap); justify-content: start; }
 .cal-wd { font-size: var(--size-label); height: var(--cal-wd-h); line-height: var(--cal-wd-h); color: var(--c-muted); text-align: center; }
 .cal-day { font: inherit; font-size: var(--size-small); width: var(--cal-cell); height: var(--cal-cell); padding: 0; border: 1px solid var(--c-line); border-radius: var(--r-small); background: none; color: var(--c-fg); cursor: pointer; font-variant-numeric: tabular-nums; }
@@ -634,11 +642,18 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 
 /* The app's own colour picker */
 /* Profiler's global settings, above the profiles, set apart from them by the line under them */
-/* A tab's plain global settings, on top and set apart by a line: Profiler's pay, Tid's pruning */
-.pay-global, .tid-global { border-bottom: 1px dashed var(--c-line); padding: 10px 0; }
+/* What a tab has on top, set apart by a line: Profiler's pay, Tid's pruning, Rapport's month and button */
+.pay-global, .tid-global, .rep-make { border-bottom: 1px dashed var(--c-line); padding: 10px 0; }
 .pg-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 30px; }
 .pg-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .pg-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent, var(--c-fg)); }
+/* Rapport: the checkbox and the button line up past the labels, as "Ändra" does. The month has a fixed width, so the
+   arrows stay put, and starts half an arrow's spare room further left, so the ‹ itself lines up with the checkbox */
+.rep-make { display: grid; justify-items: start; gap: var(--rep-gap); }
+.rep-make > :not(.pg-row) { margin-left: calc(var(--lv-label) + 10px); }
+.rep-month { font-size: var(--size-heading); margin-left: calc((1ch - var(--cal-head-h)) / 2); }
+.rep-month .cal-title { flex: none; width: var(--rep-month-w); white-space: nowrap; }
+.menu .small.main { background: var(--c-fg); border-color: var(--c-fg); color: var(--sheet-bg); }
 .pg-label { margin-left: var(--lv-note-gap); color: var(--c-muted); }
 /* The percentage as a tag, and its field in the same border, drawn as the edit's "paus" tag */
 .pg-tag, .menu input.pg-in[type="text"] { font: inherit; font-size: var(--size-label); color: var(--c-fg); background: none; border: 1px solid var(--c-line); border-radius: var(--r-tag); padding: var(--pad-tag); }
@@ -984,6 +999,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     <button type="button" id="simNewer">Newer record</button>
     <button type="button" id="simLate">Running since yesterday</button>
     <label for="simImport">Import file <select id="simImport"><option value="calm">Only new here</option><option value="warn" selected>Both sides changed</option><option value="bad">Not a record</option><option value="newer">Newer version</option></select></label>
+    <label for="simExport"><input type="checkbox" id="simExport"> Export fails</label>
     <label for="simReduce"><input type="checkbox" id="simReduce"> System: reduced motion</label>
   </div>
 
@@ -1028,6 +1044,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
           <div class="tabs" role="tablist" aria-label="Menyns delar">
             <button class="tab" role="tab" type="button" data-tab="profiler" aria-selected="true">Profiler</button>
             <button class="tab" role="tab" type="button" data-tab="arbetstid" aria-selected="false">Tid</button>
+            <button class="tab" role="tab" type="button" data-tab="rapport" aria-selected="false">Rapport</button>
             <button class="tab" role="tab" type="button" data-tab="om" aria-selected="false">Om</button>
           </div>
           <div class="tabpanel" role="tabpanel" data-panel="profiler">
@@ -1049,6 +1066,14 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
                 <div class="cal-ahead" id="flexAhead"></div>
               </div>
             </section>
+          </div>
+          <div class="tabpanel" data-panel="rapport" hidden>
+            <div class="rep-make">
+              <div class="pg-row"><span class="lv-label">Månad</span><div class="rep-month" id="repMonth"></div></div>
+              <label class="pg-check"><input type="checkbox" id="repDays"> Inkludera dagar</label>
+              <button class="small main" id="repMake" type="button">Skapa rapport</button>
+            </div>
+            <div id="repName"></div>
           </div>
           <div class="tabpanel" role="tabpanel" data-panel="om" hidden>
             <div class="om">
@@ -1072,6 +1097,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
             <label class="ob-prompt" for="obBal">Nuvarande flextimmar?</label>
             <input class="ob-lone ob-bal" id="obBal" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
             <span class="ob-reading" id="obBalRead"></span>
+          </div>
+          <div class="ob-step" data-step="owner">
+            <div class="ob-ask">
+              <label class="ob-prompt" for="obOwner">Ditt namn?</label>
+              <span class="ob-why">Används för PDF-rapporter</span>
+            </div>
+            <input class="ob-lone ob-name" id="obOwner" type="text" autocomplete="off" spellcheck="false">
           </div>
           <div class="ob-step" data-step="name">
             <label class="ob-prompt" for="obName">Profilnamn?</label>
@@ -1106,7 +1138,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
 
       <div class="scrim" id="impScrim" hidden>
         <div class="late imp" role="dialog" aria-label="Importera">
-          <h3>Importera</h3>
+          <h3 id="impHead">Importera</h3>
           <p class="late-line" id="impLine"></p>
           <p class="late-note" id="impMade"></p>
           <div class="imp-lists" id="impLists"></div>
@@ -1842,12 +1874,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   $("scrim").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
   function toast(msg) { $("toast").textContent = msg; clearTimeout(toast.t); toast.t = setTimeout(function () { $("toast").textContent = ""; }, 2200); }
   // ---- Handover ("Handover between machines") ----
-  // "Exportera", once the system's save dialog, opening in Downloads, has saved the file (skipped in the sketch), reads "Exporterad" for a
-  // moment, the words swapping at once as every button's text does; the pair's grid holds its width.
-  var EXPORTED_MS = 2000;   // how long "Exporterad" stays
+  // "Exportera" opens the system's save dialog, opening in Downloads (skipped in the sketch). A file saved and a
+  // cancelled dialog show nothing; a save that failed (the toolbar's "Export fails") says so in the import's popup.
   $("exportBtn").addEventListener("click", function () {
-    var b = this; b.textContent = "Exporterad";
-    clearTimeout(b.t); b.t = setTimeout(function () { b.textContent = "Exportera"; }, EXPORTED_MS);
+    if ($("simExport").checked) openRefused("Exportera", "Filen kunde inte sparas.", this);
   });
   // "Importera", once the system's open dialog has picked a file (the toolbar's "Import file" stands in), asks before
   // replacing. Three folded lists, each shown only with rows in it: what the file adds, ticked; what only this machine
@@ -1864,7 +1894,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     return {
       calm: { made: "Filen skapades: sön 6 dec, 17:10", file: file, clash: [], here: [] },
       warn: { made: "Filen skapades: sön 6 dec, 17:10", file: file,
-        clash: [ { id: "c1", text: "tor 3 dec · Vaktmästare 07:30–15:00", theirs: "paus 30 min", mine: "ingen paus" } ],
+        clash: [ { id: "c1", text: "tor 3 dec · Vaktmästare 07:30–15:00", theirs: "paus 30 min", mine: "ingen paus" },
+          { id: "c2", text: "Ditt namn", theirs: "Förnamn Efternamn", mine: "F. Efternamn" } ],
         here: [ { id: "h1", text: "fre 4 dec · Vaktmästare 10:00–12:00" }, { id: "h2", text: "fre 4 dec · Vaktmästare 12:30–15:00" } ] },
       bad: { refused: "Filen är ingen TimeFold-fil, så inget importerades." },
       newer: { newer: true }
@@ -1910,13 +1941,21 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     if (on && r.needs) impRows[r.needs].box.checked = true;
     if (!on) Object.keys(impRows).forEach(function (k) { if (impRows[k].row.needs === id) impRows[k].box.checked = false; });
   }
+  // What could not be done, with "Stäng" alone; the focus goes back to the button that asked. Used by both buttons.
+  var impFrom = null;
+  function openRefused(head, line, from) {
+    impFrom = from; clear($("impLists")); $("impHead").textContent = head;
+    $("impLine").textContent = line; $("impLine").className = "late-line imp-refused";
+    $("impMade").hidden = $("impNote").hidden = $("impYes").hidden = true;
+    $("impNo").querySelector(".label").textContent = "Stäng";
+    $("impScrim").hidden = false; $("impNo").focus();
+  }
   function openImport() {
     var f = impFiles()[$("simImport").value], box = $("impLists"); clear(box); impRows = {}; impWraps = [];
+    if (f.refused) { openRefused("Importera", f.refused, $("importBtn")); return; }
+    impFrom = $("importBtn"); $("impHead").textContent = "Importera";
     $("impNote").hidden = !f.newer; $("impYes").dataset.newer = f.newer ? "1" : "";
-    if (f.refused) {
-      $("impLine").textContent = f.refused; $("impLine").className = "late-line imp-refused"; $("impMade").hidden = true;
-      $("impYes").hidden = true; $("impNo").querySelector(".label").textContent = "Stäng";
-    } else if (f.newer) {
+    if (f.newer) {
       // The same words and button as at start-up ("The record is one JSON file"), with "Avbryt" beside it, since the
       // record on this machine still works.
       $("impLine").textContent = NEWER_FILE[0]; $("impLine").className = "late-line";
@@ -1934,9 +1973,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       if (f.clash.length) impWraps.push(impList("clash warn", function (k) { return k === 1 ? "1 krock" : k + " krockar"; }, f.clash));
       impWraps.forEach(function (w) { box.appendChild(w); });
     }
-    $("impScrim").hidden = false; (f.refused ? $("impNo") : $("impYes")).focus();
+    $("impScrim").hidden = false; $("impYes").focus();
   }
-  function closeImport() { $("impScrim").hidden = true; $("importBtn").focus(); }
+  function closeImport() { $("impScrim").hidden = true; impFrom.focus(); }
   $("importBtn").addEventListener("click", openImport);
   $("impNo").addEventListener("click", closeImport);
   $("impYes").addEventListener("click", function () {
@@ -2804,9 +2843,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   // Menu
   // ---- The onboarding: the menu's panel, locked open, at the first start ----
   var onboarding = false;
+  var ownerName = "";   // the owner's name for the report, kept in the record; empty on a record from before it was asked
   function obStep(name) {
     Array.prototype.forEach.call(document.querySelectorAll(".ob-step"), function (st) { st.classList.toggle("on", st.dataset.step === name); });
-    var focus = { choice: "obFresh", balance: "obBal", name: "obName" }[name];
+    var focus = { choice: "obFresh", balance: "obBal", owner: "obOwner", name: "obName" }[name];
     if (focus) setTimeout(function () { $(focus).focus(); }, 0);
   }
   // The balance as typed: a length as in "Lägg till paus", with a sign in front and up to three digits of hours.
@@ -2822,8 +2862,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     onboarding = true;
     entries = []; balance = 0; used = 0; usedLog = []; pay = 0; shown.balance = 0; shown.used = 0; shown.pay = 0;
     running = null; onScreen = balanceProfile().id; syncSim(); settleScale(0, false);
-    $("obBal").value = ""; $("obBalRead").textContent = ""; $("obName").value = "";
-    $("obBal").style.color = $("obName").style.color = obColour(0);
+    $("obBal").value = ""; $("obBalRead").textContent = ""; $("obOwner").value = ""; $("obName").value = ""; ownerName = "";
+    $("obBal").style.color = $("obOwner").style.color = $("obName").style.color = obColour(0);
     $("recover").hidden = true; $("copyLabel").hidden = true; recoverKind = null;
     $("obMotion").hidden = !still(); $("obMotion").classList.remove("clicked");
     $("onboard").hidden = false; $("menu").classList.add("onboarding", "ob-solid");
@@ -2835,7 +2875,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   $("obBal").addEventListener("input", function () {
     var v = readBalance(this.value), s = this.value.trim();
     var sign = s.charAt(0) === "-" ? -1 : 1;
-    this.style.color = $("obName").style.color = obColour(v !== null ? v : sign < 0 ? -1 : /[1-9]/.test(s) ? 1 : 0);
+    this.style.color = $("obOwner").style.color = $("obName").style.color = obColour(v !== null ? v : sign < 0 ? -1 : /[1-9]/.test(s) ? 1 : 0);
     $("obBalRead").textContent = v === null ? "" : (v < 0 ? "−" : v > 0 ? "+" : "") + lengthText(v);
   });
   // The dashboard takes a balance on Enter, counting to it as it does at a stop.
@@ -2845,12 +2885,16 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   }
   $("obFresh").addEventListener("click", function () { obStep("balance"); });
   $("obBal").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { e.preventDefault(); var v = readBalance(this.value); if (v !== null) { obSetBalance(v); obStep("name"); } }
+    if (e.key === "Enter") { e.preventDefault(); var v = readBalance(this.value); if (v !== null) { obSetBalance(v); obStep("owner"); } }
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); obSetBalance(0); obStep("choice"); }
+  });
+  $("obOwner").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); if (this.value.trim()) { ownerName = this.value.trim(); obStep("name"); } }
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); obStep("balance"); }
   });
   $("obName").addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); if (this.value.trim()) finishOnboarding(this.value.trim()); }
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); obStep("balance"); }
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); obStep("owner"); }
   });
   // The ending: the text fades, the panel shrinks into the menu button, the light sweeps across the button block, and
   // then, after --ob-letter-delay, the letter fades in, the last thing; nothing can be pressed until it has.
@@ -2952,7 +2996,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   // closes the app, so the installer can replace it; the prototype can only open the page.
   $("rcMain").addEventListener("click", function () {
     if (recoverKind === "newer") { window.open("https://github.com/J-manLans/TimeFold/releases", "_blank"); return; }
-    if (recoverKind === "bare") { $("recover").hidden = true; $("onboard").hidden = false; $("obBal").value = ""; $("obName").value = ""; $("obBalRead").textContent = ""; obStep("balance"); return; }
+    if (recoverKind === "bare") { $("recover").hidden = true; $("onboard").hidden = false; $("obBal").value = ""; $("obOwner").value = ""; $("obName").value = ""; ownerName = ""; $("obBalRead").textContent = ""; obStep("balance"); return; }
     // "Använd kopian": a repair, not a welcome. The panel closes as the menu closes, and the screen is ready at once,
     // the profile's letter back on its button
     var css = getComputedStyle(app), secs = function (n) { return still() ? 0 : parseFloat(css.getPropertyValue(n)) * 1000 || 0; };
@@ -3085,12 +3129,14 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   function monthStart(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
   // The month nav: ‹ the month ›. Away from its home, the month it opens on, the name wakes up: a click goes back there.
   // o: month and home (each a month's 1st), go(month, arrow), which shows a month and puts the focus on that arrow (0 or
-  // 1), and, only with days to unlock, lock: { open, toggle }.
+  // 1), only with days to unlock, lock: { open, toggle }, and, only where the months end, first and last: the arrow past
+  // either is greyed.
   function monthNav(o) {
     var y = o.month.getFullYear(), m = o.month.getMonth(), text = MONTH_FULL[m] + " " + y, name;
     var head = document.createElement("div"); head.className = "cal-head";
     function nav(txt, step) {
       var b = document.createElement("button"); b.type = "button"; b.className = "cal-nav"; b.textContent = txt;
+      b.disabled = step < 0 ? !!o.first && o.month <= o.first : !!o.last && o.month >= o.last;
       b.addEventListener("click", function () { o.go(new Date(y, m + step, 1), step < 0 ? 0 : 1); });
       return b;
     }
@@ -3658,7 +3704,38 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     }
     showTag();
   }
-  function renderMenu() { renderPayGlobal(); renderProfiles(); renderSettings(); calMonth = null; calUnlocked = false; renderCal(); }
+  // ---- Rapport ("The report is made in the Rapport tab") ----
+  // The month, from the record's first to this one, opening on the last whole month, or on this one when the record
+  // began in it. The month and "Inkludera dagar" are one report's choices: nothing keeps them past the menu closing.
+  var repMonth = null;
+  function renderRepMonth(arrow) {
+    var last = monthStart(new Date()), first = monthStart(dayDate(settings.split[0].from));
+    var before = new Date(last.getFullYear(), last.getMonth() - 1, 1), home = before < first ? last : before;
+    if (!repMonth) repMonth = home;
+    var box = $("repMonth"); clear(box);
+    box.append(monthNav({
+      month: repMonth, home: home, first: first, last: last,
+      go: function (month, at) { repMonth = month; renderRepMonth(at); }
+    }));
+    if (arrow === undefined) return;
+    // At either end the arrow just pressed is greyed, so the focus goes to the other one.
+    var arrows = box.querySelectorAll(".cal-nav"), to = arrows[arrow].disabled ? arrows[1 - arrow] : arrows[arrow];
+    to.focus();
+  }
+  function renderReport() {
+    repMonth = null; renderRepMonth(); $("repDays").checked = false;
+    // The owner's name, as a profile's: no date and no history, but no other name to clash with.
+    clear($("repName")); $("repName").appendChild(lockedValue({
+      label: "Namn", undated: true, cap: true, hist: function () { return ownerName ? [{ v: ownerName }] : []; },
+      show: function (v) { return v; }, toText: function (v) { return v; },
+      parse: function (s) { return s.trim() ? s.trim() : null; },
+      save: function (v) { ownerName = v; }
+    }));
+  }
+  // Sketch only: the report is not drawn yet, so nothing is printed.
+  $("repMake").addEventListener("click", function () { toast("Öppnar utskriftsdialogen (skiss)"); });
+
+  function renderMenu() { renderPayGlobal(); renderProfiles(); renderSettings(); calMonth = null; calUnlocked = false; renderCal(); renderReport(); }
   // Theme: "system" follows the computer; the dark tokens live in one block, .app.dark.
   var darkMq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   function applyTheme() {
