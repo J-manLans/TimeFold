@@ -35,7 +35,7 @@
      the figures and the big buttons. Caps is the label's size in capitals, at the widest tracking */
   --text-size-label: 11px; /* tags, quiet lines, notes, ticks, the figures' small labels, caps headings */
   --text-size-body: 13px; /* every text that names no size of its own: rows, values, buttons, popups */
-  --text-size-heading: 15px; /* the menu's heading, the calendar's month, the onboarding's prompts */
+  --text-size-heading: 15px; /* the menu's heading, the onboarding's prompts, the recovery screen's title */
   --text-weight-heading: var(--font-weight-semibold);
   --text-size-display-sm: 26px; /* the profile letter, the name typed at the onboarding */
   --text-size-display-md: 36px; /* "Starta jobb", the wheel's hours */
