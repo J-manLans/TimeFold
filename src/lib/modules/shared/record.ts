@@ -13,7 +13,7 @@ import { FIRST_HUE, baseColour } from '$lib/modules/shared/colours'
 export const RECORD_FORMAT = 'timefold-record'
 
 /** The shape's version; it goes up whenever the shape changes */
-export const RECORD_VERSION = 6
+export const RECORD_VERSION = 7
 
 /** The janitor's expected minutes a working day, as a fresh record starts them ("Expected hours: 6 a day, Monday to Friday") */
 const EXPECTED_MINUTES = 6 * 60
@@ -87,6 +87,8 @@ export interface Opening {
   seconds?: number
   /** The ceiling's trend up to this day in seconds, when a prune cut into it ("Old history is pruned past three years") */
   trendSeconds?: number
+  /** The month that trend started in, by its 1st, kept through every later prune; absent with no such trend */
+  trendFrom?: Day
 }
 
 /** The edit's reasons ("Every edit carries a reason"): the list, what it has forgotten, and the typed texts it counts */
@@ -131,6 +133,8 @@ export const FIRST_TAX: Tax = { after: false, percent: 25 }
 export interface TimeRecord {
   format: typeof RECORD_FORMAT
   version: number
+  /** The owner's name, for the report; absent until it is given ("The report is made in the Rapport tab") */
+  owner?: string
   profiles: Profile[]
   openings: Opening[]
   /** Full time a working day, whose rest after the janitor's expected hours is the other profiles' ceiling */
@@ -203,6 +207,7 @@ export function readRecord(text: string): ReadResult {
     if (data.version === 3) upgradeFromThree(data)
     if (data.version === 4) upgradeFromFour(data)
     if (data.version === 5) upgradeFromFive(data)
+    if (data.version === 6) upgradeFromSix(data)
     checkRecord(data)
   } catch (error) {
     if (error instanceof ShapeError) return { ok: false, problem: { kind: 'wrong-shape', where: error.where } }
@@ -358,6 +363,15 @@ function upgradeFromFive(data: Fields): void {
   data.version = 6
 }
 
+/**
+ * Brings a version 6 record to version 7, which may hold the owner's name and the month a frozen trend started in. It
+ * has neither: the name is given in the Rapport tab, and no record is old enough to have been pruned. Used by
+ * `readRecord` before the check
+ */
+function upgradeFromSix(data: Fields): void {
+  data.version = 7
+}
+
 /** Whether a value is a string. Used by `upgradeFromOne` to keep only the openings' days */
 function isText(value: unknown): value is string {
   return typeof value === 'string'
@@ -374,6 +388,7 @@ function isObject(value: unknown): value is Fields {
  */
 function checkRecord(data: Fields): void {
   whole(data.version, 'version', RECORD_VERSION, RECORD_VERSION)
+  if (data.owner !== undefined) text(data.owner, 'owner')
   list(data.profiles, 'profiles', (profile, at) => {
     text(profile.id, `${at}.id`)
     text(profile.name, `${at}.name`)
@@ -405,6 +420,7 @@ function checkRecord(data: Fields): void {
     whole(opening.balanceMinutes, `${at}.balanceMinutes`)
     if (opening.seconds !== undefined) whole(opening.seconds, `${at}.seconds`, 0, 59)
     if (opening.trendSeconds !== undefined) whole(opening.trendSeconds, `${at}.trendSeconds`)
+    if (opening.trendFrom !== undefined) day(opening.trendFrom, `${at}.trendFrom`)
   })
   list(data.fullTime, 'fullTime', (item, at) => {
     day(item.from, `${at}.from`)

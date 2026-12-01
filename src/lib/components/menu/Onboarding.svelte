@@ -1,25 +1,27 @@
 <!--
-  The onboarding ("A first install starts fresh or imports"), in the menu's panel locked open: one centred prompt at a
-  time, the one leaving fading out before the next fades in. First "Starta nytt" and "Importera", which reads a handover file and asks nothing
-  more, with its tip, "från fil", and under them, when the app opens the onboarding in Stilla, a note with the motion switch ("Motion
-  can be switched off in the app"); once its switch is clicked, the sentence gives way to the switch's label, as in
-  the menu; then "Nuvarande flextimmar?" and "Profilnamn?", typed with no field, only the caret. The balance
-  takes only a duration's shape and wears where it stands; the dashboard counts to it on Enter. The name is typed in
-  the balance's colour. Esc goes back a step. After the name the record is saved and the ending plays: the text fades,
-  the panel turns to frost and folds, the light sweeps across the buttons, and the letter arrives last.
+  The onboarding ("A first install starts fresh or imports"), in the menu's panel locked open: one centred prompt at
+  a time, the one leaving fading out before the next fades in. First "Starta nytt" and "Importera", which reads a
+  handover file and asks nothing more, with its tip, "från fil", and under them, when the app opens the onboarding
+  in Stilla, a note with the motion switch ("Motion can be switched off in the app"); once its switch is clicked,
+  the sentence gives way to the switch's label, as in the menu; then "Nuvarande flextimmar?", "Ditt namn?", the
+  owner's for the report, and "Profilnamn?", typed with no field, only the caret. The balance takes only a
+  duration's shape and wears where it stands; the dashboard counts to it on Enter. Both names are typed in the
+  balance's colour. Esc goes back a step. After the profile's name the record is saved and the ending plays: the
+  text fades, the panel turns to frost and folds, the light sweeps across the buttons, and the letter arrives last.
 -->
 <script lang="ts">
   import { onMount, tick, untrack } from 'svelte'
   import { app } from '$lib/app.svelte'
   import { neonColour } from '$lib/modules/shared/colours'
   import { durationShape } from '$lib/modules/shared/durationShape'
+  import { fitsPersonName, takes } from '$lib/modules/shared/takes'
   import { BALANCE, durationText, readDuration } from '$lib/modules/shared/timeInput'
   import ChoiceButton from '$lib/components/shared/ChoiceButton.svelte'
   import MotionButton from './MotionButton.svelte'
 
   // === Props ===
 
-  type Step = 'choice' | 'balance' | 'name'
+  type Step = 'choice' | 'balance' | 'owner' | 'name'
 
   let {
     from = 'choice',
@@ -33,9 +35,11 @@
   // The step it opened on is read once; from then on the keys and buttons move it
   let step = $state<Step | null>(untrack(() => from))
   let balanceText = $state('')
+  let owner = $state('')
   let name = $state('')
   let fresh: ChoiceButton | undefined = $state()
   let balanceInput: HTMLInputElement | undefined = $state()
+  let ownerInput: HTMLInputElement | undefined = $state()
   let nameInput: HTMLInputElement | undefined = $state()
   // Read once, as the onboarding opens, so the note stays when its switch is clicked
   const stillAtStart = untrack(() => app.still)
@@ -64,6 +68,7 @@
     await tick()
     if (next === 'choice') fresh?.focus()
     if (next === 'balance') balanceInput?.focus()
+    if (next === 'owner') ownerInput?.focus()
     if (next === 'name') nameInput?.focus()
   }
 
@@ -71,7 +76,7 @@
   function balanceKeys(event: KeyboardEvent): void {
     if (event.key === 'Enter' && minutes !== null) {
       app.setOpening(minutes)
-      void show('name')
+      void show('owner')
     }
     if (event.key === 'Escape') {
       app.setOpening(0)
@@ -79,10 +84,16 @@
     }
   }
 
-  /** Enter finishes once a name is typed; Esc goes back to the balance, as it was */
+  /** Enter moves on once the owner's name is typed; Esc goes back to the balance, as it was */
+  function ownerKeys(event: KeyboardEvent): void {
+    if (event.key === 'Enter' && owner.trim() !== '') void show('name')
+    if (event.key === 'Escape') void show('balance')
+  }
+
+  /** Enter finishes once the profile's name is typed; Esc goes back to the owner's, as it was */
   function nameKeys(event: KeyboardEvent): void {
     if (event.key === 'Enter' && name.trim() !== '') void finish(name.trim())
-    if (event.key === 'Escape') void show('balance')
+    if (event.key === 'Escape') void show('owner')
   }
 
   /**
@@ -92,7 +103,7 @@
    */
   async function finish(entered: string): Promise<void> {
     void show(null)
-    await app.finishStart(entered)
+    await app.finishStart(owner.trim(), entered)
     ending()
   }
 
@@ -157,6 +168,25 @@
       onkeydown={balanceKeys}
     />
     <span class="reading">{reading}</span>
+  </div>
+
+  <div class="step" class:on={step === 'owner'} inert={step !== 'owner'}>
+    <div class="ask">
+      <label class="prompt" for="onboarding-owner">Ditt namn?</label>
+      <span class="why">Används för PDF-rapporter</span>
+    </div>
+    <input
+      id="onboarding-owner"
+      class="lone name"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      value={owner}
+      style:color={colour}
+      bind:this={ownerInput}
+      {@attach takes(fitsPersonName, (text) => (owner = text))}
+      onkeydown={ownerKeys}
+    />
   </div>
 
   <div class="step" class:on={step === 'name'} inert={step !== 'name'}>
@@ -243,6 +273,19 @@
     color: var(--menu-text);
     font-size: var(--text-size-heading);
     font-weight: var(--text-weight-heading);
+    letter-spacing: normal;
+  }
+
+  /* "Ditt namn?" and the line that says what it is for, close together */
+  .ask {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .why {
+    color: var(--menu-text-muted);
+    font-size: var(--text-size-label);
     letter-spacing: normal;
   }
 

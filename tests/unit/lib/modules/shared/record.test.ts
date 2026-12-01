@@ -133,6 +133,36 @@ describe('a record of version 5 is upgraded to this version', () => {
   })
 })
 
+describe('a record of version 6 is upgraded to this version', () => {
+  it("has no owner's name yet, and keeps the rest", () => {
+    expect(readRecord(text((r) => (r.version = 6)))).toEqual({ ok: true, record: RECORD })
+  })
+})
+
+describe("the record may hold the owner's name, and the month a frozen trend started in", () => {
+  it('reads them as they were written', () => {
+    const whole = {
+      ...RECORD,
+      owner: 'Anna Berg',
+      openings: [{ ...RECORD.openings[0], trendSeconds: -4680, trendFrom: '2026-01-01' }],
+    }
+
+    expect(readRecord(JSON.stringify(whole))).toEqual({ ok: true, record: whole })
+  })
+
+  it('names an empty name and a start that is no day', () => {
+    const results = [
+      text((r) => (r.owner = '')),
+      text((r) => ((r.openings as Record<string, unknown>[])[0].trendFrom = 'januari')),
+    ].map(readRecord)
+
+    expect(results.map((r) => !r.ok && r.problem)).toEqual([
+      { kind: 'wrong-shape', where: 'owner' },
+      { kind: 'wrong-shape', where: 'openings[0].trendFrom' },
+    ])
+  })
+})
+
 describe('a handover file says when it was made', () => {
   it('is read with its time', () => {
     const made = '2026-12-06T17:10:00+02:00'

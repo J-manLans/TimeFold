@@ -475,13 +475,13 @@ class AppState {
   }
 
   /**
-   * The onboarding's name entered: the first profile gets it and the record is saved for the first time; the ending
-   * then plays. Used by the onboarding on Enter
+   * The onboarding's names entered: the owner's goes into the record, the first profile gets its own, and the record is
+   * saved for the first time; the ending then plays. Used by the onboarding on its last Enter
    */
-  async finishStart(name: string): Promise<void> {
+  async finishStart(owner: string, name: string): Promise<void> {
     if (this.record === null || this.panel === null) return
     const [first, ...rest] = this.record.profiles
-    this.record = { ...this.record, profiles: [{ ...first, name }, ...rest] }
+    this.record = { ...this.record, owner, profiles: [{ ...first, name }, ...rest] }
     this.panel = { ...this.panel, ending: true }
     await saveRecord(this.record)
   }

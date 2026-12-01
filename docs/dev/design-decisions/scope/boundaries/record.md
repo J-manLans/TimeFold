@@ -76,10 +76,6 @@ older than the local data: asking every time is simpler and always checked.
 
 **Cases:**
 
-- The file's name and this machine's differ: one clash, "Ditt namn", the file's picked.
-- Only the file has a name: a ticked row in what the file adds. Only this machine has one: an unticked row in what only
-  this machine has; left so, the name is gone after "Ersätt".
-- Neither has a name, or both the same: no row.
 - The export's save fails: the popup says "Filen kunde inte sparas."; a cancelled dialog shows nothing.
 
 ## Old history is pruned past three years (2026-12-01)
@@ -125,12 +121,3 @@ one start under a wrong clock would wipe the record, and within 31 days every co
 month's report and ceiling would be split. The trend frozen without its start month: see Why.
 
 **Revisit if:** the boss or payroll asks for months older than the window.
-
-**Cases:**
-
-- A record from 1 January 2026 with no change: after the prunes of February and March 2029, the total is what it was
-  before each, and its start is still 1 January 2026.
-- The same record exported and imported after a prune: the start comes with it.
-- The split changed after a prune: the total and its start both start again from the change's month, and the next prune
-  does not bring the old start back.
-- The split changed before the cut, in a month since pruned: the start stays that change's month.
