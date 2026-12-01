@@ -51,8 +51,7 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 6. `[written]` `[tests]` The record's next version, both its additions at once, so both machines are updated once: the
    owner's name, asked at the onboarding ("Ditt namn?") and a row or a clash at import; and the month the ceiling's
    trend started in, kept by a prune ("Old history is pruned past three years").
-7. "Exportera" without "Exporterad", and a failed save said in the popup. Until then, read but not run, a failed save
-   shows nothing (`ButtonBlock.svelte`).
+7. `[written]` "Exportera" without "Exporterad", and a failed save said in the popup.
 8. The Rapport tab: the month, "Skapa rapport" and "Namn", the month nav's arrows greyed at its ends.
 9. The report's overview, its two columns, words and colours as drawn in the prototype: name and month, the flex bar
    with its carried balance, the ceiling wheel and the ceiling's trend, hours per profile, with the pay kind in each
