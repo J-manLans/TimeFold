@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { RUNS } from '$tests/helpers/properties'
 import { at, entry } from '$tests/helpers/records'
 import { autoPrune, prune, pruneOffer, pruneWords } from '$lib/modules/controls/prune'
-import { balanceOnScreen, ceilingMonth, ceilingTrend, payShown } from '$lib/modules/shared/counting'
+import { balanceOnScreen, ceilingMonth, ceilingTrend, payShown, trendSince } from '$lib/modules/shared/counting'
+import { importRecord, NO_PICKS } from '$lib/modules/shared/handover'
 import { freshRecord, type Entry, type Profile, type TimeRecord } from '$lib/modules/shared/record'
 
 // === Constants ===
@@ -140,6 +141,49 @@ describe('a prune cuts at the start of a month, freezing the balance and the tre
     }
 
     expect(ceilingTrend(changed, '2030-03-10')).toBe(0)
+  })
+})
+
+describe('a prune keeps the month the trend started in, since it is needed and does not grow', () => {
+  /** A prune's trend and start on the day it is made, before and after it, then what it leaves */
+  function pruned(record: TimeRecord, day: string): { before: unknown[]; after: unknown[]; record: TimeRecord } {
+    const used = usedOn(record, day)
+    const left = prune(used, day)
+    const read = (r: TimeRecord): unknown[] => [ceilingTrend(r, day), trendSince(r, day)]
+    return { before: read(used), after: read(left), record: left }
+  }
+
+  const january = (): TimeRecord => installed([work('2027-01-04', 36 * 60 + 39), work('2027-02-01', 20 * 60)])
+
+  it('keeps January 2027 through two prunes, the trend as it was before each', () => {
+    const first = pruned(january(), '2030-02-01')
+    const second = pruned(first.record, '2030-03-01')
+
+    expect([first.after, second.after]).toEqual([first.before, second.before])
+    expect([first.after[1], second.after[1]]).toEqual(['2027-01-01', '2027-01-01'])
+    expect(second.record.openings[0].day).toBe('2027-03-01')
+  })
+
+  it('goes with the record through an import', () => {
+    const { record } = pruned(january(), '2030-02-01')
+
+    expect(trendSince(importRecord(installed(), record, NO_PICKS), '2030-02-01')).toBe('2027-01-01')
+  })
+
+  it('starts again from a change after the prune, and the next prune does not bring the old start back', () => {
+    const { record } = pruned(january(), '2030-02-01')
+    const [janitor, dev] = record.profiles
+    const expectedMinutes = [...(janitor.expectedMinutes ?? []), { from: '2030-02-15', minutes: 330 }]
+    const changed = { ...record, profiles: [{ ...janitor, expectedMinutes }, dev] }
+
+    expect([trendSince(changed, '2030-02-20'), ceilingTrend(changed, '2030-02-20')]).toEqual(['2030-02-01', 0])
+    expect(pruned(changed, '2030-03-01').after[1]).toBe('2030-02-01')
+  })
+
+  it("stays a change's month once that month has gone", () => {
+    const changed = installed([work('2027-03-01', 60)], { from: '2027-02-15', minutes: 330 })
+
+    expect(pruned(changed, '2030-04-01').after[1]).toBe('2027-02-01')
   })
 })
 

@@ -7,7 +7,7 @@
  * ceiling's trend when it reaches back past the cut, so no number on screen changes. Pure: it returns a new record.
  */
 
-import { balance, ceilingTrend, monthOf, trendStart } from '$lib/modules/shared/counting'
+import { balance, ceilingTrend, monthOf, trendSince, trendStart } from '$lib/modules/shared/counting'
 import type { Day, Opening, TimeRecord } from '$lib/modules/shared/record'
 
 // ======================================
@@ -89,7 +89,10 @@ function pruneAt(record: TimeRecord, cut: Day, today: Day): TimeRecord {
   const minutes = Math.floor(frozen / 60)
   const opening: Opening = { profile: janitor.id, day: cut, balanceMinutes: minutes, seconds: frozen - minutes * 60 }
   const start = trendStart(record, today)
-  if (start !== null && start < cut) opening.trendSeconds = ceilingTrend(record, cut)
+  if (start !== null && start < cut) {
+    opening.trendSeconds = ceilingTrend(record, cut)
+    opening.trendFrom = trendSince(record, today) ?? start
+  }
 
   const cutMoment = localMidnight(cut)
   return {

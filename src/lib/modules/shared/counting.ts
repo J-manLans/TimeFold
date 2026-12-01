@@ -4,7 +4,14 @@
  * click is saved as the minute on the clock").
  */
 
-import { type Day, type Entry, type Profile, type Timestamp, type TimeRecord } from '$lib/modules/shared/record'
+import {
+  type Day,
+  type Entry,
+  type Opening,
+  type Profile,
+  type Timestamp,
+  type TimeRecord,
+} from '$lib/modules/shared/record'
 
 // ======================================
 //                 API
@@ -161,15 +168,24 @@ export function ceilingTrend(record: TimeRecord, today: Day): number {
   if (start === null) return 0
   let month = monthOf(start)
   const current = monthOf(today)
-  // A prune's frozen trend counts while the trend still starts at the cut
-  let total =
-    record.openings.find((o) => o.day === first && o.trendSeconds !== undefined && month.first === monthOf(first).first)
-      ?.trendSeconds ?? 0
+  let total = frozenTrend(record, start)?.trendSeconds ?? 0
   for (; month.first < current.first; month = monthOf(dayAfter(month.last))) {
     for (const piece of worked) if (inMonth(piece.day, month)) total += piece.seconds
     total -= ceilingOf(record, janitor, month)
   }
   return total
+}
+
+/**
+ * The 1st of the month the ceiling's trend started in, to say since when it counts: the month `trendStart` gives, or,
+ * while a prune's frozen trend is part of it, the month that one started in. Never counted from, since the months
+ * before a cut are gone. Used by the report, and by a prune to keep it: a trend from January 2026, its first two months
+ * pruned, still gives 2026-01-01.
+ * @returns null for a record with no balance profile or nothing to count from
+ */
+export function trendSince(record: TimeRecord, today: Day): Day | null {
+  const start = trendStart(record, today)
+  return start === null ? null : (frozenTrend(record, start)?.trendFrom ?? start)
 }
 
 /**
@@ -325,6 +341,15 @@ function otherWork(record: TimeRecord, janitorId: string | undefined): DayPiece[
 function firstDay(record: TimeRecord, worked: DayPiece[]): Day | undefined {
   const openings = record.openings.map((o) => o.day).sort()
   return openings[0] ?? worked.map((p) => p.day).sort()[0]
+}
+
+/**
+ * The opening whose frozen trend is part of the trend counted from `start`: a prune's, while the trend still starts at
+ * its cut. Used by `ceilingTrend` for its sum and `trendSince` for its month
+ */
+function frozenTrend(record: TimeRecord, start: Day): Opening | undefined {
+  const first = record.openings.map((o) => o.day).sort()[0]
+  return record.openings.find((o) => o.day === first && o.trendSeconds !== undefined && monthOf(first).first === start)
 }
 
 /**

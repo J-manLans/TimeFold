@@ -25,7 +25,8 @@ import { durationText } from '$lib/modules/shared/timeInput'
 //                 API
 // ======================================
 
-/** One thing only one side has, which the owner ticks to keep: an entry, a dated setting, a flex day or a profile */
+/** One thing only one side has, which the owner ticks to keep: an entry, a dated setting, a flex day, a profile or the
+ *  owner's name */
 export interface Row {
   id: string
   text: string
@@ -182,7 +183,7 @@ export function madeLine(file: TimeRecord): string | null {
 /** A row with what it does to the result when it is dropped from the file's side or kept from this machine's */
 interface Item {
   id: string
-  kind: 'entry' | 'profile' | 'setting' | 'flex'
+  kind: 'entry' | 'profile' | 'setting' | 'flex' | 'owner'
   text: string
   needs?: string
   /** Where it falls among the rows: a moment, a day or a from-date, written so they sort as text */
@@ -265,6 +266,35 @@ function sides(
       },
     })
   }
+
+  // === The owner's name: "Ditt namn", since a profile's clash says "Namn" ===
+  const [theirs, mine] = [file.owner, here.owner]
+  const ownerItem = (side: 'f' | 'h', name: string): Item => ({
+    id: `${side}:owner`,
+    kind: 'owner',
+    text: `Ditt namn: ${name}`,
+    order: '',
+    drop: (result) => {
+      delete result.owner
+    },
+    keep: (result) => {
+      result.owner = name
+    },
+  })
+  if (theirs !== undefined && mine === undefined) adds.push(ownerItem('f', theirs))
+  if (theirs === undefined && mine !== undefined) only.push(ownerItem('h', mine))
+  if (theirs !== undefined && mine !== undefined && theirs !== mine)
+    clashes.push({
+      id: 'clash:owner',
+      text: 'Ditt namn',
+      theirs,
+      mine,
+      needs: [],
+      order: '',
+      pickMine: (result) => {
+        result.owner = mine
+      },
+    })
 
   // === Entries, from the later opening day ===
   const cut = Math.max(startMoment(here), startMoment(file))

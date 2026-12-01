@@ -272,6 +272,45 @@ describe('a profile renamed on one machine is a clash of its names', () => {
   })
 })
 
+describe("the owner's name follows the import's own rules", () => {
+  const named = (owner?: string): TimeRecord => ({ ...record([]), ...(owner === undefined ? {} : { owner }) })
+
+  it("is a clash when the two differ, the file's picked", () => {
+    const [here, file] = [named('F. Berg'), named('Anna Berg')]
+    const c = compareRecords(here, file)
+
+    expect([c.adds, c.only]).toEqual([[], []])
+    expect(c.clashes).toEqual([expect.objectContaining({ text: 'Ditt namn', theirs: 'Anna Berg', mine: 'F. Berg' })])
+    expect(importRecord(here, file, NO_PICKS).owner).toBe('Anna Berg')
+    expect(importRecord(here, file, { ...NO_PICKS, mine: new Set([c.clashes[0].id]) }).owner).toBe('F. Berg')
+  })
+
+  it('is a ticked row when only the file has one, gone once unticked', () => {
+    const [here, file] = [named(), named('Anna Berg')]
+    const c = compareRecords(here, file)
+
+    expect([c.adds.map((r) => r.text), c.only, c.clashes]).toEqual([['Ditt namn: Anna Berg'], [], []])
+    expect(importRecord(here, file, NO_PICKS).owner).toBe('Anna Berg')
+    expect(importRecord(here, file, tick(c, NO_PICKS, c.adds[0].id, false)).owner).toBeUndefined()
+  })
+
+  it('is an unticked row when only this machine has one, kept only once ticked', () => {
+    const [here, file] = [named('Anna Berg'), named()]
+    const c = compareRecords(here, file)
+
+    expect([c.adds, c.only.map((r) => r.text), c.clashes]).toEqual([[], ['Ditt namn: Anna Berg'], []])
+    expect(importRecord(here, file, NO_PICKS).owner).toBeUndefined()
+    expect(importRecord(here, file, tick(c, NO_PICKS, c.only[0].id, true)).owner).toBe('Anna Berg')
+  })
+
+  it('has no row when neither has one, or both the same', () => {
+    const none = { adds: [], only: [], clashes: [] }
+
+    expect(compareRecords(named(), named())).toEqual(none)
+    expect(compareRecords(named('Anna Berg'), named('Anna Berg'))).toEqual(none)
+  })
+})
+
 describe('an entry deleted here after the export comes back from the file', () => {
   it('is a row the file adds, and unticking it keeps it deleted', () => {
     const gone = entry(at('2026-12-02', '08:00'), at('2026-12-02', '09:00'))
