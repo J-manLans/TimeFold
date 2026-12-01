@@ -26,8 +26,10 @@ with a comment saying what they do; why the code is as it is lives in `design-de
 - `lib/components/`: the Svelte components, a folder per part of the screen: `controls/` (the controls side and its
   popups), `menu/` (the menu, its tabs, drawn in the order of the list in `Menu.svelte`, the onboarding and the recovery
   screen), `dashboard/` (the figures, each handed what it draws, the pay estimate and the entry lists, drawn in the
-  order of the list in `Dashboard.svelte`), `edit/` (the edit popup, its line and its reasons) and `shared/` (what more
-  than one part wears, such as `Popup`, the popups' frame, `Disc`, `ChoiceButton` and `Dropdown`).
+  order of the list in `Dashboard.svelte`), `edit/` (the edit popup, its line and its reasons), `report/` (the PDF
+  report, laid out off screen for the print dialog, its pages all in `ReportPage`) and `shared/` (what more than one
+  part wears, such as `Popup`, the popups' frame, `Disc`, `ChoiceButton` and `Dropdown`, and the flex bar's and the
+  wheel's drawings, `BarDrawing` and `WheelDrawing`).
 - `lib/modules/`: the logic in TypeScript, in the same folders as the components that use it; a module that gains a user
   in another part moves to `shared/`, where the record's shape and check (`record.ts`), the counting (`counting.ts`),
   the colours (`colours.ts`) and the storage live.

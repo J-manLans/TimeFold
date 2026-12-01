@@ -3,6 +3,7 @@
   import { app } from '$lib/app.svelte'
   import Controls from '$lib/components/controls/Controls.svelte'
   import Dashboard from '$lib/components/dashboard/Dashboard.svelte'
+  import Report from '$lib/components/report/Report.svelte'
   import EditPopup from '$lib/components/edit/EditPopup.svelte'
   import { neonColour } from '$lib/modules/shared/colours'
   import { localDay } from '$lib/modules/shared/counting'
@@ -49,6 +50,13 @@
   </main>
 {/if}
 
+<!-- Off screen, and alone on paper; drawn anew for each "Skapa rapport" -->
+{#if app.report}
+  {#key app.report}
+    <Report report={app.report} />
+  {/key}
+{/if}
+
 <style>
   /* === Layout === */
 
@@ -66,5 +74,13 @@
     grid-template-columns: minmax(0, 1fr);
     height: auto;
     min-height: 100vh;
+  }
+
+  /* Printed, only the report is left: the menu and the popups are in here too */
+  @media print {
+    .screen,
+    :global(:where(:root[data-stacked])) .screen {
+      display: none;
+    }
   }
 </style>

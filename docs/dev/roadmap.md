@@ -52,10 +52,12 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
    owner's name, asked at the onboarding ("Ditt namn?") and a row or a clash at import; and the month the ceiling's
    trend started in, kept by a prune ("Old history is pruned past three years").
 7. `[written]` "Exportera" without "Exporterad", and a failed save said in the popup.
-8. The Rapport tab: the month, "Skapa rapport" and "Namn", the month nav's arrows greyed at its ends.
-9. The report's overview, its two columns, words and colours as drawn in the prototype: name and month, the flex bar
-   with its carried balance, the ceiling wheel and the ceiling's trend, hours per profile, with the pay kind in each
-   account's heading; the days the balance moved, with flex days, the "rättad" tag and the "Små avvikelser" line.
+8. `[written]` `[tests]` The Rapport tab: the month, "Skapa rapport" and "Namn", the month nav's arrows greyed at its
+   ends.
+9. `[written]` `[tests]` The report's overview, its two columns, words and colours as drawn in the prototype: name and
+   month, the flex bar with its carried balance, the ceiling wheel and the ceiling's trend, hours per profile, with the
+   pay kind in each account's heading; the days the balance moved, with flex days, the "rättad" tag and the "Små
+   avvikelser" line.
 10. The report's full lists, on pages of their own: janitor work and "Särskilda uppdrag", a row per profile and day,
     with "rättad", the reasons and the totals, laid out and paged as in the prototype.
 11. The updater: the app notices a new release and offers to install it.
