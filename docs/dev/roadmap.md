@@ -36,9 +36,9 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 
 **Settle first:** nothing is left but the updater's question (`open-questions.md`), before its step.
 
-1. Clicks saved as the minute on the clock, first, so as few months as possible have seconds in them; the undo keeps the
-   exact click, and the comment at the top of `counting.ts` follows. Both machines are updated, and the owner then sets
-   to ":00" the seconds clicked before the update, in an exported file imported on both.
+1. `[written]` `[tests]` Clicks saved as the minute on the clock, first, so as few months as possible have seconds in
+   them. Both machines are updated, and the owner then sets to ":00" the seconds clicked before the update, in an
+   exported file imported on both.
 2. Short entries: their length red in both lists, and the edit line's view never less than a minute. Now an entry of 0
    minutes gives the line no width and its places as `NaN`, run in the app's code (`fittedView`) but not seen in the
    app.

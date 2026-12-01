@@ -1,6 +1,7 @@
 /**
- * The counting: the balance and the app's month, worked out from the record each time it is needed. Works in seconds;
- * figures are rounded to the minute only when shown ("Time is counted to the second and shown to the minute").
+ * The counting: the balance and the app's month, worked out from the record each time it is needed. Works in seconds,
+ * since older entries can have them; a click saves whole minutes, and figures are rounded to the minute when shown ("A
+ * click is saved as the minute on the clock").
  */
 
 import { type Day, type Entry, type Profile, type Timestamp, type TimeRecord } from '$lib/modules/shared/record'
@@ -227,6 +228,16 @@ export function payShown(record: TimeRecord, day: Day): number {
  */
 export function shownMinutes(seconds: number): number {
   return Math.sign(seconds) * Math.round(Math.abs(seconds) / 60)
+}
+
+/**
+ * A moment with its seconds dropped: the minute the clock shows. Cut from the moment itself, not from its hours and
+ * minutes, which come twice the night the clocks go back. Used wherever a time is saved ("A click is saved as the minute
+ * on the clock"): every click, the edit's now, and its minute steps; 10:05:40 gives 10:05:00.
+ * @param time - in milliseconds, as is what it returns
+ */
+export function minuteOf(time: number): number {
+  return Math.floor(time / 60_000) * 60_000
 }
 
 /**

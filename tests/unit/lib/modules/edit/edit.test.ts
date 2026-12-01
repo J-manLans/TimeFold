@@ -208,6 +208,24 @@ describe('joined entries are saved as one', () => {
   })
 })
 
+describe('a time set to now is saved as the minute on the clock', () => {
+  const now = t('10:05') + 40_000
+
+  it('ends an entry dragged to now at 10:05, not 10:05:40', () => {
+    const r = record(work('e1', '08:00', '09:00'))
+    const saved = saveLine(r, drag(open(r, 'e1', now), 'end', now + 600_000), 'Glömde stämpla ut')
+
+    expect(saved.entries[0].stop).toBe(toTimestamp(new Date(t('10:05'))))
+  })
+
+  it('ends a forgotten entry placed against now at 10:05, not 10:05:40', () => {
+    const r = record(work('e1', '08:00', '09:00'))
+    const placed = place(lineForGap(r, { from: t('09:00'), to: now }, DEVELOPMENT, now), t('10:04'))
+
+    expect(saveLine(r, placed, 'Glömd post').entries[1].stop).toBe(toTimestamp(new Date(t('10:05'))))
+  })
+})
+
 describe('a running entry is saved running on, from its new start', () => {
   it('runs on from 08:00 after its start is dragged from 08:25, marked edited', () => {
     const r = record(work('e1', '08:25', null))
