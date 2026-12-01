@@ -48,9 +48,3 @@ days: they are locked there because their hours are charged already, which says 
 
 **Revisit if:** a date is often many months away, or a double click outside, whose second click drops the value, loses
 changes.
-
-**Cases:**
-
-- The record's first day 1 January: with the padlock open, 1 January can be picked and 31 December cannot; an arrow key
-  from 1 January stays there.
-- 1 December, a salary from 24 November, a day worked: locked until the padlock is opened, then picked and saved.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dayInWords, dayLabel, dayShort, monthInWords, monthShort } from '$lib/modules/shared/dates'
+import { dateShort, dayInWords, dayLabel, dayShort, monthInWords, monthShort } from '$lib/modules/shared/dates'
 
 // === Tests ===
 
@@ -10,6 +10,10 @@ describe('a day reads in Swedish words, long, short or as a label', () => {
       'mån 16',
       'mån 16 nov',
     ])
+  })
+
+  it('reads 2027-01-01 as 1 jan 2027', () => {
+    expect(dateShort('2027-01-01')).toBe('1 jan 2027')
   })
 
   it('reads a Sunday at the turn of the year', () => {
