@@ -3,7 +3,7 @@
 The looks several parts wear, each written once: classes, attachments and components, the type sets, the fields, the
 dropdowns and the surfaces. Each decision follows the template in `../../README.md`, and is cited by its title.
 
-## Shared looks are written once (2026-11-28)
+## Shared looks are written once (2026-12-01)
 
 **Decision:** a look more than one part of the screen wears is written once and worn, never copied into each component.
 It takes one of three forms, by what it brings:
@@ -23,9 +23,10 @@ It takes one of three forms, by what it brings:
 
 - **Type sets:** all text outside the figures wears one of four sets: heading, body, label, and caps: the label's size
   in capitals, at the widest tracking and the surface's weight, in the surface's muted colour. A part uses its set's
-  size directly (`font-size: var(--text-size-label)`); no part has a text size of its own. Display type (the start
-  button, the balance, the wheel, the profile letter, the onboarding's name) wears the display sizes; the figures' small
-  labels wear the label set.
+  size directly (`font-size: var(--text-size-label)`); no part has a text size of its own. In the menu, a label and its
+  value both wear the body set, told apart by colour, the label muted; a month nav wears it too, wherever it is. A line
+  that explains wears the label set, muted. Display type (the start button, the balance, the wheel, the profile letter,
+  the onboarding's name) wears the display sizes; the figures' small labels wear the label set.
 - **Units:** `px` for every value of the look: the scales, the type sets, borders, figures and layout. `em` only for
   letter-spacing, and for the whole inside of a part built to come in sizes, so it follows its own text. A tag's or a
   small button's padding is a spacing step like any other room. The whole app grows or shrinks by the webview's zoom
@@ -70,25 +71,26 @@ It takes one of three forms, by what it brings:
 
 **Why:** a look copied into each part drifts, and aligning one to another took several tries: the tag was three copies,
 the small button five, identical. Nine text sizes half a pixel apart were not decisions, and three read better side by
-side. A unit tells the reader what moves when something else changes. Surface names let one class fit the dashboard, the
-frost and a popup without a variant for each.
+side. A value larger than its label reads as a heading over it, as the calendar's month did over "Flexledig". A unit
+tells the reader what moves when something else changes. Surface names let one class fit the dashboard, the frost and a
+popup without a variant for each.
 
-**Rejected:** each component styling its own copy: see Why. Popups as plain boxes over a scrim, with Esc, the click
-outside and the focus written by hand: the `<dialog>` does it all. A scrim of our own over the dialog's dim: it darkened
-the buttons behind until a popup in their colour looked lighter than them. One colour for every popup: the side's colour
-tells where a popup belongs. A close button, such as "Stäng" on "Alla poster": Esc and a click outside close every popup
-alike. The late popup's answers filled, in the rows' or the dashboard's colour: the edit's outlined buttons look better,
-and one rule covers both. A field sized to its content (`field-sizing`): it jumps as a tag opens, and the Linux webview
-may not support it. "Ändra" sized to its value: it changes size from one setting to the next. A field's own fill, and a
-ring around a field: the owner tried both against the edge and kept the edge. `em` for panels and layout: a panel's
-padding would change with the set its text wears, and nesting compounds. Caps a size below the label: the owner likes
-them alike, and it saves a style. A weight of its own on a caps heading. A `Field` component rendering the input: what
-surrounds each field differs too much, so every difference would become a prop or a snippet. A class per surface
-(`.tag-menu`): the surface's variables do it once. The native `<select>`'s list: the system paints it, brownish beside
-the app's colours on Linux and otherwise on Windows, and CSS cannot reach it. The profile picker's list unfolding: the
-owner tried both in the prototype, and floating looked best. A rule for which places float: there are two, each judged
-by eye, and a reason found after the choice only dressed it up. A closed field as wide as its chosen text, cut at a
-hand-set 17 characters: it changed width as a choice was made, and a reason renamed or added longer was cut though it
-was a choice.
+**Rejected:** each component styling its own copy: see Why. The month nav in the heading set: it outranked its label,
+"Flexledig" or "Månad". Popups as plain boxes over a scrim, with Esc, the click outside and the focus written by hand:
+the `<dialog>` does it all. A scrim of our own over the dialog's dim: it darkened the buttons behind until a popup in
+their colour looked lighter than them. One colour for every popup: the side's colour tells where a popup belongs. A
+close button, such as "Stäng" on "Alla poster": Esc and a click outside close every popup alike. The late popup's
+answers filled, in the rows' or the dashboard's colour: the edit's outlined buttons look better, and one rule covers
+both. A field sized to its content (`field-sizing`): it jumps as a tag opens, and the Linux webview may not support it.
+"Ändra" sized to its value: it changes size from one setting to the next. A field's own fill, and a ring around a field:
+the owner tried both against the edge and kept the edge. `em` for panels and layout: a panel's padding would change with
+the set its text wears, and nesting compounds. Caps a size below the label: the owner likes them alike, and it saves a
+style. A weight of its own on a caps heading. A `Field` component rendering the input: what surrounds each field differs
+too much, so every difference would become a prop or a snippet. A class per surface (`.tag-menu`): the surface's
+variables do it once. The native `<select>`'s list: the system paints it, brownish beside the app's colours on Linux and
+otherwise on Windows, and CSS cannot reach it. The profile picker's list unfolding: the owner tried both in the
+prototype, and floating looked best. A rule for which places float: there are two, each judged by eye, and a reason
+found after the choice only dressed it up. A closed field as wide as its chosen text, cut at a hand-set 17 characters:
+it changed width as a choice was made, and a reason renamed or added longer was cut though it was a choice.
 
 **Revisit if:** a part needs a size between two sets more than once, or a surface needs a sixth variable.

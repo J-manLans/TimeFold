@@ -448,9 +448,9 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .app .menu .onboard input.ob-bal { font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--size-balance); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .app .menu .onboard input.ob-name { font-family: var(--mono); font-size: var(--ob-name); }
 .ob-reading { min-height: 1.3em; font-size: var(--size-small); color: var(--c-muted); }
-/* "Ditt namn?" and the line that says what it is for, close together, in the look of how the balance is read */
+/* "Ditt namn?" and the line that says what it is for, close together, in the look of the quiet lines */
 .ob-ask { display: grid; justify-items: center; gap: var(--ob-ask-gap); }
-.ob-why { font-size: var(--size-small); color: var(--c-muted); }
+.ob-why { font-size: var(--size-note); color: var(--c-muted); }
 /* A record that cannot be read: the words, then the choices, then a quiet note, centred in the locked panel. */
 .recover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--rc-gap); padding: 0 24px; text-align: center; transition: opacity var(--speed-ui) ease; }
 .recover.fading { opacity: 0; }
@@ -569,14 +569,14 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .cal-wrap { display: flex; flex-wrap: wrap; align-items: start; gap: 16px var(--cal-side-gap); }
 .cal-body { display: grid; gap: var(--cal-head-gap); width: calc(7 * var(--cal-cell) + 6 * var(--cal-gap)); }
 .cal-head { display: flex; align-items: center; gap: 6px; height: var(--cal-head-h); }
-.cal-title { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--size-heading); }
+.cal-title { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--size-body); }
 .cal-lock { display: grid; place-items: center; width: calc(var(--cal-lock) + 8px); height: calc(var(--cal-lock) + 8px); padding: 0; background: none; border: 0; border-radius: var(--r-small); color: var(--c-muted); cursor: pointer; }
 .cal-lock:hover, .cal-lock.open { color: var(--c-fg); }
 /* The month's name away from today's month: plain until hovered, then underlined, as "Tidigare värden" is */
 .cal-home { font: inherit; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; text-underline-offset: 3px; }
 .cal-home:hover { text-decoration: underline; }
 .cal-lock svg { width: var(--cal-lock); height: var(--cal-lock); }
-.cal-nav { font: inherit; font-size: var(--size-heading); line-height: 1; width: var(--cal-head-h); height: var(--cal-head-h); padding: 0; background: none; border: 0; border-radius: var(--r-small); color: var(--c-muted); cursor: pointer; }
+.cal-nav { font: inherit; font-size: var(--size-body); line-height: 1; width: var(--cal-head-h); height: var(--cal-head-h); padding: 0; background: none; border: 0; border-radius: var(--r-small); color: var(--c-muted); cursor: pointer; }
 .cal-nav:hover:enabled { color: var(--c-fg); }
 .cal-nav:disabled { opacity: var(--disabled-o); cursor: default; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, var(--cal-cell)); gap: var(--cal-gap); justify-content: start; }
@@ -651,7 +651,7 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
    arrows stay put, and starts half an arrow's spare room further left, so the ‹ itself lines up with the checkbox */
 .rep-make { display: grid; justify-items: start; gap: var(--rep-gap); }
 .rep-make > :not(.pg-row) { margin-left: calc(var(--lv-label) + 10px); }
-.rep-month { font-size: var(--size-heading); margin-left: calc((1ch - var(--cal-head-h)) / 2); }
+.rep-month { font-size: var(--size-body); margin-left: calc((1ch - var(--cal-head-h)) / 2); }
 .rep-month .cal-title { flex: none; width: var(--rep-month-w); white-space: nowrap; }
 .menu .small.main { background: var(--c-fg); border-color: var(--c-fg); color: var(--sheet-bg); }
 .pg-label { margin-left: var(--lv-note-gap); color: var(--c-muted); }

@@ -180,7 +180,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--spacing-sm);
-    font-size: var(--text-size-heading);
+    font-size: var(--text-size-body);
   }
 
   .nav {
@@ -192,7 +192,7 @@
     background: none;
     color: var(--menu-text-muted);
     font: inherit;
-    font-size: var(--text-size-heading);
+    font-size: var(--text-size-body);
     line-height: var(--leading-none);
     cursor: pointer;
   }
