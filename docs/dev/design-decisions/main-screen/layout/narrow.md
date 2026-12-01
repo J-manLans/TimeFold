@@ -47,7 +47,7 @@ unused.
 
 ## The app is zoomed as a whole (2026-11-28)
 
-**Built by:** nothing on the roadmap yet; it waits on a phase to take it.
+**Built by:** Reports.
 
 **Decision:** the whole app is made larger or smaller only by the webview's zoom (Tauri's `setZoom`), never by a root
 font size. Zoom changes how many screen pixels a CSS pixel takes and lays the page out again, so text and shapes are

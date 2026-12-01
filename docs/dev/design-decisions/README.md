@@ -163,8 +163,10 @@ title.
 - [The main screen has a controls side and a dashboard](main-screen/layout/screen.md)
 - [A narrow window stacks the dashboard over the controls](main-screen/layout/narrow.md)
 - [The app is zoomed as a whole](main-screen/layout/narrow.md)
-- [The menu has tabs, with every value locked behind "Ändra"](main-screen/layout/menu.md)
-- [The Om tab shows the version](main-screen/layout/menu.md)
+- The menu (`main-screen/layout/menu/`):
+  - [The menu has tabs, with every value locked behind "Ändra"](main-screen/layout/menu/tabs.md)
+  - [The Om tab shows the version](main-screen/layout/menu/tabs.md)
+  - [A value's date is picked in a calendar](main-screen/layout/menu/dates.md)
 
 **Look (`main-screen/look/`)**
 
@@ -186,4 +188,5 @@ title.
 
 - The report is a PDF
 - A report covers one month
+- The report is made in the Rapport tab
 - The report lists the days the balance moved

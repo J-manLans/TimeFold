@@ -36,13 +36,14 @@ the save dialog, and the report itself is untouched.
 **Built by:** Reports.
 
 **Decision:** a report covers one month ("The app's month is the calendar month"); any month can be exported, the
-current one partway through included. It shows: the month, the year and the owner's name; janitor work as the flex bar,
-with the balance brought in, the month's change and the balance carried out; the other work as the ceiling wheel, with
-the ceiling and the hours used, and beside it the ceiling's trend through that month with where it starts ("The
-ceiling's trend"); and each profile's hours for the month, its pay kind after its name in grey ("Vaktmästare Månadslön",
-"Utveckling Timlön"). An option at export, off by default, adds each day's hours per profile, without clock times. The
-pay estimate and the marks of how entries were made stay out ("A pay estimate per profile"; "Entries remember how they
-were made"), except an edit's reason on a day the report lists ("The report lists the days the balance moved").
+current one partway through included. It shows: the month, the year and the owner's name, left off while it is empty
+("The report is made in the Rapport tab"); janitor work as the flex bar, with the balance brought in, the month's change
+and the balance carried out; the other work as the ceiling wheel, with the ceiling and the hours used, and beside it the
+ceiling's trend through that month with where it starts ("The ceiling's trend"); and each profile's hours for the month,
+its pay kind after its name in grey ("Vaktmästare Månadslön", "Utveckling Timlön"). An option at export, off by default,
+adds each day's hours per profile, without clock times. The pay estimate and the marks of how entries were made stay out
+("A pay estimate per profile"; "Entries remember how they were made"), except an edit's reason on a day the report lists
+("The report lists the days the balance moved").
 
 **Why:** the boss needs to see that the janitor balance is not far over or under, and the exact hours of the other
 profiles, whose pay may differ. The balance carried in and out makes each report start where the last ended; the
@@ -61,6 +62,21 @@ Clock times per day: more than anyone needs.
 - March 2 h over its ceiling, the trend +7:30 since 1 January: the wheel shows March alone, and beside it "+7:30 sedan 1
   jan".
 - Exported with days ticked: a page lists each day with its hours per profile.
+
+## The report is made in the Rapport tab (2026-11-28)
+
+**Built by:** Reports.
+
+**Decision:** the report is made in the menu's **Rapport** tab, between Tid and Om. It holds the month, picked with the
+calendar's month nav ("A value's date is picked in a calendar"), "‹ november 2026 ›", with no padlock, opening on the
+last whole month; "Inkludera dagar", off by default, which adds each day's hours ("A report covers one month"); "Skapa
+rapport", which opens the print dialog ("The report is a PDF"); and "Namn", the owner's name, a value behind "Ändra"
+like any name, kept in the record and left off the report while it is empty.
+
+**Why:** the report has choices of its own, so it needs a place, and the menu already has tabs. It is usually made for
+the month that has just ended. Kept in the record, the name goes with a handover.
+
+**Revisit if:** the report gets more choices than a tab holds calmly.
 
 ## The report lists the days the balance moved (2026-11-17)
 

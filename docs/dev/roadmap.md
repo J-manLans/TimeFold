@@ -19,8 +19,7 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 6: Reports: write the decisions agreed on 2026-11-28 and noted in its **Settle first**, then draw in the
-prototype.
+Phase 6: Reports: talk through the Rapport tab and draw it in the prototype, then the report itself.
 
 ## The phases
 
@@ -35,24 +34,25 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 
 **Produces:** the monthly report to the boss, as a PDF.
 
-**Settle first:** agreed on 2026-11-28, to be written into `design-decisions/` (and the question "Where the report is
-made from" taken out of `open-questions.md`): a **Rapport** tab in the menu after Tid and before Om, opening on the last
-whole month, "‹ november 2026 ›", then "Inkludera dagar" (off), "Skapa rapport" (the print dialog), and a "Namn" value
-behind "Ändra", kept in the record, left off the report while empty; one calendar, the flex calendar's month line
-(`MonthNav`) and grid (`Calendar`) lifted out of it, `Calendar` replacing the date field behind "Gäller från" (arrow
-keys and Enter, a past day behind the padlock), `MonthNav` in the Rapport tab. Then the Rapport tab and the calendar
-behind "Gäller från" drawn in the prototype; everything the PDF shows, its pages with the flex bar, the ceiling wheel,
-the days the balance moved and the "Små avvikelser" line, drawn in the prototype.
+**Settle first:** the Rapport tab drawn in the prototype, "Namn"'s place in it included; how "Namn" comes through an
+import, and whether corrected entries are marked in the report (both in `open-questions.md`); everything the PDF shows,
+its pages with the flex bar, the ceiling wheel, the days the balance moved and the "Små avvikelser" line, drawn in the
+prototype. Before its step, the updater's question (`open-questions.md`).
 
 1. The menu's tabs from one `TABS` list, as the dashboard's `PARTS`, Tid moved out of `Menu.svelte` into its own
    `TidTab.svelte`; the parts inside a tab stay placed by hand until a second setup needs them listed.
-2. One calendar: `MonthNav` and `Calendar` lifted out of the flex calendar; `Calendar` behind "Gäller från", `MonthNav`
-   in the Rapport tab.
+2. One calendar: `MonthNav` and `Calendar` lifted out of the flex calendar, and the date button that opens them, in
+   place of the date field in `LockedValue.svelte` and `SplitSlider.svelte`. Enter presses the button it is on: in
+   `SplitSlider.svelte`, read but not run, Enter on "Avbryt" saves.
 3. The month's report: name and month, the flex bar with its carried balance, the ceiling wheel and the ceiling's trend,
    hours per profile with each one's pay kind; the days the balance moved, with flex days, edit reasons and the "Små
    avvikelser" line.
 4. The export option for each day's hours: "Inkludera dagar".
 5. The updater: the app notices a new release and offers to install it.
+6. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
+   the window's least size.
+7. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
+   time's calendar covers its date button.
 
 **Done when:** the owner sends a real month's report and it reads without explanation. Then the Excel backup goes, and
 the app is `1.0.0`. Once the app is validated in that use, the prototype goes.

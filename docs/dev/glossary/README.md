@@ -5,11 +5,12 @@ so does state. This index lists every term; read the part that holds the ones yo
 a term by its name, never at a part.
 
 **[A–E](a-e.md):** Added break, Afterglow, Archived profile, Balance, Base colour, Case, Ceiling, Ceiling trend, Ceiling
-wheel, Clash, Coming value, Controls side, Daily copy, Dashboard, Day total, Design token, Dimmed colour, Docking,
-Dropdown, Entry, Entry line, Errand, Expected hours.
+wheel, Clash, Coming value, Controls side, Daily copy, Dashboard, Date button, Day total, Design token, Dimmed colour,
+Docking, Dropdown, Entry, Entry line, Errand, Expected hours.
 
 **[F–O](f-o.md):** Faded, Field, First day (the record's), Flex bar, Flex day, Focus outline, Full time, Gap, Handover,
-Hue (a profile's), Lit, Locked panel, Month, Month line, Motion (Animerat, Stilla), Neon, Onboarding, Opening figures.
+Hue (a profile's), Light sweep, Lit, Locked panel, Month, Month line, Month nav, Motion (Animerat, Stilla), Neon,
+Onboarding, Opening figures.
 
 **[P–Z](p-z.md):** Padlock, Pay estimate, Pay kind, Peek, Pointer light, Profile, Prototype, Prune, Reason (an edit's),
 Recovery screen, Release, Report, Scale (and step), Settings file, Shared look, Sketch, Small deviations, Spill (a

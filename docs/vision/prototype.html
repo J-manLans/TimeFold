@@ -154,7 +154,12 @@
   --ed-chevron: 5px;   /* the chevron after "Välj orsak" and the profile picker that marks a list to choose from; "Välj orsak"'s turns up while its list is open */
   --ed-list-rows: 7;    /* the open list of reasons at its tallest, in lines, "Annan orsak" included; past it, it scrolls */
   --ed-pen: 12px;       /* the pen after a reason under the pointer, drawn as the calendar's padlock */
-  /* The flex-day calendar in the menu's Tid tab */
+  /* The date button ("från 1 jan 2027"), and the calendar it opens */
+  --date-w: 11ch;       /* the date's room in its button, as wide as the longest date, so another date moves nothing */
+  --date-icon: 13px;    /* the calendar icon after the date */
+  --date-gap: 8px;      /* between the date and its icon */
+  --float-pad: 10px;    /* inside what floats in the menu: the date's calendar and the colour picker */
+  /* The calendar, shared by the flex days in the menu's Tid tab and the date button */
   --cal-cell: 30px;     /* each day's square */
   --cal-gap: 4px;       /* between the days */
   --cal-ink: #10141a;   /* a day's number on the base colour */
@@ -528,6 +533,7 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .lv > :not(.lv-row) { margin-left: calc(var(--lv-label) + 10px); }
 .lv-act { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 30px; }
 .lv-pend { font-variant-numeric: tabular-nums; }
+.lv-pair { display: flex; gap: 10px; }   /* "Spara" and "Avbryt": where the row wraps, they move together */
 /* A slider's date and buttons: folded shut until its first move, then grown open, as a profile row opens. The negative
    margin takes back the group's gap while shut, so no space is left under the slider. */
 .lv-grow { display: grid; grid-template-rows: 0fr; margin-top: -6px; transition: grid-template-rows var(--speed-row) cubic-bezier(.2, .7, .2, 1); }
@@ -536,8 +542,13 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .lv.asking .lv-grow-clip { opacity: 1; }
 .lv-grow-clip > .lv-act { padding-top: 6px; }
 .app.still .lv-grow, .app.still .lv-grow-clip { transition: none; }
-.lv input[type="text"], .lv input[type="date"] { font: inherit; text-transform: none; letter-spacing: normal; width: var(--field-w); box-sizing: content-box; padding: var(--pad-small); border: 1px solid var(--c-btn-line); border-radius: var(--r-small); background: transparent; color: var(--c-fg); }
-.lv input[type="date"] { width: auto; }
+.lv input[type="text"] { font: inherit; text-transform: none; letter-spacing: normal; width: var(--field-w); box-sizing: content-box; padding: var(--pad-small); border: 1px solid var(--c-btn-line); border-radius: var(--r-small); background: transparent; color: var(--c-fg); }
+/* The date a value counts from: a small button with the date and a calendar icon, which opens the calendar */
+.lv-date { display: inline-flex; align-items: center; gap: var(--date-gap); font-variant-numeric: tabular-nums; }
+.lv-date span { min-width: var(--date-w); text-align: left; }
+.lv-date svg { flex: none; width: var(--date-icon); height: var(--date-icon); color: var(--c-muted); }
+.lv-date:hover svg, .lv-date.open svg { color: var(--c-fg); }
+.menu .lv-date.open { border-color: currentColor; }
 .lv .keys, .menu .line .keys { font-size: var(--size-label); color: var(--c-muted); }
 .lv .keys.warn { color: var(--f-remove); }   /* a refused value's warning, such as a week not in quarter hours */
 .lv-hist-btn { justify-self: start; font: inherit; font-size: var(--size-label); background: none; border: 0; padding: 0; color: var(--c-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
@@ -566,6 +577,10 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .cal-day:disabled { opacity: var(--disabled-o); cursor: default; }
 .cal-day.today { font-weight: 700; }
 .cal-day.marked { background: var(--flex-base); border-color: var(--flex-base); color: var(--cal-ink); }
+/* The date button's day: filled in the text colour, since the base colour means a flex day */
+.cal-day.picked { background: var(--c-fg); border-color: var(--c-fg); color: var(--sheet-bg); }
+/* The date button's calendar always has room for six weeks, so paging never changes its height */
+.datecal .cal-grid { grid-template-rows: var(--cal-wd-h) repeat(6, var(--cal-cell)); }
 /* Each line of the list, a wrapped one too, is a day's height with the days' gap, so it sits level with a week. */
 .cal-ahead { flex: 1; min-width: 110px; display: grid; gap: var(--cal-gap); align-content: start; line-height: var(--cal-cell); padding-top: calc(var(--cal-head-h) + var(--cal-head-gap) + var(--cal-wd-h) + var(--cal-gap)); font-size: var(--size-small); color: var(--c-muted); font-variant-numeric: tabular-nums; }
 /* In the narrow window the list sits under the calendar, its lines straight after the last week, a head gap apart. */
@@ -634,7 +649,9 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .menu input.pg-in.warn[type="text"] { color: var(--f-remove); border-color: var(--f-remove); }
 .swatch-pair { display: inline-flex; gap: 4px; }
 .swatch-pair span { width: var(--pair-swatch); height: var(--pair-swatch); border-radius: var(--r-tag); border: 1px solid var(--c-btn-line); }
-.cpick { position: absolute; z-index: 20; width: min-content; padding: 10px; display: grid; gap: 10px; background: var(--sheet-bg); color: var(--c-fg); border: 1px solid var(--c-btn-line); border-radius: var(--r-small); }
+/* What floats in the menu: the colour picker and the date button's calendar */
+.cpick, .datecal { position: absolute; z-index: 20; width: min-content; padding: var(--float-pad); display: grid; gap: 10px; background: var(--sheet-bg); color: var(--c-fg); border: 1px solid var(--c-btn-line); border-radius: var(--r-small); }
+.datecal { gap: var(--cal-head-gap); }
 .cpick .hue { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: var(--cp-strip-h); margin: 0; border-radius: calc(var(--cp-strip-h) / 2); background: var(--cp-strip); }
 .cpick .hue::-webkit-slider-thumb { -webkit-appearance: none; width: var(--cp-thumb); height: var(--cp-thumb); border-radius: 50%; background: var(--cp-neon, #fff); border: 0; box-shadow: var(--knob-shadow); }
 .cpick .hue::-moz-range-thumb { width: var(--cp-thumb); height: var(--cp-thumb); box-sizing: border-box; border-radius: 50%; background: var(--cp-neon, #fff); border: 0; box-shadow: var(--knob-shadow); }
@@ -879,9 +896,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
 /* Inside the app, every focus ring takes the colour of the profile on screen. */
 .app button:focus-visible, .app input:focus-visible { outline-width: var(--focus-w); outline-color: var(--state, #4b8bff); }
 /* A field shows its focus as its edge in that colour, in place of the ring; the onboarding's and "Annan orsak" keep their own */
-.app input:is([type="text"], [type="date"], :not([type])):not(.ob-lone):not(.other):focus-visible { outline: none; border-color: var(--state, #4b8bff); }
+.app input:is([type="text"], :not([type])):not(.ob-lone):not(.other):focus-visible { outline: none; border-color: var(--state, #4b8bff); }
 /* A field's text is centred, where the words of the button or tag it replaced stood */
-.app input:is([type="text"], [type="date"], :not([type])):not(.ob-lone):not(.other) { text-align: center; }
+.app input:is([type="text"], :not([type])):not(.ob-lone):not(.other) { text-align: center; }
 .app.still .menu, .app.still .menu .body, .app.still .menu.open .body, .app.still .menu-toggle span { transition: none; }
 .app.still .entries li.new, .app.still .zero { animation: none; }
 /* "KOPIA" holds still in the balance's colour, the pulse's strong end. */
@@ -3026,6 +3043,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
 
   // ---- Menu: tabs, counting values locked behind "Ändra", profile rows that open in place ----
   function selectTab(name) {
+    closeDateCal(false);
     if (name !== "arbetstid" && calUnlocked) { calUnlocked = false; renderCal(); }
     document.querySelectorAll(".tab").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
     document.querySelectorAll(".tabpanel").forEach(function (pnl) {
@@ -3050,15 +3068,165 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   setHue(balanceProfile(), NEON.start);
   profiles.forEach(function (q) { if (!q.colour) setHue(q, nextProfileHue(profiles.filter(function (x) { return x !== q && x.colour; }).map(function (x) { return x.id; }))); });
 
+  // ---- What floats in the menu, and the calendar the flex days and the date button share ----
+  // Places what floats under the button that opened it, or over it without the room, inside the menu on every side.
+  function placeInMenu(el, anchor) {
+    var m = $("menu").getBoundingClientRect(), a = anchor.getBoundingClientRect(), w = el.offsetWidth, ht = el.offsetHeight;
+    var left = Math.min(Math.max(8, a.left - m.left), m.width - w - 8);
+    var topPos = a.bottom - m.top + 6; if (topPos + ht > m.height - 8) topPos = Math.max(8, a.top - m.top - ht - 6);
+    el.style.left = left + "px"; el.style.top = topPos + "px";
+  }
+  var MONTH_FULL = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+  var LOCK_SHUT = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
+  var LOCK_OPEN = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.75-1.4"/>';
+  var CAL_ICON = '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>';
+  function lineIcon(paths) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>'; }
+  function dayDate(key) { var x = key.split("-"); return new Date(+x[0], +x[1] - 1, +x[2]); }
+  function monthStart(d) { return new Date(d.getFullYear(), d.getMonth(), 1); }
+  // The month nav: ‹ the month ›. Away from its home, the month it opens on, the name wakes up: a click goes back there.
+  // o: month and home (each a month's 1st), go(month, arrow), which shows a month and puts the focus on that arrow (0 or
+  // 1), and, only with days to unlock, lock: { open, toggle }.
+  function monthNav(o) {
+    var y = o.month.getFullYear(), m = o.month.getMonth(), text = MONTH_FULL[m] + " " + y, name;
+    var head = document.createElement("div"); head.className = "cal-head";
+    function nav(txt, step) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "cal-nav"; b.textContent = txt;
+      b.addEventListener("click", function () { o.go(new Date(y, m + step, 1), step < 0 ? 0 : 1); });
+      return b;
+    }
+    var title = document.createElement("span"); title.className = "cal-title";
+    if (+o.month === +o.home) name = document.createTextNode(text);
+    else {
+      name = document.createElement("button"); name.type = "button"; name.className = "cal-home"; name.textContent = text;
+      name.addEventListener("click", function () { o.go(o.home, 0); });
+    }
+    title.append(name);
+    if (o.lock) {
+      var lock = document.createElement("button"); lock.type = "button"; lock.className = "cal-lock" + (o.lock.open ? " open" : "");
+      lock.innerHTML = lineIcon(o.lock.open ? LOCK_OPEN : LOCK_SHUT);
+      lock.addEventListener("click", o.lock.toggle);
+      title.append(lock);
+    }
+    head.append(nav("‹", -1), title, nav("›", 1));
+    return head;
+  }
+  // Every calendar's rule: a day gone by is behind the padlock, and a day before the record's first day is locked,
+  // padlock or not, since nothing counts there: its hours are inside the opening balance.
+  function pastLocked(key, unlocked) { return key < settings.split[0].from || (key < isoDay(new Date()) && !unlocked); }
+  // A month's days, the weeks from Monday. It only draws the days and passes on clicks: whose calendar it is decides
+  // the rest. o: month, locked(key, date), look(key), a day's extra class or "", and press(key).
+  function dayGrid(o) {
+    var y = o.month.getFullYear(), m = o.month.getMonth(), today = isoDay(new Date());
+    var grid = document.createElement("div"); grid.className = "cal-grid";
+    ["mån", "tis", "ons", "tor", "fre", "lör", "sön"].forEach(function (w) { var s = document.createElement("span"); s.className = "cal-wd"; s.textContent = w; grid.appendChild(s); });
+    var lead = (o.month.getDay() + 6) % 7, count = new Date(y, m + 1, 0).getDate();
+    for (var i = 0; i < lead; i++) grid.appendChild(document.createElement("span"));
+    for (var d = 1; d <= count; d++) (function (date) {
+      var key = isoDay(date), look = o.look(key);
+      var b = document.createElement("button"); b.type = "button"; b.className = "cal-day"; b.textContent = date.getDate(); b.dataset.key = key;
+      b.disabled = o.locked(key, date);
+      if (key === today) b.classList.add("today");
+      if (look) b.classList.add(look);
+      b.addEventListener("click", function () { o.press(key); });
+      grid.appendChild(b);
+    })(new Date(y, m, d));
+    return grid;
+  }
+
+  // The date button: the date a value counts from, with a calendar icon. It opens the calendar floating under it, on
+  // the date's month; a second press closes it. A click on a day makes it the date and the calendar stays open; Enter
+  // does the same, closes it and goes on to "Spara". Nothing is saved until then. Esc or a click outside closes only
+  // what is on top: the calendar first, the date as it is. Days gone by are behind the padlock, shut again each time it
+  // opens. onChange: another date was picked; goOn: puts the focus on "Spara".
+  var dateCal = null;   // { el, date, month, home, unlocked }
+  function dateButton(onChange, goOn) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "small lv-date";
+    b.innerHTML = "<span></span>" + lineIcon(CAL_ICON);
+    var me = { el: b, value: "", onChange: onChange, goOn: goOn, set: function (key) { me.value = key; b.firstChild.textContent = fmtDay(key); } };
+    b.addEventListener("click", function () { if (!closeDateCal(true)) openDateCal(me); });
+    return me;
+  }
+  function inDateCal(target) { return !!dateCal && dateCal.el.contains(target); }
+  function openDateCal(date) {
+    var el = dateCal && dateCal.el, home = monthStart(dayDate(date.value));
+    if (!el) {
+      el = document.createElement("div"); el.className = "datecal"; $("menu").appendChild(el);
+      el.addEventListener("keydown", dateCalKeys);
+    }
+    dateCal = { el: el, date: date, month: home, home: home, unlocked: false };
+    el.hidden = false; date.el.classList.add("open");
+    drawDateCal(); placeInMenu(el, date.el);
+    // A date gone by is behind the padlock again, so the focus goes to the padlock.
+    if (!focusDateDay(date.value)) el.querySelector(".cal-lock").focus();
+  }
+  // Closes the calendar, the date left as it is; says whether it was open, so Esc closes only the calendar first.
+  function closeDateCal(refocus) {
+    if (!dateCal || dateCal.el.hidden) return false;
+    dateCal.el.hidden = true; dateCal.date.el.classList.remove("open");
+    if (refocus) dateCal.date.el.focus();
+    return true;
+  }
+  function dateLocked(key) { return pastLocked(key, dateCal.unlocked); }
+  function drawDateCal() {
+    var el = dateCal.el; clear(el);
+    el.append(monthNav({
+      month: dateCal.month, home: dateCal.home,
+      go: function (month, arrow) { dateCal.month = month; drawDateCal(); el.querySelectorAll(".cal-nav")[arrow].focus(); },
+      lock: { open: dateCal.unlocked, toggle: function () { dateCal.unlocked = !dateCal.unlocked; drawDateCal(); el.querySelector(".cal-lock").focus(); } }
+    }), dayGrid({
+      month: dateCal.month, locked: dateLocked,
+      look: function (key) { return key === dateCal.date.value ? "picked" : ""; },
+      press: function (key) { pickDate(key); drawDateCal(); focusDateDay(key); }
+    }));
+  }
+  function pickDate(key) { dateCal.date.set(key); dateCal.date.onChange(); }
+  function focusDateDay(key) {
+    var b = dateCal.el.querySelector('[data-key="' + key + '"]');
+    if (!b || b.disabled) return false;
+    b.focus(); return true;
+  }
+  // The arrow keys move between the days, into the months either side too, never onto a locked day; Enter picks
+  // the one they are on.
+  function dateCalKeys(e) {
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeDateCal(true); return; }
+    if (e.key === "Enter" && e.target.dataset.key) { e.preventDefault(); pickDate(e.target.dataset.key); closeDateCal(false); dateCal.date.goOn(); return; }
+    var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (!step || !e.target.dataset.key) return;
+    e.preventDefault();
+    var to = dayDate(e.target.dataset.key); to.setDate(to.getDate() + step);
+    if (dateLocked(isoDay(to))) return;
+    if (+monthStart(to) !== +dateCal.month) { dateCal.month = monthStart(to); drawDateCal(); }
+    focusDateDay(isoDay(to));
+  }
+  // A click outside the calendar closes it. On a button or the slider of its own value the click also does its work
+  // (its date button closes the calendar itself); anywhere else it does nothing more, so the whole click is stopped,
+  // from its press to its end, and "Spara" takes the focus. Scrolling the menu closes the calendar too.
+  var stopClick = false;
+  document.addEventListener("pointerdown", function (e) {
+    stopClick = false;
+    if (!dateCal || dateCal.el.hidden || inDateCal(e.target) || dateCal.date.el.contains(e.target)) return;
+    closeDateCal(false);
+    if (openEdit && openEdit.wrap.contains(e.target) && e.target.closest("button, input")) return;
+    stopClick = true; e.preventDefault(); e.stopPropagation();
+    dateCal.date.goOn();
+  }, true);
+  // A click made by a key has no detail, and is never the end of a stopped one.
+  ["mousedown", "mouseup", "click"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (stopClick && e.detail) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  });
+  $("menuBody").addEventListener("scroll", function () { closeDateCal(false); }, true);
+
   // A locked counting value: text with "Ändra"; "Ändra" opens the editor; Enter confirms and asks "Gäller från"
-  // (today unless moved); Esc aborts at any step. "Tidigare värden (n)" lists the earlier values.
+  // with the date as a button, then "Spara" and "Avbryt"; Esc aborts at any step, an open calendar first. "Tidigare värden (n)" lists the earlier values.
   // Only one value is open for editing at a time: "Ändra" on another aborts the open one.
   var openEdit = null;
   // A click outside the open value aborts it, as Esc does.
-  document.addEventListener("pointerdown", function (e) { if (openEdit && !openEdit.wrap.contains(e.target)) openEdit.abort(); });
+  document.addEventListener("pointerdown", function (e) { if (openEdit && !openEdit.wrap.contains(e.target) && !inDateCal(e.target)) openEdit.abort(); });
   function lockedValue(o) {
     // The value's text stays in place the whole time; "Ändra" sits under it and turns into the field in its own place,
-    // and for a counting value then into the "Gäller från" date. The text changes only once the value is saved.
+    // and for a counting value then into its date button, "Spara" and "Avbryt". The text changes only once the value is saved.
     // A slider has no "Ändra": it can always be moved, and its first move brings the date with "Spara" and "Avbryt".
     var wrap = document.createElement("div"); wrap.className = "lv";
     var row = document.createElement("div"); row.className = "lv-row";
@@ -3071,9 +3239,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       slider = document.createElement("input"); slider.type = "range"; slider.min = 0; slider.max = o.slider.max(); slider.step = o.slider.step || 1;
       slider.setAttribute("aria-label", o.label);
       box.appendChild(slider); wrap.appendChild(box);
-      // A slider has no field: its numbers above follow it while it moves.
+      // A slider has no field: its numbers above follow it while it moves. Its date and buttons show only while it is
+      // away from the saved value: moved back there, they fold shut, as if nothing was moved.
       slider.addEventListener("input", function () {
-        paint(+slider.value);
+        closeDateCal(false); paint(+slider.value);
+        if (+slider.value === now(o.hist())) { if (stage !== "locked") show(); return; }
         if (stage !== "locked") return;
         if (openEdit && openEdit !== me) openEdit.abort();
         openEdit = me; askDate(+slider.value);
@@ -3083,11 +3253,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     var btn = document.createElement("button"); btn.type = "button"; btn.className = "small lv-change"; btn.textContent = "Ändra";
     var pend = document.createElement("span"); pend.className = "lv-pend"; pend.hidden = true;
     var keys = document.createElement("span"); keys.className = "keys"; keys.hidden = true;
-    var save = document.createElement("button"); save.type = "button"; save.className = "small"; save.textContent = "Spara"; save.hidden = true;
-    var cancel = document.createElement("button"); cancel.type = "button"; cancel.className = "small"; cancel.textContent = "Avbryt"; cancel.hidden = true;
+    var save = document.createElement("button"); save.type = "button"; save.className = "small"; save.textContent = "Spara";
+    var cancel = document.createElement("button"); cancel.type = "button"; cancel.className = "small"; cancel.textContent = "Avbryt";
+    var pair = document.createElement("span"); pair.className = "lv-pair"; pair.hidden = true; pair.append(save, cancel);
     save.addEventListener("click", function () { commit(); });
     cancel.addEventListener("click", function () { abort(); });
-    act.append(btn, pend, keys, save, cancel);
+    act.append(btn, pend, pair, keys);
     // A slider's date and buttons fold open under it on its first move, and fold shut again, as a profile row does.
     var grow = null;
     if (slider) {
@@ -3107,12 +3278,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       if (o.note) { var n = document.createElement("span"); n.className = "lv-note"; n.textContent = o.note(v); val.appendChild(n); }
     }
     function show() {
+      if (date) closeDateCal(false);
       var h = o.hist(); paint(h.length ? now(h) : undefined);
       keys.hidden = true; keys.classList.remove("warn");
       if (input) { input.remove(); input = null; }
       // A slider keeps its date and buttons while they fold shut, so nothing vanishes before the space closes.
       if (slider) { btn.hidden = true; wrap.classList.remove("asking"); grow.inert = true; }
-      else { pend.hidden = true; btn.hidden = false; save.hidden = cancel.hidden = true; if (date) { date.remove(); date = null; } }
+      else { pend.hidden = true; btn.hidden = false; pair.hidden = true; if (date) { date.el.remove(); date = null; } }
       if (slider) { slider.max = o.slider.max(); slider.value = h.length ? now(h) : 0; }
       var older = h.slice(0, -1).reverse();
       histBtn.textContent = "Tidigare värden (" + older.length + ")"; histBtn.hidden = !older.length;
@@ -3125,22 +3297,23 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       stage = "locked"; if (openEdit === me) openEdit = null;
     }
     function abort() { show(); (slider || btn).focus(); }
-    var me = { abort: function () { show(); }, escape: abort, wrap: wrap };
-    // The field becomes the date in the same place; what is waiting to be saved reads before it.
+    var me = { abort: function () { show(); }, escape: function () { if (!closeDateCal(true)) abort(); }, wrap: wrap };
+    // The field becomes the date button in the same place, "Spara" and "Avbryt" after it; what is waiting to be saved
+    // reads before it. "Spara" takes the focus, so a second Enter saves from the date it opened on.
     function askDate(v) {
       pending = v; stage = "date";
       if (input) { input.remove(); input = null; }
       if (!date) {
-        date = document.createElement("input"); date.type = "date"; date.setAttribute("aria-label", "Gäller från"); act.insertBefore(date, keys);
-        // Another date may fit where this one did not: the warning goes back to the keys (or away, beside a slider).
-        date.addEventListener("input", function () { if (keys.classList.contains("warn")) { keys.classList.remove("warn"); keys.textContent = "Enter sparar · Esc avbryter"; keys.hidden = !!slider; } });
+        // Another date may fit where this one did not, so picking one clears the warning.
+        date = dateButton(function () { keys.classList.remove("warn"); keys.hidden = true; }, function () { save.focus(); });
+        act.insertBefore(date.el, pair);
       }
       // Full time and the split usually change at a month's start: their date opens on the 1st of next month.
-      var t = new Date(); date.value = isoDay(o.fromMonth ? new Date(t.getFullYear(), t.getMonth() + 1, 1) : t); btn.hidden = true;
+      var t = new Date(); date.set(isoDay(o.fromMonth ? new Date(t.getFullYear(), t.getMonth() + 1, 1) : t)); btn.hidden = true;
+      keys.classList.remove("warn"); keys.hidden = true; pair.hidden = false;
       // The slider stays in hand: its numbers above show what waits, and the buttons save or drop it.
-      if (slider) { pend.textContent = "från"; pend.hidden = false; save.hidden = cancel.hidden = false; wrap.classList.add("asking"); grow.inert = false; return; }
-      pend.textContent = o.show(v) + " från"; pend.hidden = false;
-      keys.classList.remove("warn"); keys.textContent = "Enter sparar · Esc avbryter"; keys.hidden = false; date.focus();
+      if (slider) { pend.textContent = "från"; pend.hidden = false; wrap.classList.add("asking"); grow.inert = false; return; }
+      pend.textContent = o.show(v) + " från"; pend.hidden = false; save.focus();
     }
     function commit() {
       if (!date || !date.value) return;
@@ -3163,8 +3336,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     });
     wrap.addEventListener("keydown", function (e) {
       if (stage === "locked") return;
-      if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); abort(); }
+      if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); me.escape(); }
       else if (e.key === "Enter") {
+        // At the date, Enter presses the button it is on; on the slider it saves.
+        if (stage === "date" && e.target.closest("button")) return;
         e.preventDefault();
         if (stage === "edit") {
           var v = slider ? +slider.value : o.parse(input.value);
@@ -3236,11 +3411,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     var c = hexToRgb(hex), h = strip === undefined ? rgbToHsv(c[0], c[1], c[2])[0] : strip;
     pick = { el: el, anchor: anchor, h: h, onChange: onChange, owner: owner };
     el.hidden = false;
-    // Place it under the swatch, kept inside the menu on every side.
-    var m = $("menu").getBoundingClientRect(), a = anchor.getBoundingClientRect(), w = el.offsetWidth, ht = el.offsetHeight;
-    var left = Math.min(Math.max(8, a.left - m.left), m.width - w - 8);
-    var topPos = a.bottom - m.top + 6; if (topPos + ht > m.height - 8) topPos = Math.max(8, a.top - m.top - ht - 6);
-    el.style.left = left + "px"; el.style.top = topPos + "px";
+    placeInMenu(el, anchor);
     drawPicker(); recolour(); el.querySelector(".hue").focus();
   }
   function closePicker(refocus) {
@@ -3398,66 +3569,38 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   // A click on a weekday, today or ahead, marks it, taking the janitor's expected hours off the balance at once, and a
   // click on a marked one unmarks it, giving them back; weekends and, until the padlock is opened, days gone by are
   // greyed out and cannot be clicked, a past flex day keeping its base colour.
-  var MONTH_FULL = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
   // The padlock beside the month name unlocks the days gone by, to mark a day off that was forgotten; it locks again on
   // leaving the Tid tab or closing the menu.
   var flexDays = {}, calMonth = null, calUnlocked = false;
-  var LOCK_SHUT = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
-  var LOCK_OPEN = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.75-1.4"/>';
   // Days already marked: two a few weeks ahead, and one about four months ahead, all on weekdays.
   [[18, 2], [120, 1]].forEach(function (at) {
     var d = new Date(); d.setDate(d.getDate() + at[0]); var n = 0;
     while (n < at[1]) { if (d.getDay() !== 0 && d.getDay() !== 6) { flexDays[isoDay(d)] = true; n++; } d.setDate(d.getDate() + 1); }
   });
   function renderCal(focusKey) {
-    var box = $("flexCal"); clear(box);
-    if (!calMonth) { var t = new Date(); calMonth = new Date(t.getFullYear(), t.getMonth(), 1); }
-    var y = calMonth.getFullYear(), m = calMonth.getMonth();
-    var head = document.createElement("div"); head.className = "cal-head";
-    function nav(txt, step) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "cal-nav"; b.textContent = txt;
-      b.addEventListener("click", function () { calMonth = new Date(y, m + step, 1); renderCal(); box.querySelectorAll(".cal-nav")[step < 0 ? 0 : 1].focus(); });
-      return b;
-    }
-    var title = document.createElement("span"); title.className = "cal-title";
-    var lock = document.createElement("button"); lock.type = "button"; lock.className = "cal-lock" + (calUnlocked ? " open" : "");
-    lock.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + (calUnlocked ? LOCK_OPEN : LOCK_SHUT) + '</svg>';
-    lock.addEventListener("click", function () { calUnlocked = !calUnlocked; renderCal(); box.querySelector(".cal-lock").focus(); });
-    // The month's name wakes up away from today's month: a click on it brings the calendar back to today's month.
-    var t0 = new Date(), home = y === t0.getFullYear() && m === t0.getMonth(), name;
-    if (home) name = document.createTextNode(MONTH_FULL[m] + " " + y);
-    else {
-      name = document.createElement("button"); name.type = "button"; name.className = "cal-home"; name.textContent = MONTH_FULL[m] + " " + y;
-      name.addEventListener("click", function () { calMonth = null; renderCal(); box.querySelector(".cal-nav").focus(); });
-    }
-    title.append(name, lock);
-    head.append(nav("‹", -1), title, nav("›", 1)); box.appendChild(head);
-    var grid = document.createElement("div"); grid.className = "cal-grid";
-    ["mån", "tis", "ons", "tor", "fre", "lör", "sön"].forEach(function (w) { var s = document.createElement("span"); s.className = "cal-wd"; s.textContent = w; grid.appendChild(s); });
-    var lead = (new Date(y, m, 1).getDay() + 6) % 7, count = new Date(y, m + 1, 0).getDate(), today = isoDay(new Date());
+    var box = $("flexCal"), today = isoDay(new Date()), home = monthStart(new Date()); clear(box);
+    if (!calMonth) calMonth = home;
     var worked = {};
     entries.forEach(function (e) { if (prof(e.profile).balance) worked[isoDay(e.start)] = true; });
     if (running && prof(running.profile).balance) worked[isoDay(running.start)] = true;
-    for (var i = 0; i < lead; i++) grid.appendChild(document.createElement("span"));
-    for (var d = 1; d <= count; d++) (function (d) {
-      var date = new Date(y, m, d), key = isoDay(date), marked = !!flexDays[key];
-      var b = document.createElement("button"); b.type = "button"; b.className = "cal-day"; b.textContent = d; b.dataset.key = key;
-      // A weekend owes no hours, so it is never a flex day; a day gone by is history, marked or unmarked only unlocked.
-      // A day janitor work started on is charged its hours already, so it is locked too, padlock or not.
-      // A day before the record's first day owes nothing, its hours inside the opening balance: locked, padlock or not.
-      var first = settings.split[0].from;
-      if (date.getDay() === 0 || date.getDay() === 6 || worked[key] || key < first || (key < today && !calUnlocked)) b.disabled = true;
-      if (key === today) b.classList.add("today");
-      if (marked) b.classList.add("marked");
-      b.addEventListener("click", function () {
+    var grid = dayGrid({
+      month: calMonth,
+      // Beside the rule every calendar has: a weekend owes no hours, so it is never a flex day, and a day janitor work
+      // started on is charged its hours already, so both are locked, padlock or not.
+      locked: function (key, date) { return date.getDay() === 0 || date.getDay() === 6 || !!worked[key] || pastLocked(key, calUnlocked); },
+      look: function (key) { return flexDays[key] ? "marked" : ""; },
+      press: function (key) {
         var cost = now(settings.split) / WEEKDAYS;
-        if (marked) { delete flexDays[key]; balance += cost; } else { flexDays[key] = true; balance -= cost; }
+        if (flexDays[key]) { delete flexDays[key]; balance += cost; } else { flexDays[key] = true; balance -= cost; }
         renderCal(key);
         syncSim(); settleScale(Math.abs(balance), true); tweenTo({ balance: balance, used: used, pay: pay }); restate();
-      });
-      grid.appendChild(b);
-    })(d);
-    box.appendChild(grid);
+      }
+    });
+    box.append(monthNav({
+      month: calMonth, home: home,
+      go: function (month, arrow) { calMonth = month; renderCal(); box.querySelectorAll(".cal-nav")[arrow].focus(); },
+      lock: { open: calUnlocked, toggle: function () { calUnlocked = !calUnlocked; renderCal(); box.querySelector(".cal-lock").focus(); } }
+    }), grid);
     // Every marked day from today on, a line per month; each number jumps the calendar to its month.
     var ahead = $("flexAhead"), groups = {}, lastYear = new Date().getFullYear(); clear(ahead);
     Object.keys(flexDays).filter(function (k) { return k >= today; }).sort().forEach(function (k) {

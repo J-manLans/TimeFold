@@ -6,12 +6,22 @@ its answer goes to `design-decisions/`. A question half answered stays with what
 
 ## Phase 6: Reports
 
-### Where the report is made from (2026-11-16)
+### How "Namn" comes through an import (2026-12-01)
 
-The report has its own choices (the month, maybe a preview), so it needs a place in the app. The owner's lean: its own
-tab in the menu, beside the Phase 4 tabs. Not drawn in the prototype.
+The owner's name for the report is kept in the record, so a handover file can carry another name than this machine's.
+Options: a clash the owner picks from, as a profile's two names are; or it follows the file with no row, as the tax
+does. Lean, the agent's: a clash. Open too: what it is when only one side has a name.
 
-**See:** The report is a PDF; A report covers one month; The menu has tabs, with every value locked behind "Ändra".
+**See:** The report is made in the Rapport tab; Handover between machines.
+
+### Corrected entries in the report (2026-12-01)
+
+The record marks each entry clicked, written by hand or edited, and the report shows an edit's reason on a day it lists.
+It could also show the mark itself, such as a small sign on the days page, which has hours per profile but no clock
+times, so a sign could not sit beside a time. Options: no mark, since the reason already tells the boss and a clean
+report may read better; or a mark, and where it sits. Lean, the agent's: no mark. The owner is thinking about it.
+
+**See:** Entries remember how they were made; A report covers one month; The report lists the days the balance moved.
 
 ### How the updater reaches both machines (2026-11-28)
 
