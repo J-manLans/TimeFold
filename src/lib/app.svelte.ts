@@ -54,6 +54,8 @@ import {
   type Copy,
 } from '$lib/modules/shared/storage'
 
+import { monthReport, type Report } from '$lib/modules/report/report'
+
 // ======================================
 //                 API
 // ======================================
@@ -159,6 +161,10 @@ class AppState {
   stacked = $state(false)
   /** The handover's popup while it is open, or null */
   importing = $state<Importing | null>(null)
+  /** The month chosen in the Rapport tab, by its 1st, or null for the one it opens on; the menu clears it on closing */
+  reportMonth = $state<Day | null>(null)
+  /** The report last asked for, laid out off screen for the print dialog, or null before any */
+  report = $state.raw<Report | null>(null)
 
   /** The theme in force on screen */
   shownTheme: ShownTheme = $derived(shownTheme(this.theme, this.systemDark))
@@ -339,6 +345,16 @@ class AppState {
   async saveSettings(record: TimeRecord): Promise<void> {
     this.record = record
     await saveRecord(record)
+  }
+
+  /**
+   * "Skapa rapport": the month's report worked out from the record as it is now, and handed to `Report`, which opens the
+   * print dialog ("The report is a PDF"). It changes nothing, so it works while a job runs. It stays until the next one,
+   * since the webview may still read the page after the dialog opens. Used by the Rapport tab
+   */
+  makeReport(month: Day): void {
+    if (this.record === null) return
+    this.report = monthReport(this.record, month, localDay(Date.now()))
   }
 
   /**

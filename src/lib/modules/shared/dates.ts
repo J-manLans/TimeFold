@@ -22,6 +22,17 @@ export function dayAndMonth(day: Day): string {
   return `${date} ${MONTHS[month].slice(0, 3)}`
 }
 
+/** A day with its month, for a sentence. Used by the report of a month under way: 2026-12-01 is "1 december" */
+export function dayOfMonth(day: Day): string {
+  const { date, month } = parts(day)
+  return `${date} ${MONTHS[month]}`
+}
+
+/** A day's month alone, for a sentence. Used by the report's "Förändring i november" */
+export function monthName(day: Day): string {
+  return MONTHS[parts(day).month]
+}
+
 /** A day with its year, for a sentence. Used by a refused setting's reason: 2026-07-01 is "1 juli 2026" */
 export function dateInWords(day: Day): string {
   const { date, month } = parts(day)

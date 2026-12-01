@@ -34,12 +34,8 @@ the overview says a day was corrected, and only the lists say why. Clock times p
 
 **Cases:**
 
-- Balance +4:00 at the month's start and +6:30 at its end: the report shows +4:00 brought in, +2:30 for the month, +6:30
-  carried out.
 - March 2 h over its ceiling, the trend +7:30 since 1 January: the wheel shows March alone, and under it are "Över
   tidsramen i mars", 2:00, and "Totalt över sedan 1 januari 2026", 7:30.
-- The current month, with a janitor entry running and no other that day: the day is in no list, and its 6 h are not
-  taken off. With another janitor entry stopped earlier that day, the day shows that one's hours less its 6 h.
 - Any month: the overview comes first, with no reasons, and the full lists start on a new page.
 
 ## The overview has a column for each account (2026-12-01)
@@ -81,7 +77,8 @@ total apart: a month can be under while the total is over. The year says that th
 alike. The report should read easily with weaker eyesight too, which the stricter 7:1 is made for; smaller text needs
 more contrast than the rows, not less. A wheel with a colour of its own helps keep the accounts apart, and the first
 profile's, archived or not, is the same from month to month and when a report is made again. In black and white two
-colours can be equally dark, so the lines mark the hours over.
+colours can be equally dark, so the lines mark the hours over. The report is built for the owner's own two accounts,
+with no setting or seam for other setups: nobody else has asked for one, and most would only follow their flex time.
 
 **Rejected:** colours at 3:1, enough for shapes and large numbers alone: the end marks' labels are small text. Quiet
 text at 6:1: below the stricter level. Both figures over one shared list: which rows belong to which figure would have
@@ -134,11 +131,4 @@ nothing to tune yet. Every day listed: the full lists do that. Reasons in this l
 
 **Cases:**
 
-- A day +0:47: listed, "+0:47".
-- A day +0:04 and another −0:02, nothing else small: neither listed; the closing line reads "+0:02".
-- A day started 1 h late and ended 1 h late: net 0, not listed.
-- A day exactly +0:05: listed.
 - Small days summing to +0:00 after rounding: no closing line.
-- A flex day on 11 December: listed in December's report as "Flexledig", 11 December, −6h.
-- A listed day with one janitor entry edited, reason "Glömde stämpla ut": the line carries "rättad" and no reason.
-- A listed day whose only edited entry is Utveckling's: no tag.

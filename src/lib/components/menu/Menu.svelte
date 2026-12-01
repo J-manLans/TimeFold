@@ -10,6 +10,7 @@
 <script lang="ts" module>
   import OmTab from './OmTab.svelte'
   import ProfilerTab from './ProfilerTab.svelte'
+  import RapportTab from './RapportTab.svelte'
   import TidTab from './TidTab.svelte'
 
   /**
@@ -19,6 +20,7 @@
   const TABS = [
     { name: 'Profiler', Content: ProfilerTab },
     { name: 'Tid', Content: TidTab },
+    { name: 'Rapport', Content: RapportTab },
     { name: 'Om', Content: OmTab },
   ] as const
 
@@ -76,10 +78,11 @@
     if (app.panel !== null) open = !app.panel.folded
   })
 
-  // Closed, nothing is left open for editing, and it opens again on Profiler, on today's date
+  // Closed, nothing is left open for editing, and it opens again on Profiler, on today's date, the report's month put back
   $effect(() => {
     if (!open) {
       app.openValue = null
+      app.reportMonth = null
       tab = 'Profiler'
     } else today = localDay(Date.now())
   })

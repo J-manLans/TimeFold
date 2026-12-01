@@ -228,6 +228,11 @@ dialog .plastic:not(:disabled):not([aria-disabled='true']):hover {
   color: var(--surface-background);
 }
 
+/* The menu's background is see-through, so its filled button is written in the solid colour of a picked date */
+:where([data-surface='menu'] .button-small.main) {
+  color: var(--picker-background);
+}
+
 :where(.button-small:hover:enabled) {
   border-color: var(--surface-text);
 }
