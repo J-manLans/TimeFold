@@ -58,8 +58,8 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
    month, the flex bar with its carried balance, the ceiling wheel and the ceiling's trend, hours per profile, with the
    pay kind in each account's heading; the days the balance moved, with flex days, the "rättad" tag and the "Små
    avvikelser" line.
-10. The report's full lists, on pages of their own: janitor work and "Särskilda uppdrag", a row per profile and day,
-    with "rättad", the reasons and the totals, laid out and paged as in the prototype.
+10. `[written]` `[tests]` The report's full lists, on pages of their own: janitor work and "Särskilda uppdrag", a row
+    per profile and day, with "rättad", the reasons and the totals, laid out and paged as in the prototype.
 11. The updater: the app notices a new release and offers to install it.
 12. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
     the window's least size.
