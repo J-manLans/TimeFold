@@ -34,8 +34,6 @@ the save dialog, and the report itself is untouched.
 
 ## The report is made in the Rapport tab (2026-12-01)
 
-**Built by:** Reports.
-
 **Decision:** the report is made in the menu's **Rapport** tab, between Tid and Om. From the top, what makes one report:
 
 - **"Månad":** the calendar's month nav ("A value's date is picked in a calendar"), "‹ november 2026 ›", with no
@@ -64,7 +62,3 @@ kind of work, and a name missing from the report is looked for in Rapport. "Skap
 heavy for the menu. A taken name refused, as for profiles: that compares profiles with each other.
 
 **Revisit if:** the report gets more choices than a tab holds calmly.
-
-**Cases:**
-
-- The name's field emptied, then Enter: nothing is saved, the field stays open.

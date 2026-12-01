@@ -75,8 +75,8 @@ already says its rule.
 - **Tests,** with Vitest for TypeScript and Rust's own tests for Rust ("Tests come first, from the owner's rules"):
   - as few tests as cover the behaviour: a test earns its place only if breaking the code it guards turns it red and no
     other test already does; no tests of the language or a library; asserts on one behaviour share one test;
-  - unit tests in `tests/unit/` mirror `src/`, one test file per source file, and may use real collaborators;
-    integration tests in `tests/integration/` check hand-offs between parts; Rust's tests sit beside their code;
+  - unit tests in `tests/unit/` mirror `src/`, one test file per source file, and use real collaborators where parts
+    work together, with no separate integration tests; Rust's tests sit beside their code;
   - one `describe` block per behaviour, its name the one-line description;
   - a test plays what the code would really see, values and sequences the app can produce;
   - a value put in and expected back unchanged is a shared constant; a value the code works out is written in the test

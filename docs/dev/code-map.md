@@ -40,8 +40,8 @@ with a comment saying what they do; why the code is as it is lives in `design-de
 
 ## The tests: `tests/`
 
-`unit/` mirrors `src/` with one test file per source file; `integration/` holds the hand-offs between parts; `helpers/`
-holds what several test files share, such as a sound record and `RUNS`, how many cases every property test tries
+`unit/` mirrors `src/` with one test file per source file, and checks how parts work together too; `helpers/` holds what
+several test files share, such as a sound record and `RUNS`, how many cases every property test tries
 (`FC_RUNS=50000 npm test` raises it). Rust's tests sit beside their code.
 
 ## The Rust half: `src-tauri/`
