@@ -1,11 +1,11 @@
 <!--
   Fördelning, the slider that splits full time between the janitor's expected hours and the ceiling, a week at a time
-  in quarter hours ("The other profiles share a ceiling"; "The menu has tabs, with every value locked behind "Ändra"").
-  It has no "Ändra": its numbers follow it as it moves ("30h | 8h 15min"), and its first move folds open "från", the
-  date (the first of next month) and "Spara" and "Avbryt" under it, which stay only while it holds a value other than
-  the one saved: moved back there, they fold shut again. "Spara" or Enter saves; a refused split keeps its date open with
-  the reason in the warning red. "Avbryt", Esc or a click outside drops the move, the slider going back, and folds it
-  shut: <SplitSlider />
+  in quarter hours ("The other profiles share a ceiling"; "The menu has tabs, with every value locked behind
+  "Ändra""). It has no "Ändra": its numbers follow it as it moves ("30h | 8h 15min"), and its first move folds open
+  "från", the date button (the first of next month) and "Spara" and "Avbryt" under it, which stay only while it holds
+  a value other than the one saved: moved back there, they fold shut again. "Spara", or Enter on the slider, saves,
+  and on a button Enter presses it; a refused split keeps its date open with the reason in the warning red. "Avbryt",
+  Esc or a click outside drops the move, the slider going back, and folds it shut: <SplitSlider />
 -->
 <script lang="ts">
   import { app } from '$lib/app.svelte'
@@ -20,7 +20,9 @@
     WEEK_STEP,
     weekText,
   } from '$lib/modules/menu/workTime'
+  import type { Day } from '$lib/modules/shared/record'
   import ComingNote from './ComingNote.svelte'
+  import DateButton from './DateButton.svelte'
 
   // === State ===
 
@@ -38,10 +40,12 @@
   })
   let moving = $derived(app.openValue === key)
   let value = $state(0)
-  let from = $state('')
+  let from = $state<Day>('')
   let refusal = $state('')
   let wrap: HTMLDivElement | undefined = $state()
   let slider: HTMLInputElement | undefined = $state()
+  let date: DateButton | undefined = $state()
+  let saveButton: HTMLButtonElement | undefined = $state()
   let shown = $derived(moving ? value : saved)
 
   // === Logic ===
@@ -51,6 +55,7 @@
     if (!moving) {
       value = saved
       refusal = ''
+      date?.close()
     }
   })
 
@@ -58,6 +63,7 @@
 
   /** The first move folds open the date and the buttons; moved back to the value saved, they fold shut again */
   function move(): void {
+    date?.close()
     if (value === saved) {
       if (moving) app.openValue = null
       return
@@ -102,7 +108,8 @@
       event.stopPropagation()
       event.preventDefault()
       drop()
-    } else if (event.key === 'Enter') {
+    } else if (event.key === 'Enter' && event.target === slider) {
+      // On a button, Enter presses that button
       event.preventDefault()
       void keep()
     }
@@ -140,9 +147,17 @@
     <div class="clip">
       <div class="act">
         <span>från</span>
-        <input class="field" type="date" aria-label="Gäller från" bind:value={from} oninput={() => (refusal = '')} />
-        <button class="button-small" type="button" onclick={() => void keep()}>Spara</button>
-        <button class="button-small" type="button" onclick={drop}>Avbryt</button>
+        <DateButton
+          bind:value={from}
+          within={wrap}
+          onward={() => saveButton?.focus()}
+          onpick={() => (refusal = '')}
+          bind:this={date}
+        />
+        <span class="pair">
+          <button class="button-small" type="button" bind:this={saveButton} onclick={() => void keep()}>Spara</button>
+          <button class="button-small" type="button" onclick={drop}>Avbryt</button>
+        </span>
         {#if refusal}<span class="warn">{refusal}</span>{/if}
       </div>
     </div>
@@ -216,6 +231,12 @@
 
   .act {
     padding-top: var(--spacing-sm);
+  }
+
+  /* "Spara" and "Avbryt": where the row wraps, they move together */
+  .pair {
+    display: flex;
+    gap: var(--spacing-md);
   }
 
   .warn {

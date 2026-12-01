@@ -42,9 +42,9 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 2. `[written]` `[tests]` Short entries: their length red in both lists, and the edit line's view never less than a
    minute.
 3. `[written]` The menu's tabs from one `TABS` list, as the dashboard's `PARTS`, each with its content.
-4. One calendar: `MonthNav` and `Calendar` lifted out of the flex calendar, and the date button that opens them, in
-   place of the date field in `LockedValue.svelte` and `SplitSlider.svelte`. Enter presses the button it is on: in
-   `SplitSlider.svelte`, read but not run, Enter on "Avbryt" saves.
+4. `[written]` `[tests]` One calendar: `MonthNav` and `Calendar`, shared by the flex days and the date button that
+   replaced the date fields. Enter and Tab on its buttons are tried in the app's window: headless Firefox presses no
+   button by key.
 5. Every field takes only what its value can hold ("Shared looks are written once"), in the app and the prototype. Now
    letters can be typed in Timpris, seen by the owner; read but not run, also in Månadslön and "Skatt och avgifter"
    (`LockedValue.svelte`, `TaxRow.svelte`), where only Enter checks them. Accents typed in two steps are tried in the

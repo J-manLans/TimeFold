@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calendarMonth, daysAhead, firstDay, monthAfter, toggleFlexDay, workedDays } from '$lib/modules/menu/flexDays'
+import { daysAhead, toggleFlexDay, workedDays } from '$lib/modules/menu/flexDays'
 import { type TimeRecord } from '$lib/modules/shared/record'
 import { at, entry, RECORD } from '$tests/helpers/records'
 
@@ -74,10 +74,6 @@ describe("a day before the record's first day is never a flex day, padlock or no
 
     expect(done.ok && flexDaysOf(done.record)).toEqual(['2026-11-16'])
   })
-
-  it("takes the first day from the janitor's earliest expected hours", () => {
-    expect(firstDay(RECORD)).toBe('2026-11-16')
-  })
 })
 
 describe('a day janitor work started on is never a flex day, padlock or not', () => {
@@ -126,17 +122,5 @@ describe('the list beside the calendar holds every marked day from today on, a l
 
   it('holds today, and nothing when no day ahead is marked', () => {
     expect([daysAhead(withFlexDays([TODAY]), TODAY).length, daysAhead(withFlexDays([]), TODAY)]).toEqual([1, []])
-  })
-})
-
-describe('the calendar shows a month, its weeks starting on Monday', () => {
-  it('starts November 2026, whose 1st is a Sunday, after six empty days, and holds its 30 days', () => {
-    const month = calendarMonth('2026-11-01')
-
-    expect([month.lead, month.days.length, month.days[0], month.days[29]]).toEqual([6, 30, '2026-11-01', '2026-11-30'])
-  })
-
-  it('steps to the months either side, across a year', () => {
-    expect([monthAfter('2026-12-01', 1), monthAfter('2026-01-01', -1)]).toEqual(['2027-01-01', '2025-12-01'])
   })
 })

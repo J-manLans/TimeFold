@@ -1,19 +1,22 @@
 <!--
   A value in the menu, locked behind "Ändra" ("The menu has tabs, with every value locked behind "Ändra""): its label,
-  then its text, with "Ändra" under the text. "Ändra" turns into the value's field in its own place while the text above
-  stays as it was; Enter confirms. A value that changes the counting then asks "Gäller från": the field turns into what
-  waits and a date opening on `opensOn`, and a second Enter saves it. A refused value keeps its field or its date open,
-  the reason in the keys' place in the warning red, until it is fixed, Esc drops it, or a click outside does. Only one
-  value is open at a time. "Tidigare värden" with a count opens the earlier values and the dates they held:
-  <LockedValue label="Heltid" text="38h 15min / vecka" fieldText="38:15" read={readWeek} save={saveWeek} dated />
+  then its text, with "Ändra" under the text. "Ändra" turns into the value's field in its own place, its text
+  selected, while the text above stays as it was; Enter confirms. A value that changes the counting then asks from
+  when: the field turns into what waits, its date button opening on `opensOn`, "Spara", which has the focus, and
+  "Avbryt", and Enter presses the button it is on. A refused value keeps its field or its date open, the reason in the
+  warning red, until it is fixed, Esc drops it, or a click outside does. Only one value is open at a time. "Tidigare
+  värden" with a count opens the earlier values and the dates they held: <LockedValue label="Heltid" text="38h 15min /
+  vecka" fieldText="38:15" read={readWeek} save={saveWeek} dated />
 -->
 <script lang="ts" generics="T">
   import { app } from '$lib/app.svelte'
+  import { localDay } from '$lib/modules/shared/counting'
   import { dateInWords } from '$lib/modules/shared/dates'
   import { durationShape } from '$lib/modules/shared/durationShape'
   import type { Day } from '$lib/modules/shared/record'
   import type { DurationField } from '$lib/modules/shared/timeInput'
   import ComingNote from './ComingNote.svelte'
+  import DateButton from './DateButton.svelte'
 
   // === Props ===
 
@@ -69,11 +72,12 @@
   let stage = $state<'locked' | 'edit' | 'date'>('locked')
   let typed = $state('')
   let pending = $state<T | null>(null)
-  let from = $state('')
+  let from = $state<Day>('')
   let refusal = $state('')
   let history = $state(false)
   let wrap: HTMLDivElement | undefined = $state()
   let change: HTMLButtonElement | undefined = $state()
+  let saveButton: HTMLButtonElement | undefined = $state()
 
   // === Logic ===
 
@@ -109,8 +113,9 @@
     if (value === read(fieldText)) return abort()
     if (!dated) return keep(value, '')
     pending = value
-    from = opensOn ?? ''
+    from = opensOn ?? localDay(Date.now())
     stage = 'date'
+    queueMicrotask(() => saveButton?.focus())
   }
 
   /** The value saved, or refused with its reason in the keys' place */
@@ -129,10 +134,10 @@
       event.stopPropagation()
       event.preventDefault()
       abort()
-    } else if (event.key === 'Enter') {
+    } else if (event.key === 'Enter' && stage === 'edit') {
+      // At the date, Enter presses the button it is on
       event.preventDefault()
-      if (stage === 'edit') confirm()
-      else if (pending !== null && from) keep(pending, from)
+      confirm()
     }
   }
 
@@ -151,9 +156,12 @@
     typed = input.value
   }
 
-  /** Focuses an element once it is drawn */
-  function focus(element: HTMLElement): void {
-    queueMicrotask(() => element.focus())
+  /** Focuses a field once it is drawn, its text selected, as every field opens */
+  function focus(element: HTMLInputElement): void {
+    queueMicrotask(() => {
+      element.focus()
+      element.select()
+    })
   }
 </script>
 
@@ -202,15 +210,17 @@
       </span>
     {:else}
       <span class="pending">{pending !== null && waiting ? waiting(pending) : ''} från</span>
-      <input
-        class="field"
-        type="date"
-        aria-label="Gäller från"
-        bind:value={from}
-        oninput={() => (refusal = '')}
-        {@attach focus}
-      />
-      <span class="keys" class:warn={refusal !== ''}>{refusal || 'Enter sparar · Esc avbryter'}</span>
+      <DateButton bind:value={from} within={wrap} onward={() => saveButton?.focus()} onpick={() => (refusal = '')} />
+      <span class="pair">
+        <button
+          class="button-small"
+          type="button"
+          bind:this={saveButton}
+          onclick={() => pending !== null && keep(pending, from)}>Spara</button
+        >
+        <button class="button-small" type="button" onclick={abort}>Avbryt</button>
+      </span>
+      {#if refusal}<span class="keys warn">{refusal}</span>{/if}
     {/if}
   </div>
   {#if earlier.length > 0}
@@ -296,8 +306,10 @@
     width: var(--menu-field-width);
   }
 
-  input[type='date'] {
-    width: auto;
+  /* "Spara" and "Avbryt": where the row wraps, they move together */
+  .pair {
+    display: flex;
+    gap: var(--spacing-md);
   }
 
   .keys {

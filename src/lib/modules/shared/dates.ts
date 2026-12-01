@@ -28,6 +28,11 @@ export function dateInWords(day: Day): string {
   return `${date} ${MONTHS[month]} ${day.slice(0, 4)}`
 }
 
+/** A day with its year, its month cut short. Used by the date button in the menu: 2027-01-01 is "1 jan 2027" */
+export function dateShort(day: Day): string {
+  return `${dayAndMonth(day)} ${day.slice(0, 4)}`
+}
+
 /** A day as an entry's row shows it, the weekday cut short. Used by the entry lists: 2026-11-16 is "mån 16" */
 export function dayShort(day: Day): string {
   const { weekday, date } = parts(day)

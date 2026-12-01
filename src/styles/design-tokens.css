@@ -183,7 +183,10 @@
   --check-ink: #ffffff; /* a checked box's mark and a pick's dot, on the profile's neon: "Efter skatt", the import's rows */
   --menu-field-width: 11ch; /* every "Ändra", "Ny profil" and the field each turns into: "Vaktmästeri" fits */
 
-  /* === Controls: the flex-day calendar in the Tid tab === */
+  /* === Controls: the calendars, the flex days' in the Tid tab and the date button's === */
+  --calendar-cell: 30px; /* each day's square */
+  --calendar-head: 28px; /* the month and its arrows */
+  --calendar-weekday: 16px; /* the weekdays' names; with the two above, sets where the list beside the flex days starts */
   --calendar-marked-text: #10141a; /* a day's number on the base colour */
   --calendar-lock-stroke: 2.2;
 
@@ -210,7 +213,7 @@
   --mini-disc-size: 22px;
   --mini-disc-ring: 2px;
 
-  /* === Controls: the colour picker === */
+  /* === Controls: what floats in the menu, the colour picker and the date button's calendar === */
   --picker-background: light-dark(#e6ecf4, #2a2d33);
 
   /* === Dashboard: the edit popup, an entry edited on its line === */
