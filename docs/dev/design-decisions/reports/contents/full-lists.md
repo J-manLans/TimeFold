@@ -37,16 +37,6 @@ profile's own name. "Uppdrag" alone: it can be read as freelance work.
 
 **Revisit if:** the boss looks for something the lists do not say, or the reasons make them too long to read.
 
-**Cases:**
-
-- 13 January, Organisationsutveckling 1:30 and Dev 2:00, the Dev entry edited, "Glömde stämpla ut"; 14 January, Dev
-  1:00: under 13 January a row each, "rättad" and "ändrad: Glömde stämpla ut" only with Dev's; the list ends with
-  Organisationsutveckling 1:30, Dev 3:00 and 4:30 in all.
-- A janitor day of 6:04, one entry edited: not a line of its own in the overview, but here with "rättad" and its reason.
-- A janitor day of 7:30, one entry with only a reason: no tag, the reason under the row with no prefix.
-- A day with janitor work and Utveckling, only Utveckling's entry edited: no tag on janitor work's row, nor on its
-  overview line.
-
 ## The full lists follow the overview's columns (2026-12-01)
 
 **Built by:** Reports.
@@ -55,8 +45,8 @@ profile's own name. "Uppdrag" alone: it can be read as freelance work.
 "Särskilda uppdrag" on the right, each under the overview's heading with its pay kind. Every page has the month and the
 owner's name as the overview does, and after the month, on its line, "· Detaljerad sammanställning".
 
-- **Left:** the columns "Datum", "Arbetad tid" and "Förändring". A flex day has "–" for its hours. It ends with
-  "Totalt", for both.
+- **Left:** the columns "Datum", "Arbetad tid" and "Förändring". A flex day has "–" for its hours, or its hours if it
+  was worked too, so the column adds up. It ends with "Totalt", for both.
 - **Right:** the columns "Datum" and "Arbetad tid". A date stands alone at the left edge, its profiles indented under
   it. An hours value is only as wide as its text, so the profile's name has the rest of the row. It ends with each
   profile's total, then "Totalt".
