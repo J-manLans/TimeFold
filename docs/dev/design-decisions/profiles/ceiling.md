@@ -56,7 +56,9 @@ hours were owed, and hide an over month behind a quiet one; it would make the ce
 **Revisit if:** another profile gets hours of its own to work, or the limits apply to all hours together in a way the
 ceiling does not show.
 
-## The ceiling's trend (2026-11-26)
+## The ceiling's trend (2026-12-01)
+
+**Built by:** Reports, for the trend in the report.
 
 **Decision:** the ceiling's trend is the sum, over finished months, of each month's hours over or under its ceiling
 (hours used less the ceiling), counted from the month the ceiling last changed, a change to full time or the split, the
@@ -65,9 +67,12 @@ A change takes effect in the month its date falls in: that month is the trend's 
 under the ceiling in force on each of its days. The month under way never counts, so the trend changes only when a month
 ends, never day by day. It belongs to the wheel in any setup, shown as a quiet number under it, with no label, in the
 muted colour, written as the balance is: signed hours and minutes, "+7:30", "−3:45", and "0:00" at zero or after a
-change. It shows whatever profile is on screen, as the wheel does. The report shows it beside the month's wheel, up to
-and including that month, with where it starts ("sedan 1 aug"). It is never owed and moves nothing else: over says the
-other work needs more room than the split gives it, under says there is room for more.
+change. It shows whatever profile is on screen, as the wheel does. A new year does not start it again. The report shows
+it under the month's wheel, up to and including that month, in words and with where it starts ("Totalt över sedan 1
+januari 2026"; "The overview has a column for each account"). Its total and its start are as of the report's last day,
+today while its month is under way: a change after that day moves neither, so an older month's report made again says
+what it said. It is never owed and moves nothing else: over says the other work needs more room than the split gives it,
+under says there is room for more.
 
 **Why:** the talk with the boss is about the split, so the trend starts again when the split changes and says whether
 the split in force fits: after an adjustment, months that stay near 0:00 say it does. Counting from the start would keep
@@ -80,3 +85,24 @@ start on a month's first day ("Settings change from a date").
 school year, from 1 August: a cut on a date when nothing about the work changes. Months in a row over the ceiling as the
 sign: +1 h and +20 h would read the same, and under would not show. The trend shown in the app with where it starts: the
 number alone is enough on screen; the report says it for the boss.
+
+**Cases:**
+
+When the total on screen starts again is tested; these are the report's total and start. In each, unless it says
+otherwise: the record starts 1 January 2026, full time is 38:15 a week and janitor's 30:00, the other profiles work
+35:00 every month, and a changed split gives janitor 27:30.
+
+- The split changed from 15 May: May's report has 5:09 under, "Totalt under sedan 1 maj 2026" 5:09; June's has 12:18
+  under, and 17:27 since 1 May.
+- The same record, April's report made after the change: 1:54 under since 1 January 2026, as before it.
+- The split changed from 1 May: April's report still has 1:54 under since 1 January 2026, and May's 10:09 under since 1
+  May 2026. Counting April's total on the day after it, 1 May, gives 0:00 since 1 May.
+- The split changed from 31 May: May's report starts on 1 May 2026.
+- The split changed from 25 May, May's report made on 20 May: 4:03 under since 1 January 2026. Made on 26 May, with no
+  more work: 2:09 under since 1 May 2026.
+- Full time changed to 40:00 from 15 May, the split as it was: May's report has 3:30 under since 1 May 2026, and June's
+  12:30.
+- A new rate for another profile from 1 March: May's report has 1:33 under since 1 January 2026.
+- No change: December 2026's report has 10:39 under, and February 2027's 8:18 under, both since 1 January 2026.
+- The split changed from 15 May, with an opening balance of +4:00, no janitor entries and no flex days: April's closing
+  flex balance is +4:00 before and after the change is saved. A changed split never starts the flex balance again.

@@ -116,9 +116,28 @@
   /* A value in the menu: its label, then its text, with "Ändra" (and the field it turns into) under the text */
   --lv-label: 128px;      /* the label's column, as wide as the longest label */
   --lv-note-gap: 14px;    /* from a value to its quieter note, such as Heltid's weekday */
-  /* The Rapport tab: the month, "Inkludera dagar" and "Skapa rapport", then "Namn" */
-  --rep-gap: 10px;        /* between the month, the checkbox and the button */
+  /* The Rapport tab: the month and "Skapa rapport", then "Namn" */
+  --rep-gap: 10px;        /* between the month and the button */
   --rep-month-w: 16ch;    /* the month's room between its arrows, as wide as "september 2026", so the arrows stay put */
+  /* The report ("Skapa rapport"): an A4 page, white in both themes. REPORT in the script holds its colour rule */
+  --rp-margin: 16mm;      /* round the page; for printing, @page and the page's padding there add up to it, since @page cannot read this */
+  --rp-ink: #1b222c;      /* its text */
+  --rp-muted: #414a56;    /* its quiet text: the reasons, the pay kinds, the lists' headings; at least 7:1 on white and on the grey */
+  --rp-line: #c5ccd5;     /* its thin lines */
+  --rp-text: 9pt;         /* every row */
+  --rp-small: 8pt;        /* the quiet text and the tag */
+  --rp-title: 17pt;       /* the month */
+  --rp-head: 11pt;        /* "Vaktmästare" and "Särskilda uppdrag" */
+  --rp-number: 30pt;      /* the balance over its bar */
+  --rp-gap: 12mm;         /* between the two columns */
+  --rp-figure: 46mm;      /* the room both figures have, so what is under them starts level */
+  --rp-wheel: 43mm;       /* the wheel's width */
+  --rp-row: 5.1mm;        /* a row: 31 of them, the most a month has, still fit on the page */
+  --rp-space: 5mm;        /* above and below each part */
+  --rp-value: 20mm;       /* the full lists' "Arbetad tid" and "Förändring", a column each */
+  --rp-note: 4mm;         /* the full lists: a line of a reason, under its row */
+  --rp-shade: #eff1f4;    /* the grey behind a day with a reason */
+  --rp-day-gap: 1mm;      /* the full lists: between two days */
   /* The Om tab: the version, then the app's one line */
   --om-gap: 6px;          /* between the version and the line */
   /* A profile's colours in its menu row: the pair it wears, beside "Ändra" */
@@ -647,8 +666,8 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .pg-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 30px; }
 .pg-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .pg-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent, var(--c-fg)); }
-/* Rapport: the checkbox and the button line up past the labels, as "Ändra" does. The month has a fixed width, so the
-   arrows stay put, and starts half an arrow's spare room further left, so the ‹ itself lines up with the checkbox */
+/* Rapport: the month and the button line up past the labels, as "Ändra" does. The month has a fixed width, so the
+   arrows stay put, and starts half an arrow's spare room further left, so the ‹ itself lines up with the button */
 .rep-make { display: grid; justify-items: start; gap: var(--rep-gap); }
 .rep-make > :not(.pg-row) { margin-left: calc(var(--lv-label) + 10px); }
 .rep-month { font-size: var(--size-body); margin-left: calc((1ch - var(--cal-head-h)) / 2); }
@@ -904,7 +923,59 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 @keyframes flash { from { background: color-mix(in srgb, var(--wheel-base, #d78951) 35%, var(--f-row)); } to { background: var(--f-row); } }
 .entries .tags { display: flex; gap: 4px; justify-self: start; }
 .entries .tag { font-size: var(--size-label); color: var(--f-fg); border: 1px solid var(--f-line); border-radius: var(--r-tag); padding: var(--pad-tag); }
+/* The report: A4 pages over the sketch, under a bar of its own sketch controls. Printed, only the pages are left. */
+.report { position: fixed; inset: 0; z-index: 100; overflow: auto; background: #69717c; color-scheme: light; letter-spacing: normal; }
+.rp-bar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 16px; background: #e9ecf0; color: #333c4b; font-family: var(--ui); font-size: 13px; }
+.rp-page { box-sizing: border-box; width: 210mm; height: 297mm; margin: 20px auto; padding: var(--rp-margin); background: #fff; color: var(--rp-ink); font-size: var(--rp-text); font-variant-numeric: tabular-nums; --f-fg: var(--rp-ink); --f-zero: var(--rp-ink); --f-ink: var(--rp-muted); --f-tick: var(--rp-line); }
+.report.grey .rp-page { filter: grayscale(1); }
+.rp-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--rp-gap); margin-bottom: var(--rp-space); }
+.rp-top h1 { margin: 0; font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--rp-title); line-height: 1.1; }
+.rp-top .rp-kind { font-family: var(--text-font); font-stretch: var(--text-stretch); }
+/* "Detaljerad sammanställning", on the month's line after a dot, so it takes no height from the lists */
+.rp-sub { font-family: var(--text-font); font-stretch: var(--text-stretch); font-size: var(--rp-head); font-weight: 600; }
+.rp-sub::before { content: "·"; margin: 0 1ch; }
+.rp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--rp-gap); }
+.rp-col h2 { margin: 0; padding-bottom: 1mm; border-bottom: 1px solid var(--rp-ink); font-size: var(--rp-head); font-weight: 700; line-height: 1.3; }
+.rp-col h3 { margin: var(--rp-space) 0 1mm; font-size: var(--rp-small); font-weight: 600; color: var(--rp-muted); line-height: 1.3; }
+.rp-kind { margin-left: 1ch; font-size: var(--rp-small); font-weight: 500; color: var(--rp-muted); }
+.rp-figure { display: grid; align-content: center; justify-items: center; gap: 3mm; height: var(--rp-figure); margin-bottom: 2mm; }
+.rp-figure .rp-num { font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--rp-number); line-height: 1; }
+.rp-figure .rp-flex { width: 100%; overflow: visible; }
+.rp-figure .rp-wheel { width: var(--rp-wheel); height: var(--rp-wheel); }
+.rp-row { display: flex; align-items: center; gap: 1.5ch; height: var(--rp-row); white-space: nowrap; }
+.rp-row > :last-child { margin-left: auto; }
+.rp-row > .rp-date { flex: none; width: 6ch; margin-left: 0; }   /* at the left edge, alone on its line too */
+.rp-tag { padding: 0 1ch; border: 1px solid var(--rp-muted); border-radius: var(--r-tag); font-size: var(--rp-small); line-height: 3.4mm; }
+.rp-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.rp-sum { margin-top: 1mm; padding-top: 1mm; border-top: 1px solid var(--rp-line); }
+.rp-total { margin-top: 1mm; padding-top: 1mm; border-top: 1px solid var(--rp-line); font-weight: 700; }
+/* The full lists: the overview's columns, each day a block that is never split between pages */
+.rp-heads { margin-top: 1mm; font-size: var(--rp-small); font-weight: 600; color: var(--rp-muted); }
+.rp-block { padding-bottom: var(--rp-day-gap); }
+.rp-full > .rp-value { flex: none; width: var(--rp-value); margin-left: 0; text-align: right; }
+.rp-full > .rp-first { margin-left: auto; }
+.rp-work { padding-left: 2ch; }
+.rp-work > .rp-value { width: auto; }   /* a single value: the name has all the room its hours leave */
+/* The reasons start under what their row starts with, the date or the profile's name, and wrap only at the column's
+   edge. The name's indent is measured in the rows' own text size. */
+.rp-notes.rp-of-work { margin-left: 2ch; }
+/* A day with a reason is on light grey, which holds it together. It reaches a little outside the column, so its text
+   still lines up with the other days', and two in a row have white between them. */
+.rp-noted { margin: 0 -1.5mm var(--rp-day-gap); padding: var(--rp-day-gap) 1.5mm; border-radius: 1mm; background: var(--rp-shade); }
+.rp-note { padding-bottom: 0.5mm; font-size: var(--rp-small); line-height: var(--rp-note); color: var(--rp-muted); overflow-wrap: anywhere; }
+/* --rp-margin in two parts, 14mm outside the printed page and 2mm inside it: what reaches a little outside a column,
+   as the grey does, is cut where the page's own margin starts */
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  body { background: #fff; }
+  .toolbar, .rp-bar, .app > :not(.report) { display: none !important; }
+  .page, .app, .app.narrow { display: block; width: auto; max-width: none; height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible; background: #fff; }
+  .report { position: static; overflow: visible; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .rp-page { width: auto; height: auto; margin: 0; padding: 2mm 2mm 0; }
+  .rp-page + .rp-page { break-before: page; }
+}
 .entries .dur { text-align: right; }
+.entries .dur.short { color: var(--f-remove); }   /* SHORT_MINS or less: likely a slip, to check */
 .entries .more { justify-self: start; font: inherit; font-size: var(--size-small); color: var(--f-fg); background: none; border: 1px solid var(--f-line); border-radius: var(--r-small); padding: var(--pad-small); cursor: pointer; }
 
 button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-offset: 2px; }
@@ -999,6 +1070,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     <button type="button" id="simNewer">Newer record</button>
     <button type="button" id="simLate">Running since yesterday</button>
     <label for="simImport">Import file <select id="simImport"><option value="calm">Only new here</option><option value="warn" selected>Both sides changed</option><option value="bad">Not a record</option><option value="newer">Newer version</option></select></label>
+    <label for="simShort"><input type="checkbox" id="simShort"> Short entries</label>
     <label for="simExport"><input type="checkbox" id="simExport"> Export fails</label>
     <label for="simReduce"><input type="checkbox" id="simReduce"> System: reduced motion</label>
   </div>
@@ -1070,7 +1142,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
           <div class="tabpanel" data-panel="rapport" hidden>
             <div class="rep-make">
               <div class="pg-row"><span class="lv-label">Månad</span><div class="rep-month" id="repMonth"></div></div>
-              <label class="pg-check"><input type="checkbox" id="repDays"> Inkludera dagar</label>
               <button class="small main" id="repMake" type="button">Skapa rapport</button>
             </div>
             <div id="repName"></div>
@@ -1176,6 +1247,18 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
         <ol id="entryList"></ol>
         <button class="more" id="moreBtn" type="button">Visa alla</button>
       </div>
+    </div>
+
+    <div class="report" id="report" hidden>
+      <div class="rp-bar">
+        <span>Sketch controls</span>
+        <label>Month <select id="rpKind"><option value="plain">Ordinary</option><option value="full">Every day listed</option><option value="minus">Minus balance</option><option value="zero">Balance at 0</option><option value="over">Over the tidsram</option><option value="none">No other work</option></select></label>
+        <label>Reasons <select id="rpNotes"><option value="none">None</option><option value="few" selected>A few</option><option value="many">Many, long</option></select></label>
+        <label><input type="checkbox" id="rpGrey"> Black and white</label>
+        <button type="button" id="rpPrint">Print</button>
+        <button type="button" id="rpClose">Close</button>
+      </div>
+      <div id="rpPages"></div>
     </div>
 
     <div class="allpop" id="allPop" hidden>
@@ -1427,6 +1510,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   function hmPlain(mins) { mins = Math.max(0, Math.round(mins)); return Math.floor(mins / 60) + ":" + String(mins % 60).padStart(2, "0"); }
   function clock(d) { return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
   function dur(e) { return Math.round((e.end - e.start) / 60000) - e.brk; }
+  var SHORT_MINS = 5;   // a stopped entry this short or shorter has its length in red in both lists
   function prof(id) { for (var i = 0; i < profiles.length; i++) if (profiles[i].id === id) return profiles[i]; return profiles[0]; }
 
   // ---- Colours: each profile carries a base and a neon; the figures follow the profiles ----
@@ -1495,10 +1579,18 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     (function frame(now) { var k = D ? Math.min(1, (now - t0) / D) : 1; shown.scale = from + (next - from) * (1 - Math.pow(1 - k, 3)); drawBar(); if (k < 1) requestAnimationFrame(frame); })(performance.now());
   }
   function drawBar() {
-    var svg = $("balSvg"), c = resolved("bar"), S = shown.scale || scale; clear(svg);
+    var c = resolved("bar"), v = shown.balance;
+    paintBar($("balSvg"), { v: v, S: shown.scale || scale, end: scale, c: c });
+    var n = $("balNum"); n.textContent = hm(v);
+    n.style.color = Math.round(v) === 0 ? "var(--f-fg)" : v > 0 ? c.over : c.base;   // the number follows the bar
+  }
+  // The flex bar alone, for the dashboard and the report. fig: v the balance, S the scale drawn, end the scale named at
+  // its ends, c its colours, and for the report text, its labels' size.
+  function paintBar(svg, fig) {
+    var c = fig.c, S = fig.S, v = fig.v, size = fig.text || 9; clear(svg);
     // The bar is centred on the 0 line (y 2 to 36), its thickness a share of the wheel's band.
     var share = parseFloat(getComputedStyle(app).getPropertyValue("--bar-share")) || 0.5;
-    var half = 180, h = WHEEL.w * share, y = 19 - h / 2, v = shown.balance, a = Math.abs(v);
+    var half = 180, h = WHEEL.w * share, y = 19 - h / 2, a = Math.abs(v);
     var w = Math.min(a, S) / S * half;
     if (Math.round(v) === 0) svg.appendChild(el("rect", { class: "zero", x: 192, y: y, width: 16, height: h, rx: Math.min(8, h / 2), fill: c.dim }));
     else {
@@ -1516,26 +1608,35 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       for (var k = 1; k <= 10; k++) {
         svg.appendChild(el("line", { x1: 200 + sd * half * k / 10, x2: 200 + sd * half * k / 10, y1: k === 10 ? 30 : 32, y2: 36, style: "stroke: " + (k === 10 ? side : "var(--f-ink)"), "stroke-width": 1 }));
       }
-      var lab = el("text", { x: 200 + sd * half, y: 47, "text-anchor": "middle", "font-family": "JetBrains Mono, monospace", "font-size": 9, style: "fill: " + side });
-      lab.textContent = (sd < 0 ? "−" : "+") + Math.round(scale / 60) + "h"; svg.appendChild(lab);
+      var lab = el("text", { x: 200 + sd * half, y: 38 + size, "text-anchor": "middle", "font-family": "JetBrains Mono, monospace", "font-size": size, style: "fill: " + side });
+      lab.textContent = (sd < 0 ? "−" : "+") + Math.round(fig.end / 60) + "h"; svg.appendChild(lab);
     });
-    var n = $("balNum"); n.textContent = hm(v);
-    n.style.color = Math.round(v) === 0 ? "var(--f-fg)" : v > 0 ? c.over : c.base;   // the number follows the bar
   }
   function drawWheel() {
     CEILING = monthCeiling();
-    var svg = $("wheelSvg"), c = resolved("wheel"), r = WHEEL.r, w = WHEEL.w, circ = 2 * Math.PI * r; clear(svg);
-    var u = Math.min(shown.used, CEILING) / CEILING, o = Math.min(Math.max(shown.used - CEILING, 0), CEILING) / CEILING;
+    var who = prof(pick && !pick.el.hidden && pick.owner ? pick.owner : onScreen), c = resolved("wheel"), bg = panelBg();
+    var top = Math.min(shown.used, 2 * CEILING);
+    paintWheel($("wheelSvg"), {
+      used: shown.used, ceiling: CEILING, c: c, fadedBase: faded(c.base, bg), fadedOver: faded(c.over, bg),
+      runs: who.balance ? [{ from: 0, to: top, lit: true }] : wheelRuns(who.id, top),
+      back: peekAmt, number: shown.used > CEILING && !peekTo ? c.over : c.base, of: true
+    });
+    $("trendNum").textContent = hm(ceilingTrend());
+    $("payNum").textContent = "≈ " + Math.round(shown.pay * (payTax.before ? 1 : 1 - payTax.pct / 100)).toLocaleString("sv-SE") + " €";
+  }
+  // The ceiling wheel alone, for the dashboard and the report. fig: used and ceiling, c its colours and the faded ones,
+  // runs the hours in the order worked, back how far the over lap is wound back (0 to 1), number the number's colour,
+  // of, whether "AV 42:00 H" stands under it, and for the report edge, its white lines' width.
+  function paintWheel(svg, fig) {
+    var CEILING = fig.ceiling, c = fig.c, runs = fig.runs, fadedBase = fig.fadedBase, fadedOver = fig.fadedOver;
+    var r = WHEEL.r, w = WHEEL.w, circ = 2 * Math.PI * r; clear(svg);
     var g = el("g", { transform: "rotate(-90 100 100)" });
     // The ring is a timeline: every piece stays where it was worked. The wheel's profile's pieces are lit, the
     // others' faded; past the ceiling the same order goes on in the over lap. The balance profile's grey wheel is
     // not sliced.
-    var who = prof(pick && !pick.el.hidden && pick.owner ? pick.owner : onScreen), bg = panelBg();
-    var top = Math.min(shown.used, 2 * CEILING), lapEnd = Math.min(top, CEILING), overEnd = Math.max(top - CEILING, 0);
-    var runs = who.balance ? [{ from: 0, to: top, lit: true }] : wheelRuns(who.id, top);
-    var fadedBase = faded(c.base, bg), fadedOver = faded(c.over, bg);
+    var top = Math.min(fig.used, 2 * CEILING), lapEnd = Math.min(top, CEILING), overEnd = Math.max(top - CEILING, 0);
     // While the pointer is on the wheel the over lap winds back to 12 o'clock, showing the first lap whole.
-    overEnd *= 1 - peekAmt;
+    overEnd *= 1 - fig.back;
     // What shows at each place round the ring, as pieces that do not overlap: the over lap, then what is left of the
     // first lap, then the unused part. Nothing lies under another colour, so no colour shows along another's rim.
     var segs = [];
@@ -1554,13 +1655,17 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       g.appendChild(el("circle", { cx: 100, cy: 100, r: r, fill: "none", stroke: n.colour, "stroke-width": w, "stroke-dasharray": ((n.to - from) / CEILING * circ) + " " + circ, "stroke-dashoffset": -from / CEILING * circ }));
     });
     svg.appendChild(g);
+    // The report's white lines: where the hours over start, at 12 o'clock, and where they end (there too after a lap)
+    if (fig.edge && overEnd > 0) [0, overEnd / CEILING].forEach(function (at) {
+      var turn = at * 2 * Math.PI, x = Math.sin(turn), y = -Math.cos(turn);
+      svg.appendChild(el("line", { "class": "edge", x1: 100 + (r - w / 2) * x, y1: 100 + (r - w / 2) * y, x2: 100 + (r + w / 2) * x, y2: 100 + (r + w / 2) * y, stroke: "#fff", "stroke-width": fig.edge }));
+    });
     for (var i = 0; i < 40; i++) { var a = i / 40 * 2 * Math.PI, r1 = 52, r2 = i % 10 === 0 ? 46 : 49; svg.appendChild(el("line", { x1: 100 + r1 * Math.sin(a), y1: 100 - r1 * Math.cos(a), x2: 100 + r2 * Math.sin(a), y2: 100 - r2 * Math.cos(a), style: "stroke: var(--f-tick)", "stroke-width": 1 })); }
-    var t = el("text", { x: 100, y: 106, "text-anchor": "middle", style: "font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--size-wheel)", fill: shown.used > CEILING && !peekTo ? c.over : c.base, class: "wheel-num" });
-    t.textContent = hmPlain(shown.used); svg.appendChild(t);
+    var t = el("text", { x: 100, y: fig.of ? 106 : 112, "text-anchor": "middle", style: "font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--size-wheel)", fill: fig.number, class: "wheel-num" });
+    t.textContent = hmPlain(fig.used); svg.appendChild(t);
+    if (!fig.of) return;
     var s = el("text", { x: 100, y: 126, "text-anchor": "middle", "font-family": "JetBrains Mono, monospace", "font-size": 10, style: "fill: var(--f-ink)", "letter-spacing": "1.5" });
     s.textContent = "AV " + hmPlain(CEILING) + " H"; svg.appendChild(s);
-    $("trendNum").textContent = hm(ceilingTrend());
-    $("payNum").textContent = "≈ " + Math.round(shown.pay * (payTax.before ? 1 : 1 - payTax.pct / 100)).toLocaleString("sv-SE") + " €";
   }
   // A colour faded: the same hue, with less strength and its lightness a little toward the background's.
   function faded(hex, bgRgb) {
@@ -1649,6 +1754,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       if (e.how === "edited" || e.how === "hand") { var te = document.createElement("span"); te.className = "tag"; te.textContent = "e"; tags.appendChild(te); }
       li.appendChild(tags);
       var d = document.createElement("span"); d.className = "dur"; d.textContent = e.isRunning ? "--:--" : hmPlain(dur(e)); li.appendChild(d);
+      if (!e.isRunning && dur(e) <= SHORT_MINS) d.classList.add("short");
       // A row opens the edit popup: alone from "Senaste", on top of the list from "Alla poster".
       li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-label", "Öppna posten " + cells[0] + " " + cells[1]);
       li.addEventListener("click", function () { openEntry(e); });
@@ -2061,7 +2167,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       if (+x.end <= s0 && (!prev || +x.end > +prev.end)) prev = x;
       if (+x.start >= e0 && (!next || +x.start < +next.start)) next = x;
     });
-    var w0 = (e0 - s0) / EDIT_FILL;
+    var w0 = Math.max(e0 - s0, MIN) / EDIT_FILL;   // an entry of no length is fitted as one of a minute
     ed = { e: e, live: live, s: s0, en: e0, o1: s0, o2: e0, profile: e.profile, mode: "shorten", prev: prev, next: next,
            view: { a: (s0 + e0) / 2 - w0 / 2, b: (s0 + e0) / 2 + w0 / 2 }, pill: null, joinsL: [], joinsR: [], reason: null, other: "", del: false, brk: null, split: null, brkEditing: false, mid: null, refused: false };
     ed.running = !!e.isRunning; ed.now = now;
@@ -2162,7 +2268,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   }
   // The view fitted to it, centred, filling EDIT_FILL of the line
   function fittedView() {
-    var sp = edSpan(), w = (sp.b - sp.a) / EDIT_FILL, c = (sp.a + sp.b) / 2;
+    var sp = edSpan(), w = Math.max(sp.b - sp.a, MIN) / EDIT_FILL, c = (sp.a + sp.b) / 2;
     return { a: c - w / 2, b: c + w / 2 };
   }
   // After a drag or a step: the view refits, eased over --speed-ui (at once in Stilla), so the line always looks the same
@@ -3025,11 +3131,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   // the popup comes back to the menu.
   document.addEventListener("pointerdown", function (e) {
     if (e.target === $("moreBtn") || $("allPop").contains(e.target) || $("edPop").contains(e.target)) return;
+    if ($("report").contains(e.target)) return;   // the print dialog, in the app
     if ($("menu").classList.contains("open") && !onboarding && !$("menu").contains(e.target)) setMenu(false);
   });
   // Esc closes an open "Ändra" or the "Visa alla" popup first, wherever the focus is, and only the next Esc the menu.
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape" || onboarding) return;
+    if (!$("report").hidden) { closeReport(); return; }
     if (!$("impScrim").hidden) { closeImport(); return; }
     if (openEdit) { e.preventDefault(); openEdit.escape(); return; }
     if (!$("edPop").hidden) { closeEdit(); markPicked(null); return; }
@@ -3706,7 +3814,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   }
   // ---- Rapport ("The report is made in the Rapport tab") ----
   // The month, from the record's first to this one, opening on the last whole month, or on this one when the record
-  // began in it. The month and "Inkludera dagar" are one report's choices: nothing keeps them past the menu closing.
+  // began in it. The month is one report's choice: nothing keeps it past the menu closing.
   var repMonth = null;
   function renderRepMonth(arrow) {
     var last = monthStart(new Date()), first = monthStart(dayDate(settings.split[0].from));
@@ -3723,7 +3831,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     to.focus();
   }
   function renderReport() {
-    repMonth = null; renderRepMonth(); $("repDays").checked = false;
+    repMonth = null; renderRepMonth();
     // The owner's name, as a profile's: no date and no history, but no other name to clash with.
     clear($("repName")); $("repName").appendChild(lockedValue({
       label: "Namn", undated: true, cap: true, hist: function () { return ownerName ? [{ v: ownerName }] : []; },
@@ -3732,8 +3840,226 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       save: function (v) { ownerName = v; }
     }));
   }
-  // Sketch only: the report is not drawn yet, so nothing is printed.
-  $("repMake").addEventListener("click", function () { toast("Öppnar utskriftsdialogen (skiss)"); });
+  // ---- The report ("A report covers one month") ----
+  // On paper a colour keeps its hue and is darkened only until it stands out from white by `contrast` (WCAG), so one
+  // rule fits every profile's colours; one that already does is left alone. The wheel always wears the first of the
+  // other profiles, archived or not, so the same month looks the same each time it is made. In black and white its two
+  // colours can be equally dark, so white lines mark both ends of the hours over.
+  var REPORT = {
+    contrast: 4.5,          // the least a colour stands out from white: what small text needs, since the bar's labels wear it
+    grey: "#8b949f",        // the empty wheel's, with no other profile to take its colours from
+    edge: 2.5,              // the white lines at the ends of the hours over, in the wheel's own units (200 across)
+    label: 13,              // the bar's "+10h", in its own units (400 across)
+    spare: 2,               // mm left free at the foot of a full list's page, so a print never spills onto another
+    small: 5                // a day that moved the balance by less than this many minutes goes into "Små avvikelser"
+  };
+  function onPaper(hex) {
+    var c = labToLch(rgbToOklab(hexToRgb(hex)));
+    while (1.05 / (luminance(hex) + 0.05) < REPORT.contrast && c[0] > 0.1) { c[0] -= 0.01; hex = rgbToHex(lchToRgb(c)); }
+    return hex;
+  }
+  function paperPair(base, over) {
+    base = onPaper(base);
+    return { base: base, over: onPaper(over), dim: derive(base, [1, 1, 1]).dim };
+  }
+  // Sketch only: a month's days and hours, made up by kind; every sum on the page is counted from them.
+  var LONG = "Stannade kvar och monterade barngrind hos Bantis, och hjälpte sedan till att flytta bänkarna i gymnastiksalen inför vårfesten";
+  var NOTES = {
+    none: { own: {}, work: {} },
+    few: {
+      own: { 2: ["ändrad: Glömde stämpla ut"], 5: ["ändrad: Glömd paus"], 8: ["Stannade kvar och monterade barngrind hos Bantis"], 14: ["tillagd: Glömd post", "Väntade på hantverkaren"] },
+      work: { 2: ["ändrad: Fel profil"], 5: ["tillagd: Glömd post"], 9: ["Mötet drog ut på tiden"] }
+    }
+  };
+  function notesOf(account, i) {
+    if ($("rpNotes").value === "many") return [["ändrad: " + LONG, LONG], [LONG], ["tillagd: Glömd post", "ändrad: Delad av Utveckling", LONG]][i % 3];
+    return NOTES[$("rpNotes").value][account][i] || [];
+  }
+  // "Rättad" is worn by what was changed or written by hand, never by what only carries a reason.
+  function corrected(notes) { return notes.some(function (n) { return /^(ändrad|tillagd): /.test(n); }); }
+  // Sketch only: a profile's hours shared out over some days, which come to exactly its total.
+  function shareOut(total, dates) {
+    var base = Math.floor(total / dates.length), left = total;
+    return dates.map(function (d, i) {
+      var mins = i === dates.length - 1 ? left : base + Math.round([0, 1, -1, 0.5, -0.5][i % 5] * base / 4);
+      left -= mins; return { d: d, mins: mins };
+    });
+  }
+  function reportMonth(kind, month) {
+    var y = month.getFullYear(), m = month.getMonth(), today = new Date(), running = +month === +monthStart(today);
+    var last = running ? today.getDate() : new Date(y, m + 1, 0).getDate(), expected = Math.round(now(settings.split) / WEEKDAYS);
+    var PLAIN = [2, 47, -3, 0, 4, -35, 1, 90, -4, 12, "flex", 3, -18, 65, 2, 0, 22, -2, 130, 4, 31, -8, 3], days = [], k = 0;
+    for (var d = 1; d <= last; d++) {
+      var off = new Date(y, m, d).getDay() % 6 === 0, change;
+      if (kind === "full") change = off ? 45 + d : (d % 2 ? 10 + d : -5 - d);
+      else if (off) continue;
+      else change = PLAIN[k++ % PLAIN.length];
+      if (kind === "minus" && change !== "flex") change = -change;
+      if (change === "flex") days.push({ d: d, flex: true, change: -expected, worked: 0 });
+      else days.push({ d: d, change: change, worked: change + (off ? 0 : expected), notes: notesOf("own", kind === "full" ? d : k) });
+    }
+    var ceiling = ceilingOf(y, m, settings), used = kind === "none" ? 0 : kind === "over" ? ceiling + 210 : Math.round(ceiling * 0.86 * last / new Date(y, m + 1, 0).getDate());
+    var change = days.reduce(function (sum, x) { return sum + x.change; }, 0), first = Math.round(used * 0.42);
+    var work = used ? [{ name: "Organisationsutveckling", mins: first }, { name: "Dev", mins: used - first }] : [], workDays = {}, nth = 0;
+    var dates = [];
+    for (var w = 1; w <= last; w++) if (new Date(y, m, w).getDay() % 6 !== 0) dates.push(w);
+    if (!dates.length) dates.push(1);
+    work.forEach(function (x, i) {
+      var some = dates.filter(function (_, j) { return i ? j % 2 === 0 : j % 3 === 0; });
+      shareOut(x.mins, some).forEach(function (part) {
+        (workDays[part.d] = workDays[part.d] || []).push({ name: x.name, mins: part.mins });
+      });
+    });
+    Object.keys(workDays).forEach(function (d) { workDays[d].forEach(function (x) { x.notes = notesOf("work", ++nth); }); });
+    return {
+      days: days, change: change, before: kind === "zero" ? -change : kind === "minus" ? -90 : 240,
+      worked: days.reduce(function (sum, x) { return sum + x.worked; }, 0), ceiling: ceiling, used: used,
+      work: work,
+      workDays: workDays,
+      through: running ? last : 0
+    };
+  }
+  function drawReport() {
+    var month = repMonth, r = reportMonth($("rpKind").value, month), name = MONTH_FULL[month.getMonth()], after = r.before + r.change;
+    var pages = $("rpPages"); clear(pages);
+    function add(to, tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; to.appendChild(e); return e; }
+    function row(to, label, value, cls) { var e = add(to, "div", "rp-row" + (cls ? " " + cls : "")); add(e, "span", "rp-name", label); add(e, "span", "", value); return e; }
+    // A page: the month, the owner's name and the two columns, the same on every page; the full lists' say what they
+    // are after the month
+    function addPage(sub) {
+      var page = add(pages, "div", "rp-page"), top = add(page, "div", "rp-top");
+      var title = add(top, "h1", "", name.charAt(0).toUpperCase() + name.slice(1) + " " + month.getFullYear());
+      if (r.through) add(title, "span", "rp-kind", "till och med " + r.through + " " + name);
+      if (sub) add(title, "span", "rp-sub", sub);
+      if (ownerName) add(top, "span", "", ownerName);
+      var cols = add(page, "div", "rp-cols");
+      return { el: page, cols: [add(cols, "section", "rp-col"), add(cols, "section", "rp-col")] };
+    }
+    function heading(col, text, kind) { add(add(col, "h2", "", text), "span", "rp-kind", kind); }
+    var first = addPage(), left = first.cols[0], right = first.cols[1];
+
+    // The balance profile: its bar and balance, its figures, and the days that moved the balance, which end in its change
+    var bal = balanceProfile(), bc = paperPair(bal.colour, neonColour(bal.hue));
+    heading(left, bal.name, "Månadslön");
+    var fig = add(left, "div", "rp-figure"), num = add(fig, "div", "rp-num", hm(after));
+    num.style.color = after === 0 ? "var(--rp-ink)" : after > 0 ? bc.over : bc.base;
+    var bar = el("svg", { viewBox: "0 0 400 56", "class": "rp-flex" }); fig.appendChild(bar);
+    var S = STEPS.filter(function (x) { return Math.abs(after) <= 0.9 * x; })[0] || STEPS[STEPS.length - 1];
+    paintBar(bar, { v: after, S: S, end: S, c: bc, text: REPORT.label });
+    bar.querySelectorAll(".zero").forEach(function (z) { z.style.animation = "none"; });
+    row(left, "Arbetad tid", hmPlain(r.worked));
+    row(left, "Ingående flexsaldo", hm(r.before));
+    row(left, "Förändring i " + name, hm(r.change));
+    row(left, "Utgående flexsaldo", hm(after));
+    add(left, "h3", "", "Dagar som ändrade flexsaldot");
+    var small = 0;
+    r.days.forEach(function (x) {
+      if (!x.flex && Math.abs(x.change) < REPORT.small) { small += x.change; return; }
+      var line = add(left, "div", "rp-row rp-day");
+      add(line, "span", "rp-date", x.d + " " + MONTHS[month.getMonth()]);
+      if (x.flex) add(line, "span", "", "Flexledig");
+      if (!x.flex && corrected(x.notes)) add(line, "span", "rp-tag", "rättad");
+      add(line, "span", "", hm(x.change));
+    });
+    if (small) row(left, "Små avvikelser under månaden", hm(small));
+    row(left, "Förändring i " + name, hm(r.change), "rp-total");
+
+    // The other profiles: the wheel, its figures in as many rows, and each profile's hours, which end in the wheel's
+    heading(right, "Särskilda uppdrag", "Timlön");
+    var lead = profiles.filter(function (q) { return !q.balance; })[0], over = r.used > r.ceiling;
+    var wc = lead ? paperPair(lead.colour, neonColour(lead.hue)) : paperPair(REPORT.grey, REPORT.grey);
+    var ring = el("svg", { viewBox: "10 10 180 180", "class": "rp-wheel" }); add(right, "div", "rp-figure").appendChild(ring);
+    paintWheel(ring, {
+      used: r.used, ceiling: r.ceiling, c: wc, fadedBase: wc.base, fadedOver: wc.over, back: 0, of: false, edge: REPORT.edge,
+      runs: [{ from: 0, to: Math.min(r.used, 2 * r.ceiling), lit: true }], number: over ? wc.over : wc.base
+    });
+    // Sketch only: +7:30 from the months before, when the count starts before this month
+    var end = isoDay(new Date(month.getFullYear(), month.getMonth() + 1, 0)), since = "";
+    settings.fullTime.concat(settings.split).forEach(function (e) { if (e.from <= end && e.from > since) since = e.from; });
+    var start = monthStart(dayDate(since)), diff = r.used - r.ceiling;
+    row(right, "Arbetad tid", hmPlain(r.used));
+    // Over or under in words, with no sign to read; exactly on the line is under, by 0:00. The start always has its
+    // year, since the total runs on over the new year until full time or the split changes.
+    var total = diff + (start < month ? 450 : 0);
+    row(right, "Tidsram", hmPlain(r.ceiling));
+    row(right, (diff > 0 ? "Över" : "Under") + " tidsramen i " + name, hmPlain(Math.abs(diff)));
+    row(right, "Totalt " + (total > 0 ? "över" : "under") + " sedan 1 " + MONTH_FULL[start.getMonth()] + " " + start.getFullYear(), hmPlain(Math.abs(total)));
+    add(right, "h3", "", "Arbetad tid per uppdrag");
+    r.work.forEach(function (x) {
+      row(right, x.name, hmPlain(x.mins));
+    });
+    row(right, "Totalt", hmPlain(r.used), "rp-total");
+
+    // ---- The full lists ("The report's full lists keep each account apart") ----
+    // Both start on the page after the overview, in its columns, and each goes on down its own column of the next pages,
+    // its headings again at the top. A day is never split from what is under it.
+    var lists = [];
+    function block(day) { var b = document.createElement("div"); b.className = "rp-block"; if (day) b.dataset.day = day; return b; }
+    function values(line, texts) { texts.forEach(function (t, i) { add(line, "span", "rp-value" + (i ? "" : " rp-first"), t); }); }
+    function notes(to, x, cls) {
+      if (!x.notes.length) return;
+      var all = add(to, "div", "rp-notes" + cls);
+      x.notes.forEach(function (n) { add(all, "div", "rp-note", n); });
+    }
+    function dateText(d) { return d + " " + MONTHS[month.getMonth()]; }
+    function flow(at, start, days, totals) {
+      // The last day and the totals move as one, so totals never stand alone on a page
+      var end = document.createElement("div");
+      end.append.apply(end, days.slice(-1).concat(totals));
+      var n = 0, col = open(), fresh = true;
+      days.slice(0, -1).concat(end).forEach(function (b) {
+        col.appendChild(b);
+        if (!fresh && b.getBoundingClientRect().bottom > foot(lists[n])) { n++; col = open(); col.appendChild(b); }
+        fresh = false;
+      });
+      function open() { if (!lists[n]) lists[n] = addPage("Detaljerad sammanställning"); start(lists[n].cols[at]); return lists[n].cols[at]; }
+    }
+    function foot(page) {
+      var box = page.el.getBoundingClientRect();
+      return box.bottom - parseFloat(getComputedStyle(page.el).paddingBottom) - REPORT.spare * box.width / 210;
+    }
+    function heads(col, texts) { var h = add(col, "div", "rp-row rp-full rp-heads"); add(h, "span", "", "Datum"); values(h, texts); }
+
+    var own = r.days.map(function (x) {
+      var b = block(x.d), line = add(b, "div", "rp-row rp-full");
+      add(line, "span", "rp-date", dateText(x.d));
+      if (x.flex) add(line, "span", "", "Flexledig");
+      else if (corrected(x.notes)) add(line, "span", "rp-tag", "rättad");
+      values(line, [x.flex ? "–" : hmPlain(x.worked), hm(x.change)]);
+      if (!x.flex) notes(b, x, "");
+      b.classList.toggle("rp-noted", !!b.querySelector(".rp-notes"));
+      return b;
+    });
+    var ownTotal = block(), sum = add(ownTotal, "div", "rp-row rp-full rp-total");
+    add(sum, "span", "", "Totalt"); values(sum, [hmPlain(r.worked), hm(r.change)]);
+    flow(0, function (col) { heading(col, bal.name, "Månadslön"); heads(col, ["Arbetad tid", "Förändring"]); }, own, ownTotal);
+
+    var other = Object.keys(r.workDays).map(Number).sort(function (a, b) { return a - b; }).map(function (d) {
+      var b = block(d);
+      add(add(b, "div", "rp-row"), "span", "rp-date", dateText(d));
+      r.workDays[d].forEach(function (x) {
+        var line = add(b, "div", "rp-row rp-full rp-work");
+        add(line, "span", "rp-name", x.name);
+        if (corrected(x.notes)) add(line, "span", "rp-tag", "rättad");
+        values(line, [hmPlain(x.mins)]);
+        notes(b, x, " rp-of-work");
+      });
+      b.classList.toggle("rp-noted", !!b.querySelector(".rp-notes"));
+      return b;
+    });
+    var otherTotal = block();
+    r.work.forEach(function (x, i) { row(otherTotal, x.name, hmPlain(x.mins), i ? "" : "rp-sum"); });
+    row(otherTotal, "Totalt", hmPlain(r.used), "rp-total");
+    flow(1, function (col) { heading(col, "Särskilda uppdrag", "Timlön"); heads(col, ["Arbetad tid"]); }, other, otherTotal);
+  }
+  function closeReport() { $("report").hidden = true; $("repMake").focus(); }
+  // In the app the print dialog opens at once; the sketch shows the page first, and "Print" opens the dialog.
+  $("repMake").addEventListener("click", function () { $("report").hidden = false; drawReport(); $("report").scrollTop = 0; $("rpClose").focus(); });   // shown first: the lists' pages are filled by measuring
+  $("rpKind").addEventListener("change", drawReport);
+  $("rpNotes").addEventListener("change", drawReport);
+  $("rpGrey").addEventListener("change", function () { $("report").classList.toggle("grey", this.checked); });
+  $("rpPrint").addEventListener("click", function () { window.print(); });
+  $("rpClose").addEventListener("click", closeReport);
 
   function renderMenu() { renderPayGlobal(); renderProfiles(); renderSettings(); calMonth = null; calUnlocked = false; renderCal(); renderReport(); }
   // Theme: "system" follows the computer; the dark tokens live in one block, .app.dark.
@@ -3780,6 +4106,16 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     $("lateScrim").hidden = true; stopRunning(); offerUndo("stopp " + at, snap); drawControls();
   });
   $("lateGo").addEventListener("click", function () { $("lateScrim").hidden = true; });
+  // Sketch only: three short entries, 0:00, 0:05 and 0:06, in the lists alone; the figures do not count them.
+  $("simShort").addEventListener("change", function () {
+    entries = entries.filter(function (e) { return !e.sketchShort; });
+    if (this.checked) {
+      var three = [mk(1, 16, 10, 16, 16, "v"), mk(1, 16, 0, 16, 5, "u"), mk(1, 15, 50, 15, 50, "v")];
+      three.forEach(function (e) { e.sketchShort = true; });
+      entries = entries.concat(three).sort(function (a, b) { return b.start - a.start; });
+    }
+    drawEntries(false);
+  });
   // Sketch only: as if the app were opened this morning with janitor work running since 21:30 yesterday.
   $("simLate").addEventListener("click", function () {
     if (onboarding || app.classList.contains("locked")) return;

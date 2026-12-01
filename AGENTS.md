@@ -182,9 +182,11 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
   prototype or in the app, the code holds the values meanwhile and the conversation the reasons, so no decision edits or
   commits between tweaks. Write the batch when the owner settles it ("that feels good", "keep it"), before switching
   topic, at a break, or when the conversation is getting long.
-- **A chime when code is done.** After any task that changes code or the prototype, and whenever vibe or pop-in work
-  stops for a question, play `paplay /usr/share/sounds/freedesktop/stereo/complete.oga`, so the owner hears it away from
-  the screen. Docs alone play none.
+- **One chime when written work is done.** In every mode, when the turn wrote docs, code or the prototype, play
+  `paplay /usr/share/sounds/freedesktop/stereo/complete.oga` once, as the last thing before the reply, when all the
+  work, checks and commits are done. A turn that wrote none of them, such as an answer or a question, plays none. It is
+  a call of its own, never chained to another command or sent beside one: first read the output of everything else, look
+  at what was written, and fix what is missing. Only when nothing is left but the reply does it play.
 - **Mention what is surprising; do not fix it unasked.**
 - **A fix says the rule it restores.** Before writing a fix, state in one sentence, in the app's terms, what should be
   true ("the edit fades only while the pointer rests on the list"), and check that the code would read as that sentence.
@@ -192,6 +194,10 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
   same kind, and fix the rule there too, or write it once where they all share it. If the fix needs an "except when…",
   or it is the second fix for the same problem, stop: undo the last attempt, ask what the behaviour is for, and look for
   a sentence with no exceptions. The owner's words describe what he saw, not the fix.
+- **Think from the user's side.** Before proposing something, go through it as each person it affects, second-hand users
+  too, such as someone who only reads what it produces. They know only what they can see, not the docs or how it was
+  built. Say briefly in the proposal what they would understand and do. If it does not make sense to them, rethink it;
+  don't patch it with more rules or pass the problem to the owner as a question.
 - **Build with what is already there.** Before building a part, look for how the app already does the same kind of
   thing, and for the platform's own element for it (a `<dialog>` for a popup), and use that.
 - **Docstrings say what a thing is and does,** and read correctly when the work is finished: no "for now", no "until

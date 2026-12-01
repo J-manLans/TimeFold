@@ -44,7 +44,7 @@ shows what runs, but opening on the running profile is what the owner expects.
 
 **Revisit if:** opening on the running profile surprises more often than it helps.
 
-## The last click can be undone for a few seconds (2026-11-15)
+## The last click can be undone for a few seconds (2026-12-01)
 
 **Decision:** a round undo button sits beside "Lägg till paus", the two centred together under the button block, drawn
 like the profile button's disc in its dent with a turning-back arrow. It is faded out when there is nothing to undo, and
@@ -55,9 +55,10 @@ fading evenly to nothing over that time; hovered, the pointer-following label sa
 15:40"). Pressing it reverses exactly that click: an undone start removes the entry it created; an undone stop lets the
 entry run on as if never stopped; an undone break puts the entry's break back as it was; an undone switch ("Starta jobb"
 on one profile while another runs) reverses both halves, removing the new entry and letting the old one run on. Only the
-latest click can be undone, and only within its 15 seconds; opening an edit puts it out, whether the edit is saved or
-not, and it never undoes an edit. An undone click leaves no mark in the record ("Entries remember how they were made");
-after that, changes go through editing as usual.
+latest click can be undone, and only within its 15 seconds, counted from the exact moment of the click, not from the
+minute it is saved as ("A click is saved as the minute on the clock"); opening an edit puts it out, whether the edit is
+saved or not, and it never undoes an edit. An undone click leaves no mark in the record ("Entries remember how they were
+made"); after that, changes go through editing as usual.
 
 **Why:** one click makes a mis-click easy, and putting it right should be one click too, not a trip to the editor. A
 slip caught within seconds is not a correction of the record, so it leaves no trace; a later change is, and is marked.

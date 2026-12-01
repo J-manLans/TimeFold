@@ -11,7 +11,7 @@ and a day worked too.
 report.
 
 **Pay kind.** How a profile is paid: the profile with the balance a monthly salary (Månadslön), every other profile a
-rate per hour (Timlön). Shown after the profile's name on the report.
+rate per hour (Timlön). Shown after each account's heading in the report.
 
 **Peek.** Resting the pointer on something to see what it hides: on the ceiling wheel's band, which winds the over lap
 back so the first lap shows whole; on the "Visa alla" card behind the edit popup, which fades the edit so the list reads
@@ -72,6 +72,8 @@ before it.
 
 **Surface.** A part of the screen with its own colours that the shared looks sit on: the controls side, the dashboard,
 the menu, a popup. Each names its colours under the same five names.
+
+**Tidsram.** The report's word for the **Ceiling**, since the boss does not know the app's. Not used in the app.
 
 **Tip.** The small label that follows the pointer over a button, to its right, edged in a profile's colour: what the
 undo would undo, or what the start button would stop. With keyboard focus it shows under the button.

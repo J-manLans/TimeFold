@@ -3,7 +3,9 @@
 What sits where on the controls side and the dashboard. Each decision follows the template in `../../README.md`, and is
 cited by its title.
 
-## The main screen has a controls side and a dashboard (2026-11-14)
+## The main screen has a controls side and a dashboard (2026-12-01)
+
+**Built by:** Reports, for a short entry's red length.
 
 **Decision:** the main screen has two sides, the controls side on the left and the dashboard on the right, split by a
 thin line. The left side holds the controls and stays still: the start/stop button ("One start/stop button and a profile
@@ -50,10 +52,13 @@ top, each row its day, its times, its profile's letter in the profile's base col
 on a later day than it started reads on its first day, with a small "+1" after its end time ("21:30–07:00 ⁺¹"), "+2" two
 days later. A running entry shows its start alone ("11:00") and "--:--" for its length, the whole row in its profile's
 neon, the colour of what is happening now; it opens as any row ("A running entry is edited at its start"), and the
-recent list then holds it and the four newest stopped. The recent list always keeps five rows' room, so "Visa alla"
-never moves; with no entry yet, "Inga poster ännu" sits centred in that room and "Visa alla" is greyed out. The month
-lines and reasons stay in "Visa alla": the recent list and the rest of the main screen show none of it. An entry's row,
-as it arrives at a stop, lights in the wheel's base colour (grey while the balance profile is on screen) and fades.
+recent list then holds it and the four newest stopped. A stopped entry whose length, as its row shows it, after its
+break, is 5 minutes or less has that length in the removal red, in both lists and for every profile: it is likely a
+slip, to check and keep, edit or delete. The report shows none of this red. The recent list always keeps five rows'
+room, so "Visa alla" never moves; with no entry yet, "Inga poster ännu" sits centred in that room and "Visa alla" is
+greyed out. The month lines and reasons stay in "Visa alla": the recent list and the rest of the main screen show none
+of it. An entry's row, as it arrives at a stop, lights in the wheel's base colour (grey while the balance profile is on
+screen) and fades.
 
 **Why:** what the owner presses and what the owner reads each have their place. The menu growing out of its button makes
 the icon part of the menu rather than a separate thing over it, and closing where it opened keeps the pointer still.
@@ -67,10 +72,11 @@ dashboards use colour. In the light theme the slate blue has about half the cont
 controls side (9.7:1 against 17:1), so it does not glare, while its light text stays sharp on it (9.6:1); blue is also
 the complement of the default orange, so the figures stand out.
 
-**Rejected:** days grouped under headers with each day's net change: the flex bar carries the balance, the figure served
-only checking against the Excel, and one row everywhere reads simpler. The month on every row of "Visa alla": longer
-rows, and the two lists would no longer share one. Both days on a row across midnight ("tis–ons"): the end before the
-start already says it, and a small "+1" fits the time's column. The rows' letters in the colour of where the profile
+**Rejected:** a short entry's length in the neon: the neon means more than expected, or what is running, and changes
+with the profile. Days grouped under headers with each day's net change: the flex bar carries the balance, the figure
+served only checking against the Excel, and one row everywhere reads simpler. The month on every row of "Visa alla":
+longer rows, and the two lists would no longer share one. Both days on a row across midnight ("tis–ons"): the end before
+the start already says it, and a small "+1" fits the time's column. The rows' letters in the colour of where the profile
 stands: up to five neon letters under the flex bar that already shows the standing; the base colour finds each profile's
 rows without it. Today's entries only: empty every morning. A running entry kept out of both lists until it stops: a
 forgotten start, the commonest fix, is noticed while working, and stopping, fixing and starting again would split the
@@ -88,4 +94,9 @@ in the light theme: it glared against the white controls. A mid-grey panel: its 
 tried in the prototype, and the owner preferred the line. A retro terminal look (green on black, scan lines): the owner
 wants the direction, not the costume.
 
-**Revisit if:** the frosted blur is slow on WebKitGTK (then the panel is more opaque, without blur).
+**Revisit if:** the frosted blur is slow on WebKitGTK (then the panel is more opaque, without blur); or real jobs of 5
+minutes or less are common, so the red stops meaning anything.
+
+**Cases:**
+
+- Lengths of 0:00 and 0:05 are red, 0:06 is not; 30 minutes with a break of 25 is red; a running entry's "--:--" is not.

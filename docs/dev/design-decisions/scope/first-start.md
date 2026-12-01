@@ -27,8 +27,9 @@ under each prompt.
    base colour at 0 or below, the neon in plus. On Enter the dashboard's number and bar count to it, as at a stop.
 2. **"Ditt namn?"** The owner's name for the report ("The report is made in the Rapport tab"), with "Används för
    PDF-rapporter" close under the prompt, always there, in the label set and the muted colour, as every line that
-   explains ("Shared looks are written once"). It is typed as the profile's name is, in the colour the balance decided;
-   Enter moves on only when it is not empty. The dashboard does not change.
+   explains ("Shared looks are written once"). It is typed as the profile's name is, in the colour the balance decided,
+   but takes only what a person's name can hold; Enter moves on only when it is not empty. The dashboard does not
+   change.
 3. **"Profilnamn?"** The first profile's name, typed in the colour the balance decided; Enter moves on only when it is
    not empty.
 
