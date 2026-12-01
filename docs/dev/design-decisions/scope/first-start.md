@@ -3,7 +3,9 @@
 How the app starts with no record, through the onboarding or from a file, and with one it cannot read. Each decision
 follows the template in `../README.md`, and is cited by its title.
 
-## A first install starts fresh or imports (2026-11-14)
+## A first install starts fresh or imports (2026-12-01)
+
+**Built by:** Reports, for "Ditt namn?".
 
 **Decision:** an app with no data asks once how to start, in the menu's panel ("The main screen has a controls side and
 a dashboard") grown open over the controls side in a locked stage: no ×, and no click outside or Esc closes it. While
@@ -14,8 +16,8 @@ height and font, each as wide as its words: **"Starta nytt"**, and **"Importera"
 hover and keyboard focus.
 
 **Starta nytt** makes the first profile at once, the one with the balance (janitor work), in its default colours ("Each
-profile carries its colours"), and then asks two things, with no fields: a lone blinking caret, the browser's own, under
-each prompt.
+profile carries its colours"), and then asks three things, with no fields: a lone blinking caret, the browser's own,
+under each prompt.
 
 1. **"Nuvarande flextimmar?"** The balance as it stood at the end of the day before the first day in the app, typed in
    the dashboard's display font and read as in "Entering a length of time" (`45` is minutes, `12:30` hours and minutes),
@@ -23,25 +25,29 @@ each prompt.
    hours. Only digits, `:`, `+` and `-` are taken, in that shape, the minutes at most 59, and Enter moves on only for a
    whole length. How it is read shows just under it, sign included ("−12h 30min"). The number wears where it stands: the
    base colour at 0 or below, the neon in plus. On Enter the dashboard's number and bar count to it, as at a stop.
-2. **"Profilnamn?"** The first profile's name, typed in the colour the balance decided; Enter moves on only when it is
+2. **"Ditt namn?"** The owner's name for the report ("The report is made in the Rapport tab"), with "Används för
+   PDF-rapporter" close under the prompt, always there, in the size and muted colour of how the balance is read. It is
+   typed as the profile's name is, in the colour the balance decided; Enter moves on only when it is not empty. The
+   dashboard does not change.
+3. **"Profilnamn?"** The first profile's name, typed in the colour the balance decided; Enter moves on only when it is
    not empty.
 
 Esc goes back a step, the answer kept; back from the balance to the two buttons, the dashboard counts back to 0. After
-the name, the app comes into focus in steps, and the screen takes no input until the last: the panel's text fades away;
-the panel turns to frost, its blur switched on at once behind the still solid tint and only the tint fading, so the
-buttons emerge already blurred; the panel shrinks into the menu button, as the menu closes, and the buttons sharpen; the
-pointer light sweeps once across the button block, arcing down from above its middle on the left to below it on the
-right, small at its edges and largest at its middle, and shrinks to nothing; and as it leaves, the profile's letter
-fades in on the profile button, slower than the interface's other fades. Every time in it is a knob in the prototype.
-The balance is kept in the record as an opening figure dated the first day, apart from the entries: the handover carries
-it, the reports show it ("brought over: +12:30"), a correction can change it, and the balance counts from it. The fresh
-start asks nothing about the ceiling: hours of the other work already worked that month are written in as hand-written
-entries ("The other profiles share a ceiling"). From then on the app records every entry with its day. **Importera**
-reads a handover file instead, as in "Handover between machines", and asks nothing more: the file brings the profiles
-with their colours, the settings and the opening figures; the theme starts following the system. The owner switches to
-the app with Phase 1's release, on a day not yet worked: before the first click, the balance is read off the Excel file
-and typed in. The Excel file is kept as a backup until the app is finished; its history before the switch stays in it
-and is not brought in.
+the profile's name, the app comes into focus in steps, and the screen takes no input until the last: the panel's text
+fades away; the panel turns to frost, its blur switched on at once behind the still solid tint and only the tint fading,
+so the buttons emerge already blurred; the panel shrinks into the menu button, as the menu closes, and the buttons
+sharpen; the pointer light sweeps once across the button block, arcing down from above its middle on the left to below
+it on the right, small at its edges and largest at its middle, and shrinks to nothing; and as it leaves, the profile's
+letter fades in on the profile button, slower than the interface's other fades. Every time in it is a knob in the
+prototype. The balance is kept in the record as an opening figure dated the first day, apart from the entries: the
+handover carries it, the reports show it ("brought over: +12:30"), a correction can change it, and the balance counts
+from it. The fresh start asks nothing about the ceiling: hours of the other work already worked that month are written
+in as hand-written entries ("The other profiles share a ceiling"). From then on the app records every entry with its
+day. **Importera** reads a handover file instead, as in "Handover between machines", and asks nothing more: the file
+brings the profiles with their colours, the settings, the opening figures and the owner's name, if it has one; the theme
+starts following the system. The owner switches to the app with Phase 1's release, on a day not yet worked: before the
+first click, the balance is read off the Excel file and typed in. The Excel file is kept as a backup until the app is
+finished; its history before the switch stays in it and is not brought in.
 
 **Why:** the Excel history is not needed by anything the app does, and the boss has not asked for it; parsing the file's
 layout would cost much for it. Figures as of the end of the day before mean the app counts every day from its first, so
@@ -50,12 +56,14 @@ The menu's panel is where the profile's settings will live, so the first start i
 keeps the dashboard in view, where the balance lands as it is typed. One prompt at a time is calm, and leaves the screen
 still enough that each answer shows where it goes. A solid panel keeps the frost from being blurred again under the
 blinking caret and the buttons' states, which drew seams across it, and costs WebKitGTK nothing. The balance comes first
-because it decides the letter's colour, so the name and the letter appear once, in their final colour; the letter
-arriving last, on a still screen, is the moment the app becomes the owner's, and the light sweeping across the buttons
-just before it says the app is ready, once, at its one ceremony. A real input with nothing of a field showing keeps
-typing, pasting and editing as they always work. "Från fil" says what the import reads without tying it to a machine,
-and as a tip it leaves the two buttons alike; a file that is not a record is named as such, so a mistaken pick costs a
-message. The dashboard taking the balance on Enter shows it arriving as every balance does.
+because it decides the letter's colour, so the names and the letter appear once, in their final colour; the owner's name
+comes between, so the profile's still leads to its letter. Asked here, it is on the first report, and its line says why
+the app asks for two names; the letter arriving last, on a still screen, is the moment the app becomes the owner's, and
+the light sweeping across the buttons just before it says the app is ready, once, at its one ceremony. A real input with
+nothing of a field showing keeps typing, pasting and editing as they always work. "Från fil" says what the import reads
+without tying it to a machine, and as a tip it leaves the two buttons alike; a file that is not a record is named as
+such, so a mistaken pick costs a message. The dashboard taking the balance on Enter shows it arriving as every balance
+does.
 
 **Rejected:** importing the past days from the Excel file: far more work for history no one reads. The opening figures
 as settings: settings here change from a date and apply forward, and a setting typed on one machine could be left out of

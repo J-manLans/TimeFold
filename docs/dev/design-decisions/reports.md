@@ -63,20 +63,48 @@ Clock times per day: more than anyone needs.
   jan".
 - Exported with days ticked: a page lists each day with its hours per profile.
 
-## The report is made in the Rapport tab (2026-11-28)
+## The report is made in the Rapport tab (2026-12-01)
 
 **Built by:** Reports.
 
-**Decision:** the report is made in the menu's **Rapport** tab, between Tid and Om. It holds the month, picked with the
-calendar's month nav ("A value's date is picked in a calendar"), "‹ november 2026 ›", with no padlock, opening on the
-last whole month; "Inkludera dagar", off by default, which adds each day's hours ("A report covers one month"); "Skapa
-rapport", which opens the print dialog ("The report is a PDF"); and "Namn", the owner's name, a value behind "Ändra"
-like any name, kept in the record and left off the report while it is empty.
+**Decision:** the report is made in the menu's **Rapport** tab, between Tid and Om. From the top, the choices for one
+report:
+
+- **"Månad":** the calendar's month nav ("A value's date is picked in a calendar"), "‹ november 2026 ›", with no
+  padlock. It runs from the month of the record's first day to the current one, the arrow past either end greyed, the
+  focus then going to the other arrow. It opens on the last whole month, or on the current one when the record began in
+  it, and a click on the month's name goes back there. The name's room fits the longest, "september 2026", so the arrows
+  stay put.
+- **"Inkludera dagar":** a checkbox drawn as "Efter skatt" is, off by default, which adds each day's hours ("A report
+  covers one month").
+- **"Skapa rapport":** a small button, filled as the edit's "Spara" is, which opens the print dialog ("The report is a
+  PDF"). It shows nothing more, and works while a job runs, since it only reads the record.
+
+Closing the menu puts the month and the checkbox back; switching tabs does not. Neither is saved. Under them, set apart
+by the menu's dashed line, is **"Namn"**, the owner's name: the same locked value as a profile's name, its first letter
+made a capital, saved on Enter with no date or history. It can be changed but not emptied, and may be the same as a
+profile's. It is asked at the first start ("A first install starts fresh or imports") and kept in the record. A record
+without one shows "Inget satt", as a profile with no pay does, and its report leaves the name off. "Månad" and "Namn"
+stand in the menu's label column; the rest, the ‹ itself too, lines up past it, as "Ändra" does.
 
 **Why:** the report has choices of its own, so it needs a place, and the menu already has tabs. It is usually made for
-the month that has just ended. Kept in the record, the name goes with a handover.
+the month that has just ended. Its choices come first, in the order they are made, and the name, rarely changed, last.
+The month and the days are choices for one report, so there is nothing to save. The print dialog opening shows that the
+click worked. "Skapa rapport" is filled because it is what the tab is for. Kept in the record, the name goes with a
+handover ("Handover between machines").
+
+**Rejected:** "Namn" in Profiler, above the profiles: it would sit just over each profile's own "Namn", it belongs to no
+kind of work, and a name missing from the report is looked for in Rapport. "Skapa rapport" in "Starta jobb"'s style: too
+heavy for the menu. A taken name refused, as for profiles: that compares profiles with each other.
 
 **Revisit if:** the report gets more choices than a tab holds calmly.
+
+**Cases:**
+
+- 1 December 2026, the first day 1 January 2026: the tab opens on "november 2026"; › goes to December and is then
+  greyed; ‹ is greyed at January.
+- The record's first day in the current month: the tab opens on the current month, both arrows greyed.
+- The name's field emptied, then Enter: nothing is saved, the field stays open.
 
 ## The report lists the days the balance moved (2026-11-17)
 
