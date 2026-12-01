@@ -5,8 +5,6 @@ Each decision follows the template in `../../../README.md`, and is cited by its 
 
 ## The menu has tabs, with every value locked behind "Ändra" (2026-12-01)
 
-**Built by:** Reports, for the Rapport tab.
-
 **Decision:** the menu has four tabs across its top: **Profiler**, **Tid**, **Rapport** ("The report is made in the
 Rapport tab") and **Om** ("The Om tab shows the version"). Profiler is selected when the menu opens, and one tab's
 content shows at a time; switching fades from one to the next. The head ("Meny", the theme and motion buttons, and the ×

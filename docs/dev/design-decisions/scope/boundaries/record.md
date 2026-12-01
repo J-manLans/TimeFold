@@ -5,7 +5,7 @@ and is cited by its title.
 
 ## Handover between machines (2026-12-01)
 
-**Built by:** Reports, for the owner's name, the failed export, and "Exportera" keeping its words.
+**Built by:** Reports, for the owner's name.
 
 **Decision:** the record moves between the two machines by handover, a file the owner carries (for example by email to
 themselves). "Exportera" opens the system's save dialog, suggesting `TimeFold 2026-12-07 16.42.json` in Downloads, the
@@ -73,10 +73,6 @@ setting changes as a block, apart from rows: a partial import with a rule for ev
 older than the local data: asking every time is simpler and always checked.
 
 **Revisit if:** the owner often ends up picking rows on both sides for the same day.
-
-**Cases:**
-
-- The export's save fails: the popup says "Filen kunde inte sparas."; a cancelled dialog shows nothing.
 
 ## Old history is pruned past three years (2026-12-01)
 
