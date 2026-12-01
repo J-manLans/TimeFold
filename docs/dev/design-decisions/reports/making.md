@@ -39,10 +39,10 @@ the save dialog, and the report itself is untouched.
 **Decision:** the report is made in the menu's **Rapport** tab, between Tid and Om. From the top, what makes one report:
 
 - **"Månad":** the calendar's month nav ("A value's date is picked in a calendar"), "‹ november 2026 ›", with no
-  padlock. It runs from the month of the record's first opening, which a prune moves to its cut, to the current one, the
-  arrow past either end greyed, the focus then going to the other arrow. It opens on the last whole month, or on the
-  current one when the record began in it, and a click on the month's name goes back there. The name's room fits the
-  longest, "september 2026", so the arrows stay put.
+  padlock. It runs from the month of the record's first day to the current one, the arrow past either end greyed, the
+  focus then going to the other arrow. It opens on the last whole month, or on the current one when the record began in
+  it, and a click on the month's name goes back there. The name's room fits the longest, "september 2026", so the arrows
+  stay put.
 - **"Skapa rapport":** a small button, filled as the edit's "Spara" is, which opens the print dialog ("The report is a
   PDF"). It shows nothing more, and works while a job runs, since it only reads the record.
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { daysAhead, toggleFlexDay, workedDays } from '$lib/modules/menu/flexDays'
 import { type TimeRecord } from '$lib/modules/shared/record'
-import { at, entry, RECORD } from '$tests/helpers/records'
+import { at, entry, prunedRecord, RECORD } from '$tests/helpers/records'
 
 // === Constants ===
 
@@ -45,6 +45,12 @@ describe('a click marks a weekday, today or ahead, and a second click unmarks it
 describe('a weekend is never a flex day', () => {
   it('refuses Saturday 21 November, whatever the padlock', () => {
     expect(toggleFlexDay(withFlexDays([]), '2026-11-21', TODAY, true)).toEqual({ ok: false, why: 'weekend' })
+  })
+})
+
+describe("a flex day is never set before a prune's cut", () => {
+  it('refuses the last weekday before it, whatever the padlock', () => {
+    expect(toggleFlexDay(prunedRecord(), '2026-01-30', '2029-02-02', true)).toEqual({ ok: false, why: 'before' })
   })
 })
 

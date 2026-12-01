@@ -9,8 +9,8 @@ ceiling wheel", in `design-decisions/`). See **Lit**.
 **Field.** A box you type into, opened in the place of the button or tag it replaces, at its size: Enter keeps it, Esc
 or leaving it drops it. A **refused** field stays open in the removal red.
 
-**First day (the record's).** Where the janitor's expected hours begin: the day the app was started fresh, or the day an
-imported record starts. Days before it are inside the opening balance and owe nothing.
+**First day (the record's).** Its first opening's day, where the counting starts: the day the record was started, or
+after a prune the day it cut at. Nothing counts before it, and every calendar locks those days, padlock or not.
 
 **Flex bar.** The main screen's figure for the balance: a horizontal bar either side of a zero line, with the balance as
 a number ("The flex bar", in `design-decisions/`).

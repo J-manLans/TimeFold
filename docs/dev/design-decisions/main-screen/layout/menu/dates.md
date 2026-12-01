@@ -30,10 +30,9 @@ anywhere else only closes it, whatever it lands on, and the focus goes to "Spara
 is wanted, and the row stays one row. The button shows the date that "Spara" saves from. Staying open after a click lets
 the owner see the day picked and pick another; Enter says they are done. One rule for Esc and a click outside means a
 click meant to close the calendar never loses what was typed. Esc keeps the date picked because it was already shown as
-the date, and nothing is saved yet. The fill is the text colour since the base colour means a flex day. Full time or a
-split from before the first day would be overtaken by the value already there on that day, having changed only the first
-month's ceiling, and an earlier split would move the first day itself; a change from before it is saved on the first
-day, where it replaces the value there.
+the date, and nothing is saved yet. The fill is the text colour since the base colour means a flex day. The days before
+the first day are inside the opening figures, so a value has nothing to count there; a change from before it is saved on
+the first day, where it replaces a value already there.
 
 **Rejected:** the browser engine's date field: its calendar cannot be drawn as the app's; with the app's calendar on its
 icon, its own popup would have to be held back in each engine. The calendar opening by itself after the value: the

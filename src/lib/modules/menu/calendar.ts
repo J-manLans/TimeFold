@@ -27,14 +27,14 @@ export function isWeekend(day: Day): boolean {
 }
 
 /**
- * The record's first day: where the janitor's expected hours begin, the day it was started fresh or the day an imported
- * record starts. Nothing counts before it, since those days are inside the opening balance, so every calendar locks
- * them, padlock or not. Used by `toggleFlexDay` and both calendars: a record started on 19 November gives 2026-11-19
- * @returns undefined for a record with no janitor's expected hours
+ * The record's first day: its first opening's, where the counting starts. It is the day the record was started, or
+ * after a prune the day it cut at. Nothing counts before it, since those days are inside the opening balance, so every
+ * calendar locks them, padlock or not. Used by `toggleFlexDay`, both calendars and the report's months: a record started
+ * on 19 November gives 2026-11-19
+ * @returns undefined for a record with no opening
  */
 export function firstDay(record: TimeRecord): Day | undefined {
-  const janitor = record.profiles.find((p) => p.expectedMinutes !== undefined)
-  return janitor?.expectedMinutes?.map((e) => e.from).sort()[0]
+  return record.openings.map((o) => o.day).sort()[0]
 }
 
 /**
@@ -83,15 +83,13 @@ export function monthAfter(first: Day, step: number): Day {
 }
 
 /**
- * The months a report can be made for, each named by its 1st: from the month of the record's first opening, which a
- * prune moves to its cut, as the counting starts there too (`firstDay` stays where the app was started), to this one,
+ * The months a report can be made for, each named by its 1st: from the month of the record's first day to this one,
  * opening on the last whole month, or on this one when the record began in it ("The report is made in the Rapport
  * tab"). Used by the Rapport tab: on 1 December, a record from January gives January, December and home November
  */
 export function reportMonths(record: TimeRecord, today: Day): { first: Day; last: Day; home: Day } {
   const last = monthOf(today).first
-  const opening = record.openings.map((o) => o.day).sort()[0] as Day | undefined
-  const first = monthOf(opening ?? firstDay(record) ?? today).first
+  const first = monthOf(firstDay(record) ?? today).first
   const before = monthAfter(last, -1)
   return { first, last, home: before < first ? last : before }
 }
