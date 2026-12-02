@@ -4,8 +4,8 @@
   "Meny" heading, the theme button and the motion switch, and the tabs of TABS, in its order, Profiler chosen whenever
   it opens. A click on the button, a click outside or Esc closes it; "Visa alla" and its popup keep it open, and Esc
   there closes the popup first. At the first start it is locked open with the onboarding in it ("A first install
-  starts fresh or imports"), or with the screen for a record that cannot be read: solid while it asks, then frost,
-  then folded into its button.
+  starts fresh or imports"), with the screen for a record that cannot be read, or with an update, which that screen
+  shows too: solid while it asks, then frost, then folded into its button.
 -->
 <script lang="ts" module>
   import OmTab from './OmTab.svelte'
@@ -156,7 +156,7 @@
 
   {#if locked && app.phase === 'welcome'}
     <Onboarding from={app.onboardingFrom} />
-  {:else if locked && app.phase === 'problem'}
+  {:else if locked && (app.phase === 'problem' || app.update !== null)}
     <Recovery />
   {:else}
     <div class="body" inert={!open}>

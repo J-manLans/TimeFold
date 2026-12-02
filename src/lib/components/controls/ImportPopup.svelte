@@ -6,13 +6,14 @@
   one row each with its two versions one under the other as a pick, the file's picked, in the warning colour too. A
   folded line says how many rows its list holds. "Ersätt" replaces after a copy; "Avbryt", Esc or a click outside
   changes nothing. A file that is not a record is refused in the same popup; one of a newer version gets the
-  start-up's words and "Hämta senaste". An export that could not be saved is said here too, under "Exportera".
+  start-up's words and "Installera", which closes the popup and goes on into the update's steps on the menu's locked
+  panel. An export that could not be saved is said here too, under "Exportera".
 -->
 <script lang="ts">
   import { app } from '$lib/app.svelte'
   import ChoiceButton from '$lib/components/shared/ChoiceButton.svelte'
   import Popup from '$lib/components/shared/Popup.svelte'
-  import { fetchLatest, NEWER } from '$lib/components/menu/Recovery.svelte'
+  import { NEWER } from '$lib/components/menu/Recovery.svelte'
   import { madeLine, pick, tick, type Row } from '$lib/modules/shared/handover'
   import type { Snippet } from 'svelte'
 
@@ -61,10 +62,14 @@
     if (asking) app.setPicks(pick(asking.comparison, asking.picks, id, mine))
   }
 
-  /** The main choice: "Ersätt", or "Hämta senaste" for a file of a newer version */
+  /** The main choice: "Ersätt", or "Installera" for a file of a newer version, which hands over to the update's panel */
   async function confirm(): Promise<void> {
-    if (refused === 'newer') await fetchLatest()
-    else await app.replaceWithImport()
+    if (refused !== 'newer') {
+      await app.replaceWithImport()
+      return
+    }
+    app.cancelImport()
+    await app.installUpdate()
   }
 </script>
 

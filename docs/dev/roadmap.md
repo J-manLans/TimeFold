@@ -19,8 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 6: Reports: `v0.5.1` is released and installed at home; next it is installed at work, the import seen and the
-report printed on Windows; then the updater, in learning mode.
+Phase 6: Reports: `v0.5.1` is released and installed at home; the updater is written. Next its first release, installed
+by hand on both machines, and a second to see an update; at work, the import seen and the report printed on Windows.
 
 ## The phases
 
@@ -51,8 +51,9 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 4. `[written]` `[tests]` `[seen: linux]` The report's full lists, on pages of their own: janitor work and "Särskilda
    uppdrag", a row per profile and day, with "rättad", the reasons and the totals, laid out and paged as in the
    prototype. Printed on Windows too.
-5. The updater, built in learning mode: the signing key and its secrets, the plugin, the build's signed installers and
-   `latest.json`, and the offer on the menu's panel at start, also from the refused newer record.
+5. `[written]` `[tests]` The updater, built in learning mode, then vibe mode: the signing key and its secrets, the
+   plugin, the build's signed installers and `latest.json`, and the offer on the menu's panel at start, also from the
+   refused newer record.
 6. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
    the window's least size.
 7. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
