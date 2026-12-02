@@ -52,7 +52,7 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
    uppdrag", a row per profile and day, with "rättad", the reasons and the totals, laid out and paged as in the
    prototype. Printed on Windows too.
 5. The updater, built in learning mode: the signing key and its secrets, the plugin, the build's signed installers and
-   `latest.json`, and the offer on the main screen at start, also from the refused newer record.
+   `latest.json`, and the offer on the menu's panel at start, also from the refused newer record.
 6. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
    the window's least size.
 7. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full

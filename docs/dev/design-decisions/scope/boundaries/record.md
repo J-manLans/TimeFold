@@ -5,8 +5,8 @@ and is cited by its title.
 
 ## Handover between machines (2026-12-01)
 
-**Built by:** Reports, for the owner's name; and for the updater, whose offer takes the place of "Hämta senaste" for a
-file of a newer version, its words drawn when it is built.
+**Built by:** Reports, for the owner's name; and for the updater, which "Installera" starts for a file of a newer
+version.
 
 **Decision:** the record moves between the two machines by handover, a file the owner carries (for example by email to
 themselves). "Exportera" opens the system's save dialog, suggesting `TimeFold 2026-12-07 16.42.json` in Downloads, the
@@ -18,12 +18,12 @@ popup a refused import uses, headed "Exportera": "Filen kunde inte sparas.", wit
 "Importera" opens the system's open dialog, showing `.json` files. A file that is not a record is refused with a plain
 message in the same popup, and nothing changes. A file of a newer version is refused in the same popup with the words
 and button the app shows at start-up ("The record is one JSON file"): "Din fil kommer från en nyare version.", "Den här
-versionen av TimeFold kan inte öppna den. Hämta den senaste versionen och starta appen igen.", "Hämta senaste", which
-opens the releases page and closes the app, and under it "Appen stängs när du klickar på ”HÄMTA SENASTE”, så att du kan
-installera om."; with "Avbryt" beside it, since the record here still works. Otherwise a popup in the popups' frame,
-centred on the controls side, asks before anything is replaced: "Importen ersätter den här datorns data med filens, med
-de val du gör nedan.", then "Filen skapades: sön 6 dec, 17:10", then up to three folded lists, each shown only with rows
-in it:
+versionen av TimeFold kan inte öppna den. Installera den senaste versionen.", and "Installera", which closes the popup
+and goes on into the update's steps on the menu's panel ("The app reaches each machine as an installer from a GitHub
+release"), where a failure closes with "Stäng"; with "Avbryt" beside it, since the record here still works. Otherwise a
+popup in the popups' frame, centred on the controls side, asks before anything is replaced: "Importen ersätter den här
+datorns data med filens, med de val du gör nedan.", then "Filen skapades: sön 6 dec, 17:10", then up to three folded
+lists, each shown only with rows in it:
 
 - **What the file adds:** "Filen har 3 ändringar som saknas här ▸", every row ticked.
 - **What only this machine has:** "Den här datorn har 2 ändringar som saknas i filen ▸", in the warning colour, every

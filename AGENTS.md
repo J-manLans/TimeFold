@@ -6,7 +6,8 @@ state, progress, decisions or history here; each has its own home (see "Where th
 ## Hard rules
 
 1. **Code is never committed before the owner says so.** A go to write it is not a go to commit it, except in vibe and
-   pop-in mode, which are that say-so. See "Commits".
+   pop-in mode, which are that say-so; asking for the next change is that say-so for the code waiting from before. See
+   "Commits".
 2. **An open question is not a decision.** Something is decided when the owner says so. See
    `docs/dev/open-questions.md`.
 3. **Written is not run.** A step still in `docs/dev/roadmap.md` is not done; its tags say how far it got. Check it
@@ -119,6 +120,9 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
 
 ## Commits
 
+- **Before a new change, the code waiting from before is committed,** or amended into its batch's commit, so each review
+  shows only what is new. The owner asking for the next change is his say-so; a question about the code waiting is not,
+  and "done" or "commit" is, with nothing new asked.
 - **Docs are the agent's to commit; code waits for the owner,** except in vibe and pop-in mode (below). Docs not about
   code under review are committed when done, naming the files (`git commit -- <files>`), into the session's docs commit.
   Docs about code under review are staged and go in one commit with the code when the owner says commit. Work that is
@@ -182,11 +186,14 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
   prototype or in the app, the code holds the values meanwhile and the conversation the reasons, so no decision edits or
   commits between tweaks. Write the batch when the owner settles it ("that feels good", "keep it"), before switching
   topic, at a break, or when the conversation is getting long.
-- **One chime when written work is done.** In every mode, when the turn wrote docs, code or the prototype, play
+- **A soft sound when written work starts, a chime when it is done,** so the owner knows a turn has gone to work rather
+  than to a reply. In every mode, when the turn is to write docs, code or the prototype, play
+  `paplay /usr/share/sounds/freedesktop/stereo/message.oga` once, before its first write; then
   `paplay /usr/share/sounds/freedesktop/stereo/complete.oga` once, as the last thing before the reply, when all the
-  work, checks and commits are done. A turn that wrote none of them, such as an answer or a question, plays none. It is
-  a call of its own, never chained to another command or sent beside one: first read the output of everything else, look
-  at what was written, and fix what is missing. Only when nothing is left but the reply does it play.
+  work, checks and commits are done. A turn that writes none of them, such as an answer or a question, plays neither.
+  Each is a call of its own, never chained to another command or sent beside one. Before the chime, read the output of
+  everything else, look at what was written, and fix what is missing. Only when nothing is left but the reply does it
+  play.
 - **Mention what is surprising; do not fix it unasked.**
 - **A fix says the rule it restores.** Before writing a fix, state in one sentence, in the app's terms, what should be
   true ("the edit fades only while the pointer rests on the list"), and check that the code would read as that sentence.
