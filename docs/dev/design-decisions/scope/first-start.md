@@ -80,7 +80,10 @@ seen every day. "Importera från min andra dator": long, and tied to a machine.
 
 **Revisit if:** the boss or payroll asks for days from before the app.
 
-## A record that cannot be read offers the newest copy (2026-11-17)
+## A record that cannot be read offers the newest copy (2026-12-02)
+
+**Built by:** Reports, for the updater: its offer takes the place of "Hämta senaste" for a record from a newer version,
+its words drawn when it is built.
 
 **Decision:** when the record cannot be read at start ("The record is one JSON file"), the app opens on the menu's panel
 locked over the controls side, as at the first start ("A first install starts fresh or imports"), solid, with no way

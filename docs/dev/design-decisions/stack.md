@@ -94,44 +94,65 @@ and check on the first click.
 
 **Revisit if:** the file grows past what saves instantly, or the owner needs to query the history in ways memory cannot.
 
-## The app reaches each machine as an installer from a GitHub release (2026-11-16)
+## The app reaches each machine as an installer from a GitHub release (2026-12-02)
 
 **Built by:** Reports, for the updater.
 
 **Decision:** the owner builds only on Linux. A release is made by pushing a version tag, such as `v0.2.0`; GitHub then
 builds the installers with Tauri's action, for Windows and for Linux, and puts them on a draft release on the repo's
-releases page, which the owner publishes. For Windows it builds two installers, both in Swedish: a `-setup.exe`, which
-installs for the Windows user alone and needs no admin rights, and is the one the owner installs; and an `.msi`, which
-installs for the whole machine and needs admin rights, a backup should the `.exe` fail, and the form an IT department
-deploys. One machine gets one of them, never both, or it holds two copies of the program. Either way the record is the
-Windows user's own, in their data folder. The action stops if the tag and the app's version disagree. The owner installs
-on each machine from that page, and the owner's hours are in the installed app on both; the dev app at home has a data
-folder of its own, with made-up hours for testing; a newer installer updates the program in place and leaves the app's
-data folder (the record, its copies and the settings) untouched, and uninstalling keeps it unless the owner ticks to
-delete it. The version is major.minor.patch, raised by hand in `tauri.conf.json`, `package.json` and `Cargo.toml` alike,
-by the release procedure: one minor version per phase (Phase 1 ships as `0.1.0`), a patch for a release within a phase
-or between two, and `1.0.0` the day the app is finished and the Excel backup goes. A record from a newer version,
-refused with the message to update ("The record is one JSON file"), offers the releases page. In Reports the app gains
-an updater: it notices a new release and offers to install it.
+releases page. The owner reads the draft, tries its installer on one machine, then publishes it; every release is
+published, since the updater sees only published ones. For Windows it builds two installers, both in Swedish: a
+`-setup.exe`, which installs for the Windows user alone and needs no admin rights, and is the one the owner installs;
+and an `.msi`, which installs for the whole machine and needs admin rights, a backup should the `.exe` fail, and the
+form an IT department deploys. One machine gets one of them, never both, or it holds two copies of the program. Either
+way the record is the Windows user's own, in their data folder. On Linux the owner installs the `.deb`. The action stops
+if the tag and the app's version disagree. The owner's hours are in the installed app on both machines; the dev app at
+home has a data folder of its own, with made-up hours for testing; a newer installer updates the program in place and
+leaves the app's data folder (the record, its copies and the settings) untouched, and uninstalling keeps it unless the
+owner ticks to delete it. The version is major.minor.patch, raised by hand in `tauri.conf.json`, `package.json` and
+`Cargo.toml` alike, by the release procedure: one minor version per phase (Phase 1 ships as `0.1.0`), a patch for a
+release within a phase or between two, and `1.0.0` the day the app is finished and the Excel backup goes.
+
+The app has an updater. At each start it reads a small file on the newest published release, naming its version and its
+installers; when that version is newer, the main screen offers it, with "Installera" and "Senare", never in the middle
+of a click; its look is drawn when it is built. "Installera" fetches the installer of the kind the app came from, checks
+its signature and installs it: on Windows the `-setup.exe` with a small progress bar and no clicks; on Linux the `.deb`,
+which asks for the owner's password, since a `.deb` installs for the whole system. A record from a newer version,
+refused with the message to update ("The record is one JSON file"), offers the same update. The first version with the
+updater is installed by hand, once per machine; every later one through the app. Because of the updater, the Windows
+installer's page for an older version ("Avinstallera inte") keeps Tauri's words: a normal update never shows it.
+
+Every release is signed with a key pair of the owner's own, made once on the dev machine. The public key is in
+`tauri.conf.json` and so in every installed app; the private key and its password are two GitHub secrets, which the
+build reads to sign, with a backup of both in the owner's password manager; never in the repo, which is public. An
+update whose signature does not match the app's public key is refused.
 
 **Why:** the dual-boot Windows has no dev setup and should never need one; it only receives a finished app, as the work
 machine will every time the app changes. A tag builds only what the owner means to use. Releases for Linux too mean the
 home machine runs what the work machine runs, and real hours stay apart from code still being changed. The data folder
 is separate from the program, so updating can never cost the record; the refusal of a newer record keeps an old
-installer from harming it, and its link says where to go. A minor version per phase names each step on the way, a patch
-within one lets the owner try what is built on both machines while each release is still small, and 1.0 marks the app
-standing alone, without the Excel backup. The `.exe` installs on a work machine without admin rights; the `.msi` costs
-nothing to build and keeps a wider rollout open.
+installer from harming it, and its offer is the update it needs. A minor version per phase names each step on the way, a
+patch within one lets the owner try what is built on both machines while each release is still small, and 1.0 marks the
+app standing alone, without the Excel backup. The `.exe` installs on a work machine without admin rights; the `.msi`
+costs nothing to build and keeps a wider rollout open. The draft stays as a check before both machines are offered a
+release. An updater fetches and runs a program with nobody looking, so a swapped file on GitHub or on the way would run
+on both machines: the signature proves the owner built it, which HTTPS alone cannot. The backup keeps a lost secret from
+costing an install by hand on each machine, which a new key pair would.
 
 **Rejected:** building on Windows: a second dev setup to keep up. A build on every push: slow, and installers nobody
 meant to use. The `.exe` alone: no backup if it fails, and no form for an IT department. A per-user `.msi`: Tauri's
-installs per machine. The updater from the start: signing keys and setup for a problem that does not exist while one
-person installs by hand.
+installs per machine. The AppImage on Linux, which updates without a password: a loose file with no menu entry. Drafts
+until `1.0.0`: the updater cannot see them.
 
-**Revisit if:** releases come so often that installing by hand is a chore, before Reports builds the updater.
+**Revisit if:** the app is rolled out at the school, whose IT may rather push each installer itself ("The app for the
+whole school", in `codebase-ideas.md`).
 
 **Cases:**
 
 - Version 0.2.0 installed over 0.1.0 on Windows: the app opens on the record as it was.
 - Tag `v0.2.0` pushed while `tauri.conf.json` still says 0.1.0: the build stops and names the mismatch.
 - The app uninstalled with the box left unticked, then installed again: the record is there.
+- `0.6.0` published while `0.5.1` is installed: at the next start the main screen offers it; "Senare" leaves it until
+  the start after.
+- `0.6.0` still a draft: no machine is offered it.
+- An installer whose signature does not match the app's public key: refused, and nothing is installed.

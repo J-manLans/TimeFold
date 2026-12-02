@@ -5,7 +5,8 @@ and is cited by its title.
 
 ## Handover between machines (2026-12-01)
 
-**Built by:** Reports, for the owner's name.
+**Built by:** Reports, for the owner's name; and for the updater, whose offer takes the place of "Hämta senaste" for a
+file of a newer version, its words drawn when it is built.
 
 **Decision:** the record moves between the two machines by handover, a file the owner carries (for example by email to
 themselves). "Exportera" opens the system's save dialog, suggesting `TimeFold 2026-12-07 16.42.json` in Downloads, the
