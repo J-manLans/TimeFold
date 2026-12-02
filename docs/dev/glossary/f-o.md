@@ -44,8 +44,8 @@ the letter arrives. In the code, the `--onboarding-sweep` tokens and `sweep()`. 
 **Lit.** On the ceiling wheel, hours worked by the profile on screen, in its base or neon at full strength. See
 **Faded**.
 
-**Locked panel.** The menu's panel held open over the controls side, with no way out, for the **Onboarding** or the
-**Recovery screen**; solid while it asks, then frost, then folded into the menu button.
+**Locked panel.** The menu's panel held open over the controls side, with no way out but its own buttons, for the
+**Onboarding**, the **Recovery screen** or an update; solid while it asks, then frost, then folded into the menu button.
 
 **Month.** The app's counting month: the calendar month, the 1st to the last day; the ceiling, reports, the pay estimate
 and pruning count by it.
