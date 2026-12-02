@@ -82,8 +82,7 @@ seen every day. "Importera från min andra dator": long, and tied to a machine.
 
 ## A record that cannot be read offers the newest copy (2026-12-02)
 
-**Built by:** Reports, for the updater: its offer takes the place of "Hämta senaste" for a record from a newer version,
-its words drawn when it is built.
+**Built by:** Reports, for the updater, which "Installera" starts for a record from a newer version.
 
 **Decision:** when the record cannot be read at start ("The record is one JSON file"), the app opens on the menu's panel
 locked over the controls side, as at the first start ("A first install starts fresh or imports"), solid, with no way
@@ -102,10 +101,12 @@ och appen hann aldrig spara någon kopia, men det hände tidigt: ladda bara om f
 fyll i för hand om något försvann." It offers **"Starta nytt"**, which runs the onboarding from its balance, and
 "Importera", with the note "Den skadade filen ersätts när du är klar."
 
-A record from a newer version of the app is not broken: "Din fil kommer från en nyare version", that this version cannot
-open it, and **"Hämta senaste"**, which opens the repo's releases page ("The app reaches each machine as an installer
-from a GitHub release") and closes the app so the installer can replace it; the note says so beforehand: "Appen stängs
-när du klickar på ”HÄMTA SENASTE”, så att du kan installera om." No copy is offered and the dashboard stays empty.
+A record from a newer version of the app is not broken: "Din fil kommer från en nyare version.", "Den här versionen av
+TimeFold kan inte öppna den. Installera den senaste versionen.", and **"Installera"**, which goes on into the update's
+steps on the same panel ("The app reaches each machine as an installer from a GitHub release"); the note says what
+follows: "Appen startar om när den nya versionen är installerad." An install that fails says "Uppdateringen kunde inte
+installeras." and "Kontrollera att datorn är ansluten till internet.", with **"Försök igen"**, since there is no version
+to go on with. No copy is offered and the dashboard stays empty.
 
 The words and the note wrap at one width, their lines balanced.
 
@@ -115,9 +116,9 @@ offered alone because it is both certainly readable (copies are made only from a
 and the one that loses least: each older copy loses another day. What lies in the file, not its shape, cannot be judged
 by the app, so this screen is only for a file it cannot read. Saying that the program could not start, and that the
 dashboard shows the last good copy, tells the owner what happened and what they see; the label's breathing keeps saying
-"this is a copy" while the panel is read. With no copy, the damage is early and small, and the words say so. Closing on
-"Hämta senaste" is the step the installer needs next, and the file is untouched, so this screen simply returns until the
-app is updated.
+"this is a copy" while the panel is read. With no copy, the damage is early and small, and the words say so. For a newer
+record, the update is the only way on, and the file is untouched; offline is the likeliest reason an install fails, so
+the retry says to check it.
 
 **Rejected:** a popup centred on the controls side: the controls stay in view around it, dimmed, where the panel leaves
 only the dashboard. Stepping back through older copies: a broken shape never reaches the copies, and each step back
@@ -127,7 +128,9 @@ owner did not see at once that the whole dashboard was the copy. A glow on the l
 the app's own colours. The label breathing into the neon always: it shows where the copy stands, so it follows the
 balance, as the letter does. "Din fil gick inte att läsa": the program not starting is what the owner meets. Advice to
 start, stop and edit an entry to put back what is lost: editing comes in Corrections, where writing a forgotten entry is
-simpler. "Importera" after "Hämta senaste": the updated app reads the file itself. Fading the app out as it closes: the
-note says it will close, and the browser opens anyway.
+simpler. "Importera" after "Installera": the updated app reads the file itself. "Hämta senaste", opening the releases
+page and closing the app: a hand install the updater does itself, and offline the page does not open either. The
+installed version as a note: the record's version is another number, and with one way on there is nothing to weigh.
+"Stäng" after a failed install: it would leave no app to use.
 
 **Revisit if:** a broken file turns out to be common, which would point at a cause worth fixing instead.

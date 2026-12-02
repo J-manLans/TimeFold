@@ -1068,6 +1068,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
     <button type="button" id="simBroken">Broken record</button>
     <button type="button" id="simBrokenBare">Broken, no copy</button>
     <button type="button" id="simNewer">Newer record</button>
+    <button type="button" id="simUpdate">Update offered</button>
+    <label for="simUpdateEnd">Install <select id="simUpdateEnd"><option value="works" selected>works</option><option value="fails">fails</option></select></label>
     <button type="button" id="simLate">Running since yesterday</button>
     <label for="simImport">Import file <select id="simImport"><option value="calm">Only new here</option><option value="warn" selected>Both sides changed</option><option value="bad">Not a record</option><option value="newer">Newer version</option></select></label>
     <label for="simShort"><input type="checkbox" id="simShort"> Short entries</label>
@@ -1148,7 +1150,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
           </div>
           <div class="tabpanel" role="tabpanel" data-panel="om" hidden>
             <div class="om">
-              <p class="om-version">TimeFold 0.5.0</p>
+              <p class="om-version" id="omVersion">TimeFold 0.5.0</p>
               <p class="om-line">Klicka in, klicka ut. Resten räknar TimeFold.</p>
             </div>
           </div>
@@ -1190,6 +1192,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
           <div class="rc-actions">
             <button class="plastic ob-choice" id="rcMain" type="button"><span class="label" id="rcMainLabel"></span></button>
             <button class="plastic ob-choice" id="rcImport" type="button" aria-disabled="true"><span class="label">Importera</span></button>
+            <button class="plastic ob-choice" id="rcLater" type="button" hidden><span class="label">Senare</span></button>
           </div>
           <p class="rc-note" id="rcNote"></p>
         </div>
@@ -2005,7 +2008,21 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   // that is coming in needs that profile: ticking the row ticks it, unticking the profile unticks its rows.
   // Sketch only: the weekend worked at home, imported at work on Monday 7 December; the comparison itself is the app's.
   // A file of a newer version, at start-up or at import: its title, its line, the button and the note under it
-  var NEWER_FILE = ["Din fil kommer från en nyare version.", "Den här versionen av TimeFold kan inte öppna den. Hämta den senaste versionen och starta appen igen.", "Hämta senaste", "Appen stängs när du klickar på ”HÄMTA SENASTE”, så att du kan installera om."];
+  var NEWER_FILE = ["Din fil kommer från en nyare version.", "Den här versionen av TimeFold kan inte öppna den. Installera den senaste versionen.", "Installera", "Appen startar om när den nya versionen är installerad."];
+  // The update, on the same locked panel: the newest release found at start, then its steps, the words changing in
+  // place with no fades. Sketch only: the version found, and the one installed, as the Om tab shows it.
+  var UPDATE_VERSION = "0.6.0";
+  var INSTALLED_VERSION = $("omVersion").textContent.replace("TimeFold ", "");
+  var UPDATE = {
+    offer: ["Ny version", "TimeFold " + UPDATE_VERSION + " finns.", "Installera", "Du har " + INSTALLED_VERSION + "."],
+    fetching: ["Ny version", "Hämtar…", "", ""],
+    restarting: ["Ny version", "Startar om…", "", ""],
+    failed: ["Uppdateringen kunde inte installeras.", "Den här versionen fortsätter som förut.", "Stäng", ""],
+    // a newer record has no version to go on with, so a failed install offers the install again
+    failedNewer: ["Uppdateringen kunde inte installeras.", "Kontrollera att datorn är ansluten till internet.", "Försök igen", ""],
+    // Sketch only: how long the download and install take before the outcome
+    secs: 1.6
+  };
   function impFiles() {
     var file = [
       { id: "f1", text: "lör 5 dec · Utveckling 10:00–12:00" },
@@ -2099,7 +2116,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   $("importBtn").addEventListener("click", openImport);
   $("impNo").addEventListener("click", closeImport);
   $("impYes").addEventListener("click", function () {
-    closeImport(); toast(this.dataset.newer ? "Öppnar releasesidan och stänger appen (skiss)" : "Ersatt, efter en kopia (skiss)");
+    // A file of a newer version: the popup hands over to the update's steps on the panel, where a failure says so and
+    // closes, since the record here still works.
+    if (this.dataset.newer) { closeImport(); startRecovery("update"); installUpdate(); return; }
+    closeImport(); toast("Ersatt, efter en kopia (skiss)");
   });
   // With "Rensa äldre än tre år automatiskt" on, the prune happens at the day's first start and the line never shows;
   // off, the line offers it ("Old history is pruned past three years").
@@ -3090,7 +3110,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   // kind: "copy" (the file is broken and yesterday's copy is offered), "bare" (broken, no copy yet), "newer" (too new).
   function startRecovery(kind) {
     recoverKind = kind; onboarding = true;
-    if (kind !== "copy") {
+    if (kind === "bare" || kind === "newer") {
       entries = []; balance = 0; used = 0; usedLog = []; pay = 0; shown.balance = 0; shown.used = 0; shown.pay = 0;
       running = null; syncSim(); settleScale(0, false); drawEntries(false);
     }
@@ -3099,14 +3119,15 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
       // The dashboard sits right of the panel, or above it in a narrow window
       copy: ["Programmet kunde ej startas.", "Din data är korrupt. Dashboarden " + (app.classList.contains("narrow") ? "ovanför" : "till höger") + " visar senaste bra kopian, från " + DAYS_LONG[copyDay.getDay()] + " " + copyDay.getDate() + " " + MONTHS[copyDay.getMonth()] + ".", "Använd kopian", "Inget ändras förrän du väljer."],
       bare: ["Programmet kunde ej startas.", "Din data är korrupt, och appen hann aldrig spara någon kopia, men det hände tidigt: ladda bara om filen du importerade, eller starta om och fyll i för hand om något försvann.", "Starta nytt", "Den skadade filen ersätts när du är klar."],
-      newer: NEWER_FILE
+      newer: NEWER_FILE,
+      update: UPDATE.offer
     }[kind];
     $("rcTitle").textContent = words[0]; $("rcLine").textContent = words[1]; $("rcMainLabel").textContent = words[2]; $("rcNote").textContent = words[3];
-    $("rcImport").hidden = kind === "newer";
+    $("rcImport").hidden = kind === "newer" || kind === "update"; $("rcLater").hidden = kind !== "update"; $("rcMain").hidden = false;
     $("recover").hidden = false; $("recover").classList.remove("fading"); $("onboard").hidden = true;
     $("menu").classList.add("onboarding", "ob-solid"); setMenu(true); $("menuBody").inert = true; recolour();
     var label = $("copyLabel");
-    label.hidden = kind !== "copy";
+    label.hidden = kind !== "copy"; $("rcNote").hidden = !words[3];
     if (kind === "copy") {
       label.textContent = "Kopia · " + DAY[copyDay.getDay()] + " " + copyDay.getDate() + " " + MONTHS[copyDay.getMonth()].slice(0, 3);
       label.classList.remove("pulse"); void label.offsetWidth; label.classList.add("pulse");
@@ -3116,7 +3137,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   // The copy taken, or the onboarding started instead of it. For a newer record the button opens the releases page and
   // closes the app, so the installer can replace it; the prototype can only open the page.
   $("rcMain").addEventListener("click", function () {
-    if (recoverKind === "newer") { window.open("https://github.com/J-manLans/TimeFold/releases", "_blank"); return; }
+    if (recoverKind === "newer" || recoverKind === "update") { installUpdate(); return; }
+    if (recoverKind === "failed") { closePanel(); return; }
     if (recoverKind === "bare") { $("recover").hidden = true; $("onboard").hidden = false; $("obBal").value = ""; $("obOwner").value = ""; $("obName").value = ""; ownerName = ""; $("obBalRead").textContent = ""; obStep("balance"); return; }
     // "Använd kopian": a repair, not a welcome. The panel closes as the menu closes, and the screen is ready at once,
     // the profile's letter back on its button
@@ -3128,6 +3150,29 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
   $("simBroken").addEventListener("click", function () { startRecovery("copy"); });
   $("simBrokenBare").addEventListener("click", function () { startRecovery("bare"); });
   $("simNewer").addEventListener("click", function () { startRecovery("newer"); });
+  $("simUpdate").addEventListener("click", function () { startRecovery("update"); });
+  // The panel closes as the menu closes, and the screen is ready at once: "Senare", "Stäng" after a failed update,
+  // and a finished install, which in the app is the new version starting.
+  function closePanel() {
+    var css = getComputedStyle(app), secs = function (n) { return still() ? 0 : parseFloat(css.getPropertyValue(n)) * 1000 || 0; };
+    onboarding = false; setMenu(false); $("profileDot").classList.remove("waiting"); drawControls();
+    setTimeout(function () { $("menu").classList.remove("onboarding", "ob-solid"); $("recover").hidden = true; recoverKind = null; }, secs("--speed-menu"));
+  }
+  $("rcLater").addEventListener("click", closePanel);
+  function updateWords(w) {
+    $("rcTitle").textContent = w[0]; $("rcLine").textContent = w[1]; $("rcMainLabel").textContent = w[2];
+    $("rcMain").hidden = !w[2]; $("rcLater").hidden = true; $("rcNote").textContent = w[3]; $("rcNote").hidden = !w[3];
+  }
+  // "Installera": the download, then on Linux the system's password box and on Windows the installer's own window,
+  // which the prototype cannot show; then the restart, or a failure said in place.
+  function installUpdate() {
+    var newer = recoverKind === "newer";
+    recoverKind = "installing"; updateWords(UPDATE.fetching);
+    setTimeout(function () {
+      if ($("simUpdateEnd").value === "works") { updateWords(UPDATE.restarting); setTimeout(closePanel, 900); return; }
+      recoverKind = newer ? "newer" : "failed"; updateWords(newer ? UPDATE.failedNewer : UPDATE.failed); $("rcMain").focus();
+    }, UPDATE.secs * 1000);
+  }
 
   function setMenu(open) {
     if (!open && typeof closePicker === "function") closePicker(false);
