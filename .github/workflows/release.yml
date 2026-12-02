@@ -1,6 +1,7 @@
-# Builds TimeFold's installers for Windows and Linux when a version tag such as v0.1.0 is pushed, and puts them on a
-# draft release for the owner to publish ("The app reaches each machine as an installer from a GitHub release"). The
-# steps around it are in docs/dev/procedures/release.md.
+# Builds TimeFold's installers for Windows and Linux when a version tag such as v0.1.0 is pushed, each signed for the
+# updater, and puts them on a draft release for the owner to publish, with the latest.json the updater reads ("The app
+# reaches each machine as an installer from a GitHub release"). The steps around it are in
+# docs/dev/procedures/release.md.
 name: Release
 
 on:
@@ -63,6 +64,9 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The signing key pair's private half and its password, so each installer is signed for the updater
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
           releaseName: TimeFold ${{ github.ref_name }}

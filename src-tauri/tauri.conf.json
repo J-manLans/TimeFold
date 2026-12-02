@@ -28,6 +28,7 @@
   },
   "bundle": {
     "active": true,
+    "createUpdaterArtifacts": true,
     "targets": ["nsis", "msi", "deb", "rpm", "appimage"],
     "publisher": "Joel Lansgren",
     "windows": {
@@ -35,5 +36,12 @@
       "wix": { "language": "sv-SE" }
     },
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDA0MTQ2MDM1RkU4REQzRTUKUldUbDA0MytOV0FVQkd3UUx2UzlacWZTbllBQzZnN0JzZU84a1Y5eXlyNWdPYnlkZ001OWpCUUoK",
+      "endpoints": ["https://github.com/J-manLans/TimeFold/releases/latest/download/latest.json"],
+      "requireSignedVersion": true
+    }
   }
 }

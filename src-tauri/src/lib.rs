@@ -17,12 +17,14 @@ const SETTINGS_FILE: &str = "settings.json";
 //                 Init
 // ======================================
 
-/// Builds the app: the opener plugin (the releases page in the browser), the dialog plugin (the handover's save and open
+/// Builds the app: the updater plugin (a newer release, checked against the signing key's public half in
+/// tauri.conf.json), the opener plugin (the releases page in the browser), the dialog plugin (the handover's save and open
 /// dialogs), the log plugin in debug builds, the commands the interface may invoke, then the window from
 /// tauri.conf.json. Used once, by `main`, when the app starts.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {

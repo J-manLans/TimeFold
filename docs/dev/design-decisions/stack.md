@@ -124,8 +124,9 @@ installer's page for an older version ("Avinstallera inte") keeps Tauri's words:
 
 Every release is signed with a key pair of the owner's own, made once on the dev machine. The public key is in
 `tauri.conf.json` and so in every installed app; the private key and its password are two GitHub secrets, which the
-build reads to sign, with a backup of both in the owner's password manager; never in the repo, which is public. An
-update whose signature does not match the app's public key is refused.
+build reads to sign, with no copy kept elsewhere once a build has signed; never in the repo, which is public. An update
+whose signature does not match the app's public key is refused, and so is one whose signature names another version than
+the one announced, so an older release cannot be passed off as newer.
 
 **Why:** the dual-boot Windows has no dev setup and should never need one; it only receives a finished app, as the work
 machine will every time the app changes. A tag builds only what the owner means to use. Releases for Linux too mean the
@@ -136,13 +137,14 @@ patch within one lets the owner try what is built on both machines while each re
 app standing alone, without the Excel backup. The `.exe` installs on a work machine without admin rights; the `.msi`
 costs nothing to build and keeps a wider rollout open. The draft stays as a check before both machines are offered a
 release. An updater fetches and runs a program with nobody looking, so a swapped file on GitHub or on the way would run
-on both machines: the signature proves the owner built it, which HTTPS alone cannot. The backup keeps a lost secret from
-costing an install by hand on each machine, which a new key pair would.
+on both machines: the signature proves the owner built it, which HTTPS alone cannot. A lost secret costs only a new key
+pair, a release with its public key and one install by hand on each machine, so no backup is kept to guard against it.
 
 **Rejected:** building on Windows: a second dev setup to keep up. A build on every push: slow, and installers nobody
 meant to use. The `.exe` alone: no backup if it fails, and no form for an IT department. A per-user `.msi`: Tauri's
 installs per machine. The AppImage on Linux, which updates without a password: a loose file with no menu entry. Drafts
-until `1.0.0`: the updater cannot see them.
+until `1.0.0`: the updater cannot see them. A backup of the private key: one more copy to keep safe, against a loss that
+costs fifteen minutes.
 
 **Revisit if:** the app is rolled out at the school, whose IT may rather push each installer itself ("The app for the
 whole school", in `codebase-ideas.md`).
