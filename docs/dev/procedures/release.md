@@ -27,7 +27,8 @@ between two, and `1.0.0` the day the app is finished and the Excel backup goes.
 5. **Watch the build** on the repo's Actions page. It first checks that the tag and the three versions agree, then
    builds on Windows and on Linux, each in about ten to fifteen minutes.
 6. **Read the draft:** on the releases page, the draft "TimeFold v0.1.0" holds the installers: for Windows a
-   `-setup.exe` and an `.msi`, for Linux a `.deb`, an `.rpm` and an `.AppImage`. Only the owner sees a draft.
+   `-setup.exe` and an `.msi`, for Linux a `.deb`, an `.rpm` and an `.AppImage`; each with its signature, a `.sig`; and
+   `latest.json`, the file the updater reads. Only the owner sees a draft.
 7. **Try it on one machine** from the draft: on Windows the `-setup.exe` (the `.msi`, with admin rights, only if it
    fails, and never both on one machine), on Linux the `.deb`. A newer installer updates the program in place and leaves
    the record, its copies and the settings untouched.
