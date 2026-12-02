@@ -44,9 +44,10 @@ the app is built: the app uses the most robust tool or element for each job, wha
 screen's values come from it until the screen is built, then live in the code, where the owner tunes them ("The look is
 a few scales, picked in each part", in `design-decisions/`); it follows the app's look, not its numbers: when something
 visible changes in the app (a part added, removed or drawn another way), the prototype gets the same change, while exact
-values and the code's structure are patched in only when a design pass there needs them. It goes once the finished app
-has been validated. A sketch, a quick try of one look, holds nothing the docs need: the decision it serves holds every
-number it settles until the code holds them, and it is deleted once the code it previews is built; `git log` keeps it.
+values and the code's structure are patched in only when a design pass there needs them. It stays after the app is
+finished, as the place to try a change before it is built. A sketch, a quick try of one look, holds nothing the docs
+need: the decision it serves holds every number it settles until the code holds them, and it is deleted once the code it
+previews is built; `git log` keeps it.
 
 `README.md` and `CONTRIBUTING.md`, when they exist, are for people outside the project.
 
@@ -141,7 +142,10 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
   owner pulls with `git pull --rebase`. Docs about code still go with that code.
 - **The message is the record:** what changed, why, and what was run to check it, or that nothing was run.
 - **Cite an unmerged commit by its title,** since rebase merges change hashes.
-- Each phase on a small branch off `main`, merged back by pull request with rebase.
+- **Each phase on a small branch off `main`, merged back by pull request with rebase.** The merge copies the branch's
+  commits onto `main` under new hashes, so a branch that is kept moves onto `main` before its next commit, release or
+  not, or the next pull request lists the old ones again and conflicts. The steps: "Within a phase", in
+  `docs/dev/procedures/release.md`.
 
 ## How to work with the owner
 

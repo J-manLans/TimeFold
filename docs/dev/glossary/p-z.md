@@ -24,7 +24,7 @@ that can be used ("The look: a fresh display face, mono text and soft buttons").
 isolated; only one with expected hours has a balance.
 
 **Prototype.** The app's screens as tuned before they are built, `docs/vision/prototype.html`: the north star for the
-look beside the vision, kept until the finished app has been validated. Not a **Sketch**.
+look beside the vision, kept after the app is finished to try changes in. Not a **Sketch**.
 
 **Prune.** Removing the record's oldest whole months, past three years: automatically at the day's first start, a month
 at a time, or on the owner's yes with the setting off; the balance and ceiling hours at the cut become opening figures

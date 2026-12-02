@@ -60,12 +60,20 @@ title.
 - A first install starts fresh or imports
 - A record that cannot be read offers the newest copy
 
-### [Stack](stack.md)
+### Stack (`stack/`)
+
+**[The tools](stack/tools.md)**
 
 - Tauri, desktop on Windows and Linux
 - Svelte with TypeScript for the interface
 - Rust touches the disk; TypeScript knows the record
+
+**[The record's file](stack/record.md)**
+
 - The record is one JSON file
+
+**[Releases and the updater](stack/releases.md)**
+
 - The app reaches each machine as an installer from a GitHub release
 
 ### Code (`code/`)

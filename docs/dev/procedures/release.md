@@ -43,7 +43,8 @@ around them:
 - **Before:** everything on the branch goes out, so nothing on it is half-built: each thing begun is finished, with what
   depends on it, or taken out. A release with a new record version is not undone by installing the old one, which
   refuses the record.
-- **After the tag is pushed,** and before any new commit, a phase branch that is kept moves onto `main`. Merging with
+- **After the merge,** and before any new commit, a phase branch that is kept moves onto `main`, as after every rebase
+  merge, release or not ("Commits", in `AGENTS.md`); in a release it can wait until the tag is pushed. Merging with
   rebase gave `main` copies of its commits under new hashes, so without this the next pull request lists the old ones
   again and can conflict:
   1. `git switch` to the phase branch, then `git fetch` and `git status`: the working tree is clean, and the branch is

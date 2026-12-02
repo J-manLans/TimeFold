@@ -122,8 +122,9 @@ owner's:
 4. **Hardening.** A Content Security Policy in `tauri.conf.json`, now `null`, tested against the pointer light and the
    fonts; the Rust side refusing a copy's date not shaped `YYYY-MM-DD`; two-factor login on the GitHub account the
    installers come from.
-5. **Updating.** The updater, planned for Reports, signs releases with a key of its own, kept out of the repo. For
-   machines IT installs, IT may rather push each `.msi` itself; asked of IT.
+5. **Updating.** The updater signs releases with the owner's key, kept out of the repo; another machine takes updates
+   once its first version is installed by hand. For machines IT installs, IT may rather push each `.msi` itself; asked
+   of IT.
 6. **Upkeep.** Who answers questions and fixes faults, and on whose time. Agreed with the school before the rollout,
    with what upkeep covers (faults, new Windows versions, small requests) and what is new work.
 7. **Phones.** The others want it on Android or iPhone. Tauri builds the same app for both: Android on the owner's Linux

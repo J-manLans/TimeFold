@@ -54,4 +54,5 @@ owner's rules", in `design-decisions/`), and becomes a test when its part is bui
 ## The file is the reference
 
 No screenshots or exported copies: a picture goes stale at the first tweak, and the HTML already holds every value. The
-agent reads the values from the file, through the decision that holds their numbers.
+README's pictures of the finished app are for people outside the project, not a reference for design work. The agent
+reads the values from the file, through the decision that holds their numbers.
