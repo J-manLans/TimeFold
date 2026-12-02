@@ -19,8 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 6: Reports: `v0.5.1` is released and installed at home; the updater is written. Next its first release, installed
-by hand on both machines, and a second to see an update; at work, the import seen and the report printed on Windows.
+Phase 6: Reports: `v0.5.3` is released, and installed at home by the updater. Next at work: `v0.5.2` installed by hand,
+then the update to `v0.5.3` taken from the offer, the import seen and the report printed on Windows.
 
 ## The phases
 
@@ -38,7 +38,7 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 **Settle first:** nothing is left.
 
 1. `[written]` `[tests]` `[seen: linux]` Clicks saved as the minute on the clock, first, so as few months as possible
-   have seconds in them. Once `v0.5.1` is installed at work, the owner sets to ":00" the seconds clicked before the
+   have seconds in them. Once `v0.5.3` is installed at work, the owner sets to ":00" the seconds clicked before the
    update, in an exported file imported on both.
 2. `[written]` `[tests]` The record's next version, both its additions at once, so both machines are updated once: the
    owner's name, asked at the onboarding ("Ditt namn?") and a row or a clash at import; and the month the ceiling's
@@ -51,9 +51,10 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 4. `[written]` `[tests]` `[seen: linux]` The report's full lists, on pages of their own: janitor work and "Särskilda
    uppdrag", a row per profile and day, with "rättad", the reasons and the totals, laid out and paged as in the
    prototype. Printed on Windows too.
-5. `[written]` `[tests]` The updater, built in learning mode, then vibe mode: the signing key and its secrets, the
-   plugin, the build's signed installers and `latest.json`, and the offer on the menu's panel at start, also from the
-   refused newer record.
+5. `[written]` `[tests]` `[seen: linux]` The updater, built in learning mode, then vibe mode: the signing key and its
+   secrets, the plugin, the build's signed installers and `latest.json`, and the offer on the menu's panel at start,
+   also from the refused newer record. Seen on Linux: `v0.5.3` offered to `v0.5.2` and installed through the password
+   box. On Windows too, and not yet seen anywhere: "Senare", a failed install and the newer record's "Installera".
 6. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
    the window's least size.
 7. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
