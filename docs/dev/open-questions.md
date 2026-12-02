@@ -4,20 +4,6 @@ What is not decided, grouped under the phase that needs the answer, so a phase's
 entry: what is known, the options, the date raised, and **See:** the decisions it touches. An answered question leaves;
 its answer goes to `design-decisions/`. A question half answered stays with what is left of it.
 
-## Phase 6: Reports
-
-### How the updater reaches both machines (2026-11-28)
-
-The updater ("The app reaches each machine as an installer from a GitHub release") reads a small file attached to the
-release, so a release it finds must be published, not a draft as before `1.0.0`: the release procedure changes. Its
-updates are signed with a key of the owner's own, kept as a GitHub secret. Tauri's updater has long updated the AppImage
-on Linux; whether it updates a `.deb` install, which the home machine uses, is not checked yet; Windows is the common
-path. The first version with the updater is installed by hand, once. Because of the updater, the Windows installer's
-page for an older version ("Avinstallera inte") keeps Tauri's words: a normal update never shows it. Open: the Linux
-install it updates, and the release steps around publishing.
-
-**See:** The app reaches each machine as an installer from a GitHub release.
-
 ## Later, phase not chosen
 
 ### A second profile with a balance (2026-11-26)

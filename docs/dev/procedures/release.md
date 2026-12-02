@@ -27,11 +27,12 @@ between two, and `1.0.0` the day the app is finished and the Excel backup goes.
 5. **Watch the build** on the repo's Actions page. It first checks that the tag and the three versions agree, then
    builds on Windows and on Linux, each in about ten to fifteen minutes.
 6. **Read the draft:** on the releases page, the draft "TimeFold v0.1.0" holds the installers: for Windows a
-   `-setup.exe` and an `.msi`, for Linux a `.deb`, an `.rpm` and an `.AppImage`. Before `1.0.0` it stays a draft, which
-   only the owner sees, and the installers are downloaded from it; from `1.0.0` it is read over, then "Publish release".
-7. **Install** on each machine from the release, draft or published: on Windows the `-setup.exe` (the `.msi`, with admin
-   rights, only if it fails, and never both on one machine), on Linux the `.deb`. A newer installer updates the program
-   in place and leaves the record, its copies and the settings untouched.
+   `-setup.exe` and an `.msi`, for Linux a `.deb`, an `.rpm` and an `.AppImage`. Only the owner sees a draft.
+7. **Try it on one machine** from the draft: on Windows the `-setup.exe` (the `.msi`, with admin rights, only if it
+   fails, and never both on one machine), on Linux the `.deb`. A newer installer updates the program in place and leaves
+   the record, its copies and the settings untouched.
+8. **Publish:** "Publish release" on the draft. Every release is published: the updater sees only published ones. Then
+   the other machine installs it as in step 7, or through the app's offer once the app has the updater.
 
 ## Within a phase
 
@@ -62,4 +63,4 @@ The tag is set by hand on `main`, never with `npm version`, which tags the commi
 commit changes identity when the branch is merged with rebase, so the tag would point at a commit `main` does not have.
 
 - **A build fails on one machine:** its log is on the Actions page, under the failed job. The other still finishes; the
-  draft is used, or published, only once both installers are there.
+  draft is tried, or published, only once both installers are there.
