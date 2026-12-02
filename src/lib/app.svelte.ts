@@ -53,6 +53,7 @@ import {
   saveSettings,
   type Copy,
 } from '$lib/modules/shared/storage'
+import { findUpdate, installUpdate, restart, type Found, type UpdatePanel } from '$lib/modules/shared/updater'
 
 import { monthReport, type Report } from '$lib/modules/report/report'
 
@@ -151,8 +152,12 @@ class AppState {
    * was ("A running entry from an earlier day asks")
    */
   late = $state<Entry | null>(null)
-  /** The menu's panel while it is locked open, at the first start or a record that cannot be read; null otherwise */
+  /** The menu's panel while it is locked open, at the first start, a record that cannot be read or an update */
   panel = $state<LockedPanel | null>(null)
+  /** The update on the locked panel, from its offer to its end, or null when none shows */
+  update = $state<UpdatePanel | null>(null)
+  /** A newer release found at start, held until the popup for a running entry from an earlier day is answered */
+  #offered: Found | null = null
   /** The edit popup's entry or gap, while it is open */
   editing = $state<Editing | null>(null)
   /** The entry a save from "Visa alla" left outlined there, until another row opens or the list closes */
@@ -218,6 +223,7 @@ class AppState {
       return
     }
     this.#ready(result.record)
+    void this.#lookForUpdate()
     // The day's copy, from the file that has just passed the check; a copy that fails does not stop the app, but then
     // nothing is pruned, since the copy is the prune's safety
     try {
@@ -246,6 +252,7 @@ class AppState {
    */
   async stopLate(): Promise<void> {
     this.late = null
+    this.#offerUpdate()
     if (this.record === null) return
     const done = stopRunning(this.record, new Date())
     if (done.click === null) return
@@ -261,6 +268,7 @@ class AppState {
   keepLate(): void {
     if (this.late) this.#lateKept = { entry: this.late.id, day: localDay(Date.now()) }
     this.late = null
+    this.#offerUpdate()
     void this.#saveMachine()
   }
 
@@ -549,6 +557,36 @@ class AppState {
     await saveRecord(record)
   }
 
+  /**
+   * "Installera", on the update's offer, on a record from a newer version or in the import's popup for a file of one:
+   * the panel, locked open if it is not, says "Hämtar…" while the release is fetched and installed, then "Startar om…"
+   * as the new version starts; or the failure. On Windows the installer closes the app itself. Used by those buttons and
+   * by "Försök igen"
+   */
+  async installUpdate(): Promise<void> {
+    const forNewer = this.recovery === 'newer'
+    this.update = {
+      step: 'fetching',
+      version: this.update?.version ?? '',
+      installed: this.update?.installed ?? '',
+      forNewer,
+    }
+    this.panel ??= { ...PANEL_OPEN }
+    // The dev app is not installed from a release, so it has nothing to update
+    const installed = !import.meta.env.DEV && (await installUpdate())
+    if (!installed) {
+      this.update = { ...this.update, step: 'failed' }
+      return
+    }
+    this.update = { ...this.update, step: 'restarting' }
+    await restart()
+  }
+
+  /** "Senare" on the offer, or "Stäng" after a failed install: the panel's ending begins. Used by those buttons */
+  closeUpdate(): void {
+    if (this.panel !== null) this.panel = { ...this.panel, ending: true }
+  }
+
   /** The locked panel's ending moves on a step. Used by the onboarding's and recovery's timelines: { folded: true } */
   stepPanel(step: Partial<LockedPanel>): void {
     if (this.panel !== null) this.panel = { ...this.panel, ...step }
@@ -557,10 +595,33 @@ class AppState {
   /** The locked panel's ending is over: the app is ready to clock. Used by the timelines, last */
   unlock(): void {
     this.panel = null
+    this.update = null
     this.recovery = null
     this.copyDay = null
     this.problem = null
     this.phase = 'ready'
+  }
+
+  /**
+   * The newest published release looked for once the app has opened on its record, and offered when it is newer; with
+   * no network, nothing is offered. The dev app is not installed from a release, so it never looks. Used by `load`
+   */
+  async #lookForUpdate(): Promise<void> {
+    if (import.meta.env.DEV) return
+    this.#offered = await findUpdate()
+    this.#offerUpdate()
+  }
+
+  /**
+   * The release found offered on the locked panel, once the popup for a running entry from an earlier day is answered,
+   * since that one must be answered first. Used by `#lookForUpdate` and by that popup's answers
+   */
+  #offerUpdate(): void {
+    if (this.#offered === null || this.late !== null || this.panel !== null) return
+    const { version, installed } = this.#offered
+    this.#offered = null
+    this.update = { step: 'offer', version, installed, forNewer: false }
+    this.panel = { ...PANEL_OPEN }
   }
 
   /**

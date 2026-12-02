@@ -14,7 +14,7 @@ with a comment saying what they do; why the code is as it is lives in `design-de
 3. `index.html` loads `src/main.ts`, which imports the styles and mounts `src/App.svelte`.
 4. `App.svelte` is the main screen. It reads and changes the app's state only through `app` in `lib/app.svelte.ts`,
    whose actions apply the rules in `lib/modules/` and save through `lib/modules/shared/storage.ts`, the only file that
-   calls the Rust half.
+   calls the Rust half's commands; `lib/modules/shared/updater.ts` alone calls the updater and the restart.
 
 `npm run tauri build` does the same with Vite's built files in `dist/`, and packages the app.
 
@@ -32,7 +32,7 @@ with a comment saying what they do; why the code is as it is lives in `design-de
   wheel's drawings, `BarDrawing` and `WheelDrawing`).
 - `lib/modules/`: the logic in TypeScript, in the same folders as the components that use it; a module that gains a user
   in another part moves to `shared/`, where the record's shape and check (`record.ts`), the counting (`counting.ts`),
-  the colours (`colours.ts`) and the storage live.
+  the colours (`colours.ts`), the storage and the updater (`updater.ts`) live.
 - `styles/design-tokens.css`: the look's scales, its colours, and the values several parts share or the code reads ("The
   look is a few scales, picked in each part"); `styles/base.css`: the reset, the fonts, the body, the surfaces' colours
   under each `data-surface`, the shared looks (`.tag`, `.button-small`, `.field`, `.dropdown`, `.caps`, `.plastic`,

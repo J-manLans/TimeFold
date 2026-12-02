@@ -2,30 +2,18 @@
   The screen for a record that cannot be read ("A record that cannot be read offers the newest copy"), in the menu's
   panel locked open: what happened, what is offered, the choices and a quiet note, centred. A broken file with a copy
   offers "Använd kopian", the dashboard showing the copy meanwhile; one without a copy offers "Starta nytt", the
-  onboarding from its balance; a newer record offers "Hämta senaste", which opens the releases page and closes the app.
-  "Importera" reads a handover file in place of the broken record ("Handover between machines"); it, like "Använd
-  kopian", saves, and the panel closes as the menu closes.
+  onboarding from its balance; a newer record offers "Installera", which goes on into the update's steps. "Importera"
+  reads a handover file in place of the broken record ("Handover between machines"); it, like "Använd kopian", saves,
+  and the panel closes as the menu closes. The update shows here too ("The app reaches each machine as an installer
+  from a GitHub release"): its offer with "Installera" and "Senare", then its steps, each one's words in place of the
+  last; "Senare", and "Stäng" after a failure, close the panel as the copy does.
 -->
 <script lang="ts" module>
-  import { getCurrentWindow } from '@tauri-apps/api/window'
-  import { openUrl } from '@tauri-apps/plugin-opener'
-
-  /** The repo's releases page, where every version's installers are */
-  const RELEASES = 'https://github.com/J-manLans/TimeFold/releases'
-
-  /**
-   * "Hämta senaste": the releases page opened and the app closed, so the installer can replace it. Used here and by the
-   * import's popup for a file of a newer version
-   */
-  export async function fetchLatest(): Promise<void> {
-    await openUrl(RELEASES)
-    await getCurrentWindow().close()
-  }
-
   const COPY = {
     title: 'Programmet kunde ej startas.',
     main: 'Använd kopian',
     importable: true,
+    later: false,
     note: 'Inget ändras förrän du väljer.',
   }
 
@@ -36,16 +24,18 @@
       'importerade, eller starta om och fyll i för hand om något försvann.',
     main: 'Starta nytt',
     importable: true,
+    later: false,
     note: 'Den skadade filen ersätts när du är klar.',
   }
 
   /** A file of a newer version, at start-up or at import: the same words and button in both ("Handover between machines") */
   export const NEWER = {
     title: 'Din fil kommer från en nyare version.',
-    line: 'Den här versionen av TimeFold kan inte öppna den. Hämta den senaste versionen och starta appen igen.',
-    main: 'Hämta senaste',
+    line: 'Den här versionen av TimeFold kan inte öppna den. Installera den senaste versionen.',
+    main: 'Installera',
     importable: false,
-    note: 'Appen stängs när du klickar på ”HÄMTA SENASTE”, så att du kan installera om.',
+    later: false,
+    note: 'Appen startar om när den nya versionen är installerad.',
   }
 </script>
 
@@ -53,12 +43,14 @@
   import { onMount } from 'svelte'
   import { app } from '$lib/app.svelte'
   import { dayInWords } from '$lib/modules/shared/dates'
+  import { updateWords } from '$lib/modules/shared/updater'
   import ChoiceButton from '$lib/components/shared/ChoiceButton.svelte'
 
   // === State ===
 
   let main: ChoiceButton | undefined = $state()
   let words = $derived.by(() => {
+    if (app.update !== null) return { ...updateWords(app.update), importable: false }
     if (app.recovery === 'newer') return NEWER
     if (app.recovery === 'bare') return BARE
     const where = app.stacked ? 'ovanför' : 'till höger'
@@ -75,21 +67,43 @@
     main?.focus()
   })
 
+  // A failed update's button takes the focus as it appears, as the panel's first button did
+  $effect(() => {
+    if (app.update?.step === 'failed') main?.focus()
+  })
+
   // === Helpers ===
 
-  /** The main button pressed: the copy taken, the onboarding begun, or the update fetched. Used by the main button */
+  /**
+   * The main button pressed: the copy taken, the onboarding begun, or the update installed, tried again or closed after
+   * a failure. Used by the main button
+   */
   async function choose(): Promise<void> {
-    if (app.recovery === 'bare') {
-      app.startFresh()
+    if (app.update?.step === 'failed' && !app.update.forNewer) {
+      close()
       return
     }
-    if (app.recovery === 'newer') {
-      await fetchLatest()
+    if (app.update !== null || app.recovery === 'newer') {
+      await app.installUpdate()
+      return
+    }
+    if (app.recovery === 'bare') {
+      app.startFresh()
       return
     }
     // "Använd kopian": a repair, not a welcome. The copy is saved and the panel closes as the menu closes, the screen
     // ready once it has folded
     await app.useCopy()
+    app.stepPanel({ folded: true })
+    setTimeout(() => app.unlock(), time('--speed-ui'))
+  }
+
+  /**
+   * "Senare", or "Stäng" after a failed update: the panel closes as the menu closes, as for the copy, and the screen is
+   * ready once it has folded. Used by those buttons and by `choose`
+   */
+  function close(): void {
+    app.closeUpdate()
     app.stepPanel({ folded: true })
     setTimeout(() => app.unlock(), time('--speed-ui'))
   }
@@ -116,13 +130,23 @@
     <h2>{words.title}</h2>
     <p class="line">{words.line}</p>
   </div>
-  <div class="choices">
-    <ChoiceButton label={words.main} onclick={choose} bind:this={main} />
-    {#if words.importable}
-      <ChoiceButton label="Importera" tip="från fil" onclick={importFile} />
-    {/if}
-  </div>
-  <p class="note">{words.note}</p>
+  <!-- While the update fetches and restarts there is no button, and no room left for one -->
+  {#if words.main || words.importable || words.later}
+    <div class="choices">
+      {#if words.main}
+        <ChoiceButton label={words.main} onclick={choose} bind:this={main} />
+      {/if}
+      {#if words.importable}
+        <ChoiceButton label="Importera" tip="från fil" onclick={importFile} />
+      {/if}
+      {#if words.later}
+        <ChoiceButton label="Senare" onclick={close} />
+      {/if}
+    </div>
+  {/if}
+  {#if words.note}
+    <p class="note">{words.note}</p>
+  {/if}
 </div>
 
 <style>
