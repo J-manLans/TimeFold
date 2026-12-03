@@ -247,6 +247,9 @@ Each mistake that once cost a wrong conclusion gets a one-line warning here.
   `:root[data-stacked]` wraps it in `:where()`, or it outranks the states it used to yield to.
 - **A docs edit and its commit run as one chain that stops at the first failure,** so a commit never names docs it does
   not hold.
+- **An amend takes only the session's own commit, and never from a shallow clone:** amending another session's commit
+  breaks "one commit per batch", and in a clone holding one commit the amend drops its parent, so the force-push cuts
+  the branch off from `main`. Run `git fetch --unshallow` first, or make a new commit.
 
 ## Traps
 
