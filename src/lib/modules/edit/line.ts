@@ -248,9 +248,8 @@ export function dragTo(state: LineState, drag: Drag, at: number): LineState {
   const step = SNAP_MINUTES * MINUTE
   let low = wallBefore(state)
   let high = wallAfter(state)
-  // An entry moved clear of where it started meets its original as a neighbour of its own profile, when the original
-  // has time to give back: one of 0 minutes is no neighbour, so a handle never docks back onto its odd minute
-  const hadTime = !state.isNew && state.originalEnd > state.originalStart
+  // An entry moved clear of where it started meets its original as a neighbour of its own profile
+  const hadTime = isOriginalNeighbour(state)
   if (hadTime && drag.grip === 'start' && drag.startWas >= state.originalEnd) low = Math.max(low, state.originalEnd)
   if (hadTime && drag.grip === 'end' && drag.endWas <= state.originalStart) high = Math.min(high, state.originalStart)
   // An open gap's edges stay inside the entry; one reaches the entry's end only while the other part keeps a minute,
@@ -397,7 +396,7 @@ export function blockedProfile(state: LineState): string | null {
  * @returns the original's stretch, or null when the entry is not on its edge
  */
 export function originalDocked(state: LineState): View | null {
-  if (state.isNew || state.placing) return null
+  if (state.placing || !isOriginalNeighbour(state)) return null
   if (state.start !== state.originalEnd && state.end !== state.originalStart) return null
   return { from: state.originalStart, to: state.originalEnd }
 }
@@ -710,6 +709,15 @@ function fillsGap(state: LineState): boolean {
   return (isInward(state) || state.fill !== null) && state.mode === 'gap'
 }
 
+/**
+ * Whether the entry's original counts as a neighbour once the entry has moved clear of it: only when it has time to
+ * give back, so one of 0 minutes is none and a handle never docks onto its odd minute. Used by the drag's walls, the
+ * original's outline and the take-back on let go
+ */
+function isOriginalNeighbour(state: LineState): boolean {
+  return !state.isNew && state.originalEnd > state.originalStart
+}
+
 /** Whether a neighbour has been taken in, by its id. Used for the walls and the save */
 function isJoined(state: LineState, span: Span): boolean {
   return state.joinsBefore.some((j) => j.id === span.id) || state.joinsAfter.some((j) => j.id === span.id)
@@ -887,8 +895,9 @@ function releaseJoins(state: LineState): LineState {
  * its profile, it takes that neighbour in, its handle moving to the neighbour's far end
  */
 function absorb(state: LineState): LineState {
-  if (!state.isNew && state.start === state.originalEnd) return { ...state, start: state.originalStart }
-  if (!state.isNew && state.end === state.originalStart) return { ...state, end: state.originalEnd }
+  const original = isOriginalNeighbour(state)
+  if (original && state.start === state.originalEnd) return { ...state, start: state.originalStart }
+  if (original && state.end === state.originalStart) return { ...state, end: state.originalEnd }
   const docks = docked(state)
   const next = { ...state, joinsBefore: [...state.joinsBefore], joinsAfter: [...state.joinsAfter] }
   if (docks.before && state.prev) {
