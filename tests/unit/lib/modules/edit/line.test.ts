@@ -778,6 +778,12 @@ describe('a dragged handle gets no nearer the other than the last mark a minute 
     expect(drag(onMark, 'start', t('21:00')).start).toBe(t('20:55'))
   })
 
+  it('never docks back onto a 0-minute original: 21:27–21:27, start to 21:20, end in to 21:25, then out again', () => {
+    const shrunk = drag(drag(openLine(span('21:27', '21:27'), [], t('22:00')), 'start', t('21:20')), 'end', t('21:25'))
+
+    expect(drag(shrunk, 'end', t('21:28')).end).toBe(t('21:30'))
+  })
+
   it('passes 21:01 on the way: 21:01–21:01, its end dragged to 21:10, then its start back from 21:05', () => {
     const grown = drag(openLine(span('21:01', '21:01'), [], t('22:00')), 'end', t('21:10'))
     const held = grab(grown, 'start')
