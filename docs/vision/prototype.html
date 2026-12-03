@@ -2590,6 +2590,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
         // Grown from a circle the first time it is drawn, not at every step
         if (ed.pillGrow && !still()) { hd.classList.add("shut", "fresh"); void hd.offsetWidth; hd.classList.remove("shut"); }
       }
+      // Handles at one time share one label, centred over them
+      if (h[0] === "b" && ed.s === ed.en) return;
       var lb = document.createElement("span"); lb.className = "ed-hlabel"; lb.dataset.k = h[0]; lb.textContent = clock(new Date(h[1])); lb.style.left = pct(h[1]); line.appendChild(lb);
     });
     // Handles closer than a label's width: the labels lean away from each other, the start's ending at its handle and

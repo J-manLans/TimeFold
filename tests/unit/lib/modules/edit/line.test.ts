@@ -20,6 +20,7 @@ import {
   openLine,
   pickProfile,
   place,
+  pulledGrip,
   resultParts,
   segments,
   setBreak,
@@ -82,14 +83,14 @@ function colours(state: LineState): string[] {
 // === Tests ===
 
 describe('a handle moves its end, snapped to 5 minutes, and stops at walls', () => {
-  it("snaps to the entry's own end as it was too: 18:00–19:47, its end dragged from 19:45 on, lands on 19:45, 19:47, 19:50", () => {
+  it("lands on the marks only, not on the entry's own odd minute: 18:00–19:47, its end dragged from 19:45 on, lands on 19:45, 19:45, 19:50", () => {
     const line = drag(openLine(span('18:00', '19:47'), [], t('21:00')), 'end', t('19:45'))
     const held = grab(line, 'end')
     const at = (time: number): number => (held ? dragTo(line, held, time).end : 0)
 
     expect([at(t('19:45') + 20_000), at(t('19:46') + 40_000), at(t('19:49'))]).toEqual([
       t('19:45'),
-      t('19:47'),
+      t('19:45'),
       t('19:50'),
     ])
   })
@@ -442,6 +443,19 @@ describe('each part of a divided entry owns its break, spilling only until a tag
 })
 
 describe("a clicked handle's pill steps by the minute", () => {
+  it('steps the start with − and the end with + on 20:00–20:00, whichever pill is open', () => {
+    const line = openLine(span('20:00', '20:00'), [], t('21:00'))
+
+    expect(times([stepHandle(line, 'end', -1)].map((l) => ({ from: l.start, to: l.end })))).toEqual(['19:59–20:00'])
+    expect(times([stepHandle(line, 'start', 1)].map((l) => ({ from: l.start, to: l.end })))).toEqual(['20:00–20:01'])
+  })
+
+  it('never steps a handle against its sign: + on the start of an entry running since this minute stays', () => {
+    const running = openLine(live('20:00', '20:00'), [], t('20:00'), true)
+
+    expect(stepHandle(running, 'start', 1).start).toBe(t('20:00'))
+  })
+
   it('steps 10:05 three times to 10:08', () => {
     let line = openLine(span('10:05', '11:00'), [], t('17:00'))
     for (let i = 0; i < 3; i++) line = stepHandle(line, 'start', 1)
@@ -694,6 +708,83 @@ describe('the original is outlined while an entry moved clear of it docks onto i
     expect(originalDocked(holding)).toEqual({ from: t('08:00'), to: t('10:00') })
     expect(times(resultParts(letGo(holding)))).toEqual(['08:00–13:00'])
     expect(colours(letGo(holding))).toEqual(['keep 08:00–10:00', 'add 10:00–13:00'])
+  })
+})
+
+describe('an entry of 0 minutes has not moved clear of its original', () => {
+  it('drags the start of an entry running since this minute back: a nudge hops it to 10:05, further it snaps', () => {
+    const running = openLine(live('10:07', '10:07'), [], t('10:07'), true)
+
+    expect(drag(running, 'start', t('10:06')).start).toBe(t('10:05'))
+    expect(drag(running, 'start', t('09:57')).start).toBe(t('09:55'))
+  })
+
+  it('drags both handles of an entry started and stopped in the same minute', () => {
+    const line = openLine(span('10:07', '10:07'), [], t('17:00'))
+
+    expect(drag(line, 'start', t('09:57')).start).toBe(t('09:55'))
+    expect(drag(line, 'end', t('10:18')).end).toBe(t('10:20'))
+  })
+
+  it('picks the handle by the way it is pulled: 20:55–20:55 stopped now, pulled left moves its start to 20:50', () => {
+    const line = openLine(span('20:55', '20:55'), [], t('20:55'))
+    const left = pulledGrip(line, 'end', -1)
+
+    expect(left).toBe('start')
+    expect(pulledGrip(line, 'end', 1)).toBe('end')
+    expect(drag(line, left, t('20:54')).start).toBe(t('20:50'))
+  })
+
+  it('keeps the handle pressed once the handles are apart, and on a running entry', () => {
+    const apart = openLine(span('10:00', '10:30'), [], t('17:00'))
+    const running = openLine(live('20:55', '20:55'), [], t('20:55'), true)
+
+    expect(pulledGrip(apart, 'end', -1)).toBe('end')
+    expect(pulledGrip(running, 'start', 1)).toBe('start')
+  })
+})
+
+describe('a dragged handle gets no nearer the other than the last mark a minute short of it', () => {
+  it('lands on 10:05 when the end of 10:02–10:04 is dragged in', () => {
+    const line = openLine(span('10:02', '10:04'), [], t('17:00'))
+
+    expect(drag(line, 'end', t('10:03')).end).toBe(t('10:05'))
+  })
+
+  it('lands on 20:40 when the start of an entry running since 20:43 is nudged, not on 20:35', () => {
+    const running = openLine(live('20:43', '20:43'), [], t('20:43'), true)
+
+    expect(drag(running, 'start', t('20:42')).start).toBe(t('20:40'))
+  })
+
+  it('stays on 20:50 through every move of one nudge on an entry running since 20:51', () => {
+    const running = openLine(live('20:51', '20:51'), [], t('20:51'), true)
+    const nudged = turn(running, 'start', t('20:51') - 5_000, t('20:51') - 10_000, t('20:51') - 15_000)
+
+    expect(nudged.start).toBe(t('20:50'))
+  })
+
+  it("lands on 10:00, not on the entry's own 10:02: 10:02–10:07, its start dragged to 10:02", () => {
+    const line = openLine(span('10:02', '10:07'), [], t('17:00'))
+
+    expect(drag(line, 'start', t('10:02')).start).toBe(t('10:00'))
+  })
+
+  it('reaches 21:00 with the end at 21:01, and 20:55 with the end on 21:00', () => {
+    const offMark = openLine(span('20:55', '21:01'), [], t('22:00'))
+    const onMark = openLine(span('20:55', '21:00'), [], t('22:00'))
+
+    expect(drag(offMark, 'start', t('21:01')).start).toBe(t('21:00'))
+    expect(drag(onMark, 'start', t('21:00')).start).toBe(t('20:55'))
+  })
+
+  it('passes 21:01 on the way: 21:01–21:01, its end dragged to 21:10, then its start back from 21:05', () => {
+    const grown = drag(openLine(span('21:01', '21:01'), [], t('22:00')), 'end', t('21:10'))
+    const held = grab(grown, 'start')
+    const at = (time: number): number => (held ? dragTo(grown, held, time).start : 0)
+
+    expect(grown.end).toBe(t('21:10'))
+    expect([at(t('21:01') + 20_000), at(t('21:00') + 40_000)]).toEqual([t('21:00'), t('21:00')])
   })
 })
 

@@ -226,21 +226,38 @@ export function grab(state: LineState, grip: Grip): Drag | null {
 }
 
 /**
- * The handle dragged to the time under the pointer, snapped to 5 minutes of the clock, past the
- * view's ends too, the view holding still until let go. It stops at another entry, at the last 5-minute mark before a
- * running entry of its profile, at now, at its original when moved clear of it, and where the time kept could no longer
- * hold the break; dragged back to a joined neighbour's far end, it lets the neighbour go whole. A gap's edges
- * stay inside the entry and keep no distance: the dragged one snaps onto the other, even off the 5-minute marks. Used
- * on every pointer move of a drag: 08:00–12:00, its start dragged to 08:20, gives 08:20–12:00.
+ * The handle a drag or a step moves: the one pressed, or where both handles sit at one time, the one the way picks,
+ * the start earlier and the end later. Used on a drag's first move and on every step: 10:07–10:07 pulled left, or
+ * stepped with −, moves the start.
+ * @param way - -1 toward earlier, 1 toward later
+ */
+export function pulledGrip(state: LineState, pressed: Grip, way: -1 | 1): Grip {
+  if (state.running || state.start !== state.end) return pressed
+  return way < 0 ? 'start' : 'end'
+}
+
+/**
+ * The handle dragged to the time under the pointer, snapped to 5 minutes of the clock, past the view's ends too, the
+ * view holding still until let go, and never on or past the other handle. It stops at another entry, at the last
+ * 5-minute mark before a running entry of its profile, at now, at its original when moved clear of it, and where the
+ * time kept could no longer hold the break; dragged back to a joined neighbour's far end, it lets the neighbour go
+ * whole. A gap's edges stay inside the entry and keep no distance: the dragged one snaps onto the other, even off the
+ * 5-minute marks. Used on every pointer move of a drag: 08:00–12:00, its start dragged to 08:20, gives 08:20–12:00.
  */
 export function dragTo(state: LineState, drag: Drag, at: number): LineState {
   const step = SNAP_MINUTES * MINUTE
   let low = wallBefore(state)
   let high = wallAfter(state)
-  // An entry moved clear of where it started meets its original as a neighbour of its own profile
-  if (!state.isNew && drag.grip === 'start' && drag.startWas >= state.originalEnd)
+  // An entry moved clear of where it started meets its original as a neighbour of its own profile; one of 0 minutes
+  // touches its original's end before it moves, so its handle must have left its own place too
+  if (
+    !state.isNew &&
+    drag.grip === 'start' &&
+    drag.startWas >= state.originalEnd &&
+    drag.startWas > state.originalStart
+  )
     low = Math.max(low, state.originalEnd)
-  if (!state.isNew && drag.grip === 'end' && drag.endWas <= state.originalStart)
+  if (!state.isNew && drag.grip === 'end' && drag.endWas <= state.originalStart && drag.endWas < state.originalEnd)
     high = Math.min(high, state.originalStart)
   // An open gap's edges stay inside the entry; one reaches the entry's end only while the other part keeps a minute,
   // so what a let go there leaves is an entry
@@ -251,20 +268,21 @@ export function dragTo(state: LineState, drag: Drag, at: number): LineState {
     low = Math.max(low, afterShort && drag.grip === 'start' ? state.originalStart + step : state.originalStart)
     high = Math.min(high, beforeShort && drag.grip === 'end' ? state.originalEnd - step : state.originalEnd)
   }
-  const apart = open ? 0 : step
   let start = state.start
   let end = state.end
-  // While shortening, a handle keeps 5 minutes from the other, unless a wall is nearer, as after minute steps; it never
-  // passes a wall. A gap's edge snaps onto the other where that is nearer than a 5-minute mark, or the mark is past it
-  // A handle snaps to the clock's 5-minute marks and to the entry's own start and end as it was, whichever is nearer,
-  // so it can always go back exactly; a gap's edge snaps to the other edge too
-  const own = state.isNew ? [] : [state.originalStart, state.originalEnd]
+  // A handle lands on the clock's 5-minute marks only, never on or past the other handle: the nearest it gets is the
+  // last mark at least a minute short of it, unless a wall is nearer, as after minute steps; it never passes a wall.
+  // A gap's edges are walled by the entry's own start and end, and snap onto each other where that is nearer than a
+  // 5-minute mark, or the mark is past it, so meeting edges close the gap
+  const own = [state.originalStart, state.originalEnd]
   if (drag.grip === 'start') {
-    const target = open && snap(at) > state.end ? state.end : snapNear(at, open ? [...own, state.end] : own)
-    start = Math.max(Math.min(target, state.end - apart), Math.min(low, state.start))
+    const target = !open ? snap(at) : snap(at) > state.end ? state.end : snapNear(at, [...own, state.end])
+    const reach = open ? state.end : onMark(state.end - MINUTE, Math.floor)
+    start = Math.max(Math.min(target, reach), Math.min(low, state.start))
   } else {
-    const target = open && snap(at) < state.start ? state.start : snapNear(at, open ? [...own, state.start] : own)
-    end = Math.min(Math.max(target, state.start + apart), Math.max(high, state.end))
+    const target = !open ? snap(at) : snap(at) < state.start ? state.start : snapNear(at, [...own, state.start])
+    const reach = open ? state.start : onMark(state.start + MINUTE, Math.ceil)
+    end = Math.min(Math.max(target, reach), Math.max(high, state.end))
   }
   // Each try starts from the state before the move, so a gap is judged as a gap until the move is done
   const tried = (from: number, to: number): LineState => normalised({ ...state, refused: false, start: from, end: to })
@@ -292,12 +310,15 @@ export function letGo(state: LineState): LineState {
 
 /**
  * A handle stepped one minute by its pill, or by an arrow key while the pill is open ("A clicked handle steps by the
- * minute"). It meets the same walls as a drag (another entry, now, the break), and the view refits after; its seconds go to :00. Stepped onto a neighbour of its profile, it takes it in. Used by the pill's − and +:
+ * minute"). − moves earlier and + later, never the other way: with handles at one time − steps the start and + the end.
+ * It meets the same walls as a drag (another entry, now, the break), and the view refits after; its seconds go to :00.
+ * Stepped onto a neighbour of its profile, it takes it in. Used by the pill's − and +:
  * 10:05 and + three times gives 10:08.
  * @param by - -1 for −, 1 for +
  */
-export function stepHandle(state: LineState, handle: 'start' | 'end', by: -1 | 1): LineState {
-  if (state.placing || (state.running && handle === 'end')) return state
+export function stepHandle(state: LineState, pressed: 'start' | 'end', by: -1 | 1): LineState {
+  if (state.placing || (state.running && pressed === 'end')) return state
+  const handle = pulledGrip(state, pressed, by)
   let next = { ...state, refused: false }
   // An open gap's edges stay inside the entry and may meet, as in a drag
   const open = isGapOpen(state)
@@ -311,6 +332,8 @@ export function stepHandle(state: LineState, handle: 'start' | 'end', by: -1 | 1
         ? Math.min(state.originalStart + MINUTE, state.start)
         : state.originalStart
     next.start = Math.min(Math.max(moved, wallBefore(state), inside), state.end - apart)
+    // A step never moves its handle against its sign: one with no room its way stays
+    if ((next.start - state.start) * by < 0) next.start = state.start
   } else {
     const moved = minuteOf(state.end) + by * MINUTE
     const inside = !open
@@ -319,6 +342,7 @@ export function stepHandle(state: LineState, handle: 'start' | 'end', by: -1 | 1
         ? Math.max(state.originalEnd - MINUTE, state.end)
         : state.originalEnd
     next.end = Math.max(Math.min(moved, Math.max(wallAfter(state), state.end), inside), state.start + apart)
+    if ((next.end - state.end) * by < 0) next.end = state.end
   }
   next = normalised(next)
   if (!fits(next)) return { ...state, refused: true }
@@ -647,9 +671,7 @@ export function fittedView(state: LineState): View {
  * A time snapped to the nearest 5 minutes of this machine's clock. Used by drags and placing: 10:07:40 gives 10:10.
  */
 export function snap(time: number): number {
-  const step = SNAP_MINUTES * MINUTE
-  const offset = new Date(time).getTimezoneOffset() * MINUTE
-  return Math.round((time - offset) / step) * step + offset
+  return onMark(time, Math.round)
 }
 
 // ======================================
@@ -802,12 +824,22 @@ function minutesOf(part: View): number {
 }
 
 /**
- * A time snapped to the nearest 5-minute mark of the clock, or to one of `points` where that is nearer. Used by drags,
- * so a handle lands on the entry's own ends and a gap's other edge as well as on the marks: 19:46:40 with 19:47 among the
+ * A time snapped to the nearest 5-minute mark of the clock, or to one of `points` where that is nearer. Used by a gap's
+ * edges, so one lands on the other edge and the entry's own ends as well as on the marks: 19:46:40 with 19:47 among the
  * points gives 19:47
  */
 function snapNear(time: number, points: number[]): number {
   return points.reduce((best, p) => (Math.abs(time - p) < Math.abs(time - best) ? p : best), snap(time))
+}
+
+/**
+ * A time on a 5-minute mark of this machine's clock, rounded the given way. Used by `snap` and by the nearest a
+ * handle gets to the other: 10:02 floored gives 10:00, ceiled 10:05
+ */
+function onMark(time: number, round: (x: number) => number): number {
+  const step = SNAP_MINUTES * MINUTE
+  const offset = new Date(time).getTimezoneOffset() * MINUTE
+  return round((time - offset) / step) * step + offset
 }
 
 /** One step from a time toward another, never past it. Used by the break's wall */

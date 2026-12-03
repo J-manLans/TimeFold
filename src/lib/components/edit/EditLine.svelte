@@ -35,6 +35,7 @@
     meetingPoints,
     originalDocked,
     place,
+    pulledGrip,
     segments,
     stepHandle,
     walls,
@@ -88,6 +89,8 @@
   let shownWalls = $derived(walls(line).filter((w) => w.stop >= reach.from && w.start <= reach.to))
   let pieces = $derived(line.placing ? [] : segments(line))
   let handles = $derived(line.placing ? [] : line.running ? (['start'] as const) : (['start', 'end'] as const))
+  // Handles at one time share one label, centred over them
+  let together = $derived(handles.length === 2 && line.start === line.end)
   // Handles closer than their labels' width: the labels lean apart, the start's ending at its handle
   let lean = $derived(
     !line.running &&
@@ -174,9 +177,14 @@
   /** The pointer moving while pressed: past a little slack it is a drag, and the pill shrinks back */
   function move(event: PointerEvent): void {
     if (!press?.drag) return
-    if (Math.abs(event.clientX - press.x) > DRAG_SLACK) {
+    if (!press.moved && Math.abs(event.clientX - press.x) > DRAG_SLACK) {
       press.moved = true
       pill = null
+      // Handles at one time: the way the pointer pulls picks the handle
+      if (press.grip) {
+        press.grip = pulledGrip(line, press.grip, timeAt(event.clientX) < press.at ? -1 : 1)
+        press.drag = grab(line, press.grip) ?? press.drag
+      }
     }
     if (press.moved) {
       line = dragTo(line, press.drag, timeAt(event.clientX))
@@ -204,9 +212,17 @@
     fresh = true
   }
 
-  /** A − or + held: one minute at once, then again after a wait, faster the longer it is held */
-  function hold(handle: 'start' | 'end', by: -1 | 1): void {
+  /** One step by − or +: handles at one time, the sign picks the handle, and the pill moves to it */
+  function step(pressed: 'start' | 'end', by: -1 | 1): 'start' | 'end' {
+    const handle = pulledGrip(line, pressed, by)
+    openPill(handle)
     line = stepHandle(line, handle, by)
+    return handle
+  }
+
+  /** A − or + held: one minute at once, then again after a wait, faster the longer it is held */
+  function hold(pressed: 'start' | 'end', by: -1 | 1): void {
+    const handle = step(pressed, by)
     let wait = STEP_DELAY
     const again = (): void => {
       line = stepHandle(line, handle, by)
@@ -230,7 +246,7 @@
     if (!pill || (event.target as HTMLElement).tagName === 'INPUT') return
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault()
-      line = stepHandle(line, pill, event.key === 'ArrowLeft' ? -1 : 1)
+      step(pill, event.key === 'ArrowLeft' ? -1 : 1)
     } else if (event.key === 'Escape') {
       event.preventDefault()
       event.stopPropagation()
@@ -335,10 +351,13 @@
         {/if}
       </div>
       {#if handle === 'start'}
-        <span class="label" class:lean-start={lean} style:left={pct(time)} bind:offsetWidth={startLabelWidth}
-          >{clock(time)}</span
+        <span
+          class="label"
+          class:lean-start={lean && !together}
+          style:left={pct(time)}
+          bind:offsetWidth={startLabelWidth}>{clock(time)}</span
         >
-      {:else}
+      {:else if !together}
         <span class="label" class:lean-end={lean} style:left={pct(time)} bind:offsetWidth={endLabelWidth}
           >{clock(time)}</span
         >
