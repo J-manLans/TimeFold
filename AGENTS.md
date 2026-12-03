@@ -135,7 +135,8 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
   commit; the message carries what was built, why, and what was run.
 - **One commit per batch.** Later changes in the same batch are amended into its commit. Amending anything else, such as
   an earlier batch's commit, waits for the owner's go-ahead. A pushed commit is never amended, except a session's docs
-  commit (below). Check `git status -sb` before every amend.
+  commit (below). Check `git status -sb` before every amend, and never amend from a shallow clone: the amend drops the
+  commit's parent, and the force-push cuts the branch off from `main`; run `git fetch --unshallow` first.
 - **Docs with no code are one commit per session.** A design session, a docs sweep or a rule change opens one docs
   commit; every later doc write in that session is amended into it and pushed with `git push --force-with-lease`, the
   message growing to cover the session, unless a code commit has landed since; then later docs open a new one, and the
@@ -247,9 +248,6 @@ Each mistake that once cost a wrong conclusion gets a one-line warning here.
   `:root[data-stacked]` wraps it in `:where()`, or it outranks the states it used to yield to.
 - **A docs edit and its commit run as one chain that stops at the first failure,** so a commit never names docs it does
   not hold.
-- **An amend takes only the session's own commit, and never from a shallow clone:** amending another session's commit
-  breaks "one commit per batch", and in a clone holding one commit the amend drops its parent, so the force-push cuts
-  the branch off from `main`. Run `git fetch --unshallow` first, or make a new commit.
 
 ## Traps
 
