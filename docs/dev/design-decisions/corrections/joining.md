@@ -25,7 +25,8 @@ entries touching saves them as one; so an entry walks back and forth past the sa
 let go on its edge is taken in again. Each side keeps its joined neighbours in order, the nearest first: dragged back, a
 handle lets them go outermost first, each a wall again that can be docked onto; the other handle walking over lets them
 go nearest first. Every joined neighbour shows as part of the entry, and every meeting point where two pieces touch with
-no gap has its thin line. An entry moved clear of where it started meets its original as a neighbour of its own profile:
+no gap has its thin line. An entry moved clear of where it started meets its original as a neighbour of its own profile,
+when the original has time to give back (one of 0 minutes is no neighbour, so a handle never docks onto its odd minute):
 the handle facing it stops at its near edge and docks there, the original's red-striped stretch outlined as any docked
 neighbour is, and let go, the entry takes its original time back, as any join takes a neighbour in. The meeting point is
 where the neighbour's colour meets the green; with no gap between them, a thin line in the bar marks it. On confirm the

@@ -248,17 +248,11 @@ export function dragTo(state: LineState, drag: Drag, at: number): LineState {
   const step = SNAP_MINUTES * MINUTE
   let low = wallBefore(state)
   let high = wallAfter(state)
-  // An entry moved clear of where it started meets its original as a neighbour of its own profile; one of 0 minutes
-  // touches its original's end before it moves, so its handle must have left its own place too
-  if (
-    !state.isNew &&
-    drag.grip === 'start' &&
-    drag.startWas >= state.originalEnd &&
-    drag.startWas > state.originalStart
-  )
-    low = Math.max(low, state.originalEnd)
-  if (!state.isNew && drag.grip === 'end' && drag.endWas <= state.originalStart && drag.endWas < state.originalEnd)
-    high = Math.min(high, state.originalStart)
+  // An entry moved clear of where it started meets its original as a neighbour of its own profile, when the original
+  // has time to give back: one of 0 minutes is no neighbour, so a handle never docks back onto its odd minute
+  const hadTime = !state.isNew && state.originalEnd > state.originalStart
+  if (hadTime && drag.grip === 'start' && drag.startWas >= state.originalEnd) low = Math.max(low, state.originalEnd)
+  if (hadTime && drag.grip === 'end' && drag.endWas <= state.originalStart) high = Math.min(high, state.originalStart)
   // An open gap's edges stay inside the entry; one reaches the entry's end only while the other part keeps a minute,
   // so what a let go there leaves is an entry
   const open = isGapOpen(state)
