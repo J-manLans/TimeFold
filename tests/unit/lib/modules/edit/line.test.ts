@@ -712,6 +712,15 @@ describe('the original is outlined while an entry moved clear of it docks onto i
 })
 
 describe('an entry of 0 minutes has not moved clear of its original', () => {
+  it('takes in the neighbour its start docks onto: 21:27–21:27, its start dragged to 21:00–21:01, gives 21:00–21:27', () => {
+    const line = openLine(span('21:27', '21:27'), [span('21:00', '21:01')], t('22:00'))
+    const docked = drag(line, 'start', t('21:01'))
+
+    expect(times([{ from: docked.start, to: docked.end }])).toEqual(['21:00–21:27'])
+    expect(colours(docked)).toEqual(['keep 21:00–21:01', 'add 21:01–21:27'])
+    expect(originalDocked(docked)).toBeNull()
+  })
+
   it('drags the start of an entry running since this minute back: a nudge hops it to 10:05, further it snaps', () => {
     const running = openLine(live('10:07', '10:07'), [], t('10:07'), true)
 
