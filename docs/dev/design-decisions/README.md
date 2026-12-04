@@ -14,7 +14,8 @@ its title, "in `design-decisions/`"; a split then changes only this index.
 or "nothing on the roadmap yet" and what it waits on. The line goes when it is built. An entry without it is taken as
 built.
 
-**Decision:** what is true.
+**Decision:** what is true: the rule. A screen's words, sizes and times live in the prototype and then the code; a
+number settled on a sketch waits here only until the code holds it.
 
 **Why:** the reason.
 

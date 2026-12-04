@@ -43,9 +43,8 @@ or the code reads. Every other value lives in the style block of the part that u
 - **Theming:** `:root` sets `color-scheme: light dark`. A fresh install leaves it so, following the system; once the
   theme button is clicked, "Ljust" and "Mörkt" set it to `light` or `dark` ("A light or dark theme, following the
   system"). A value that differs between the themes is written once as `light-dark(light, dark)`; one that does not is a
-  single value. While the look is tuned, a pair may hold the same value on both sides; once the design settles, such a
-  pair is merged into one value. The profiles' colours are not tokens: the colour roles in "Code style" work them out.
-  The balance profile's greys are tokens.
+  single value. A pair that holds the same value on both sides is merged into one value. The profiles' colours are not
+  tokens: the colour roles in "Code style" work them out. The balance profile's greys are tokens.
 - **Motion:** times are written in seconds. `--speed-ui` is every small transition's ("The look: a fresh display face,
   mono text and soft buttons"); a longer animation that tells something has its own time, in its part, or in the file
   when the code reads it, such as the peek's ("The ceiling wheel"). The app's own Animerat or Stilla decides, following

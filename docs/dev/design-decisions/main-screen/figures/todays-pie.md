@@ -5,22 +5,19 @@ How today is going for the profile with the balance, beside the status line. Eac
 
 ## Today's pie (2026-11-18)
 
-**Decision:** a small ring of slices beside the status line, right of its text, the two one row centred under the button
-block, which keeps the pie's room so nothing below moves when it shows, shows how today is going for the profile with
-the balance, while an entry of it runs: one slice per hour it is expected to work today (six for 6 h), the expected time
-divided evenly among them when it is not whole hours (6:30 is seven slices of 55:43), round like a health bar, each
-slice a segment of a ring with its middle open, a small even gap between slices. An empty slice is marked by its border
-in the profile's base colour; a slice fills in the base colour as its share is worked, the last one filling when the
-day's expected hours are reached. Past them the next lap fills over the last, slice by slice, as the ceiling wheel's
-over lap lies over its ring: the second in the neon, a third in the base again, and so on by turns, so the colour
-growing is always the new lap. A slice clicks in whole and lights as it does, as a new entry's row lights and fades, all
-but one: the slice filling at the end of a lap grows in thirds, with no gaps or borders inside it, its fill ending
-straight where it stops. On the first lap that is always the last slice, whatever the expected hours, so the end of the
-day reads closer; on later laps it is the slice filling now. Unlike every other figure it is live, counted again once a
+**Decision:** a small ring of slices beside the status line shows how today is going for the profile with the balance,
+while an entry of it runs: one slice per hour it is expected to work today (six for 6 h), the expected time divided
+evenly among them when it is not whole hours (6:30 is seven slices of 55:43), round like a health bar, each slice a
+segment of a ring with its middle open. An empty slice is marked by its border in the profile's base colour; a slice
+fills in the base colour as its share is worked, the last one filling when the day's expected hours are reached. Past
+them the next lap fills over the last, slice by slice, as the ceiling wheel's over lap lies over its ring: the second in
+the neon, a third in the base again, and so on by turns, so the colour growing is always the new lap. A slice clicks in
+whole and lights as it does, as a new entry's row lights and fades, all but one: the slice filling at the end of a lap
+grows in thirds, On the first lap that is always the last slice, whatever the expected hours, so the end of the day
+reads closer; on later laps it is the slice filling now. Unlike every other figure it is live, counted again once a
 minute, with no motion but the click. When nothing runs, or another profile does, it does not show, as the status line's
 text does not. The dashboard still changes only at stop, with its counting animation. On a day with no expected hours
-the pie does not show. It has no text: the slices are the reading. The last slice of a lap fills in three parts, 20
-minutes each in a 6-hour day.
+the pie does not show. It has no text: the slices are the reading.
 
 **Why:** the owner sometimes sits at the desk for a few hours with the app on the second screen; a glance should say how
 much of today is left, or how far over it is, without a word to read. The pie means today, while the flex bar and the

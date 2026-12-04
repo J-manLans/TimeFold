@@ -9,8 +9,8 @@ prototype. Its values live in the code ("The look is a few scales, picked in eac
 
 - **Type:** Bricolage Grotesque, bold and at its narrowest width, for the big things: "Starta jobb", the profile letter,
   the balance and the hours inside the ceiling wheel. JetBrains Mono for all other text on both sides, in normal case;
-  quiet lines and short messages after an action wear the label set in the muted colour. Both fonts are bundled from
-  their `@fontsource-variable` npm packages, so the app needs no internet to show them.
+  quiet lines and short messages after an action wear the label set in the muted colour. Both fonts are bundled, so the
+  app needs no internet to show them.
 - **Colour:** flat fields with one hot accent, which the neon already is. Each theme colour is set once, its light and
   dark value side by side. The dashboard is near-black in the dark theme and slate blue in the light, each a tinted
   family of panel, rows, lines and text ("The main screen has a controls side and a dashboard"). Contrast is balanced
@@ -18,8 +18,8 @@ prototype. Its values live in the code ("The look is a few scales, picked in eac
   still on its blue-tinted frost. Red means removal or a warning: time taken away on the entry line, "Ta bort" and
   "Rensa", and a break tag at its limit; there is no other warning colour. A button that removes is red text with no
   border; the first click adds a red border and a question mark ("Ta bort?", "Rensa?"), the second removes, and a click
-  or the focus going elsewhere turns it back. It keeps room for its "?" from the start, so nothing beside it moves. A
-  profile with red colours keeps them: removal and warnings are told by their place, not their hue.
+  or the focus going elsewhere turns it back. A profile with red colours keeps them: removal and warnings are told by
+  their place, not their hue.
 - **Buttons:** flat, in the theme's button colour (in the light theme the dashboard's blue, a step deeper; in the dark a
   dark grey), with no border and no shading, small corners and one soft, quiet shadow down and to the right. Hovered, a
   little lighter; pressed, a faint shade from the top. The light theme's controls side is in cool greys, so it sits with

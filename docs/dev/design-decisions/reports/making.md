@@ -5,8 +5,6 @@ is cited by its title.
 
 ## The report is a PDF (2026-11-28)
 
-**Built by:** Reports.
-
 **Decision:** the report the owner sends to the boss is a PDF file. It is a part of the interface, built in Svelte and
 CSS and laid out for paper (`@page` for A4 and its margins, `@media print` for what shows), drawn with the same flex bar
 and ceiling wheel as the screen. The app shows it to the webview and calls `window.print()`; the system's print dialog
@@ -17,8 +15,6 @@ graphics) by eye in its preview. The CSS asks for A4 portrait and keeps colours 
 figures that make a month readable at a glance. Printing through the webview keeps the report's layout in CSS, where
 every screen's is, drawn and tuned in the prototype first, and needs no Rust and no library. The dialog's boxes outrank
 the CSS, but the owner makes the report and sees its preview, so a box left wrong is seen and put right.
-`window.print()` was tried in the dev app on Linux: the dialog opened and saved a PDF. On Windows the webview is
-Chromium, where printing is the common path.
 
 **Rejected:** a spreadsheet (CSV or Excel): no figures, and easy to change by mistake. Text pasted into an email: no
 figures, and its layout depends on the mail program. The PDF drawn in TypeScript with jsPDF and svg2pdf.js: the same on
@@ -36,11 +32,9 @@ the save dialog, and the report itself is untouched.
 
 **Decision:** the report is made in the menu's **Rapport** tab, between Tid and Om. From the top, what makes one report:
 
-- **"Månad":** the calendar's month nav ("A value's date is picked in a calendar"), "‹ november 2026 ›", with no
-  padlock. It runs from the month of the record's first day to the current one, the arrow past either end greyed, the
-  focus then going to the other arrow. It opens on the last whole month, or on the current one when the record began in
-  it, and a click on the month's name goes back there. The name's room fits the longest, "september 2026", so the arrows
-  stay put.
+- **"Månad":** the calendar's month nav ("A value's date is picked in a calendar"), with no padlock. It runs from the
+  month of the record's first day to the current one. It opens on the last whole month, or on the current one when the
+  record began in it, and a click on the month's name goes back there.
 - **"Skapa rapport":** a small button, filled as the edit's "Spara" is, which opens the print dialog ("The report is a
   PDF"). It shows nothing more, and works while a job runs, since it only reads the record.
 
@@ -49,8 +43,7 @@ dashed line, is **"Namn"**, the owner's name: the same locked value as a profile
 capital, saved on Enter with no date or history. It can be changed but not emptied, may be the same as a profile's, and
 takes only what a person's name can hold ("Shared looks are written once"). It is asked at the first start ("A first
 install starts fresh or imports") and kept in the record. A record without one shows "Inget satt", as a profile with no
-pay does, and its report leaves the name off. "Månad" and "Namn" stand in the menu's label column; the rest, the ‹
-itself too, lines up past it, as "Ändra" does.
+pay does, and its report leaves the name off.
 
 **Why:** the report needs a place of its own, and the menu already has tabs. It is usually made for the month that has
 just ended. What is used each month comes first, and the name, rarely changed, last. The month is a choice for one

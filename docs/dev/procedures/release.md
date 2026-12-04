@@ -4,12 +4,12 @@ How a version of TimeFold reaches the owner's machines: raising the version, the
 installing. Read before a release. Why it works this way is in "The app reaches each machine as an installer from a
 GitHub release", in `design-decisions/`; the build itself is `.github/workflows/release.yml`.
 
-The owner makes each release by hand; the agent guides, one step at a time.
+The owner makes each release by hand; how much the agent explains follows his level for releases (`levels.md`).
 
 ## Which version
 
-major.minor.patch: one minor version per phase (Phase 1 ships as `0.1.0`), a patch for a release within a phase or
-between two, and `1.0.0` the day the app is finished and the Excel backup goes.
+major.minor.patch: one minor version per phase, a patch for a release within a phase or between two, and `1.0.0` the day
+the app is finished and the Excel backup goes.
 
 ## Steps
 
@@ -33,7 +33,7 @@ between two, and `1.0.0` the day the app is finished and the Excel backup goes.
    fails, and never both on one machine), on Linux the `.deb`. A newer installer updates the program in place and leaves
    the record, its copies and the settings untouched.
 8. **Publish:** "Publish release" on the draft. Every release is published: the updater sees only published ones. Then
-   the other machine installs it as in step 7, or through the app's offer once the app has the updater.
+   the other machine installs it through the app's offer.
 
 ## Within a phase
 

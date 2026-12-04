@@ -32,7 +32,6 @@ state, progress, decisions or history here; each has its own home (see "Where th
 | `docs/dev/glossary/README.md`         | The project's terms by part; read the part you need before writing about the app                             |
 | `docs/dev/code-map.md`                | Where the code lives and the path a run takes through it                                                     |
 | `docs/dev/codebase-ideas.md`          | Ideas that are not a problem now, each opening with **Returns when:**                                        |
-| `docs/dev/friction.md`                | Snags in how we work, noted as they happen, cleared at the docs sweep                                        |
 | `docs/dev/noticed-away.md`            | What the owner noticed away from the computer, to deal with when back at it                                  |
 | `docs/dev/procedures/`                | The steps of an occasional job, a mode or a routine, a file each; "Starting a session" says when             |
 | `docs/dev/levels.md`                  | The owner's level per area, which sets how much the agent explains, and what they were told once; gitignored |
@@ -91,9 +90,7 @@ Scaled to the task:
 5. In debug mode: `docs/dev/procedures/debugging.md`.
 6. Before a release: `docs/dev/procedures/release.md`.
 7. At a docs sweep: `docs/dev/procedures/docs-sweep.md`.
-8. With no `docs/dev/levels.md`, a technology added or swapped, or a level shift to offer:
-   `docs/dev/procedures/explaining.md`.
-9. Before reading code: the code map.
+8. Before reading code: the code map.
 
 ## Where things go
 
@@ -112,7 +109,6 @@ Scaled to the task:
 | A look to try before deciding it                 | a page in `docs/dev/sketches/`; what it settles goes to its decision                             |
 | An idea that is not a problem now                | `codebase-ideas.md`; if it touches what is built, `open-questions.md` instead                    |
 | The steps of an occasional job, mode or routine  | its file in `procedures/`; here only what it is, when it applies and the file to read            |
-| A rule or doc makes the agent guess or redo work | `friction.md`, as it happens                                                                     |
 | An investigation closes, and would cost to redo  | `docs/dev/archive/`; otherwise delete it                                                         |
 | What was done, and what was run                  | the commit message                                                                               |
 
@@ -171,8 +167,19 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
   how deep: learning mode in a Noob area goes slower and deeper than in a Tinkerer one. In vibe mode the level shapes
   each batch's summary of what was built and why, and never stops the work. When a piece spans areas, the level of the
   area being explained applies, not the lowest. The list that makes the work reviewable is the same at every level. The
-  levels live in `docs/dev/levels.md`, gitignored; how they are set, tuned and offered is in
-  `docs/dev/procedures/explaining.md`.
+  levels live in `docs/dev/levels.md`, gitignored, since they belong to a person, not the project.
+  - _Setting:_ with no `docs/dev/levels.md`, copy `docs/dev/levels.example.md` to it and ask the owner to place himself
+    per area, as a multiple-choice question per area with the three levels to tick (the question tool, where the agent
+    has one), never as open text. A technology added later is asked once a decision settles it; one swapped out loses
+    its line.
+  - _Tuning:_ from then on the agent tunes each area from what it sees: the owner doing on his own what the agent was
+    about to explain, or skipping an explanation, steps it up; repeated basic questions or "why?" step it down. One
+    clear moment is enough to offer a shift, since a session starts with no memory of the last and a pattern spread over
+    sessions is never seen. Every shift is offered, not made: at the end of a reply in conversation, never during a vibe
+    or pop-in build, as a question about the explaining, not the person ("Explain less in Svelte from here?"), with Yes,
+    No and free text (the question tool, where the agent has one). It moves one level at a time and holds for the rest
+    of the session; only a Yes shifts it, and the owner's word overrides it at any time.
+
 - **A lean is labelled as a lean.** In any mode, when a choice is open, give a lean with its reason. A restated option
   is not a decision.
 - **An idea that comes back opens with a verdict:** bad, okay or good, as it stands, before anything else, so the owner
@@ -236,8 +243,8 @@ Each mistake that once cost a wrong conclusion gets a one-line warning here.
 
 - **A changed or new decision touches every file that restates it.** After a change, search the docs for its old words
   before calling the batch done; before a new one restates a behaviour, find the decision that owns it and cite it.
-- **A look's values come from the prototype and its decision until the screen is built, then from the code,** never from
-  a draft in the chat: check them there before writing a colour, size or time.
+- **A look's values come from the code, or from the prototype for a screen not yet built,** never from a draft in the
+  chat: check them there before writing a colour, size or time.
 - **A claim goes into a commit message or a doc only after it was run.** Run the check first, then write what it showed;
   a cause not yet shown is written as a guess.
 - **The branch may have moved since the last look.** Other sessions push to it too: fetch and compare with GitHub before

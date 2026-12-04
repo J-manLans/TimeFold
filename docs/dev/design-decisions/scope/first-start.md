@@ -6,47 +6,32 @@ follows the template in `../README.md`, and is cited by its title.
 ## A first install starts fresh or imports (2026-12-01)
 
 **Decision:** an app with no data asks once how to start, in the menu's panel ("The main screen has a controls side and
-a dashboard") grown open over the controls side in a locked stage: no ×, and no click outside or Esc closes it. While
-the prompts show, the panel is solid, in the frost's tint made opaque. The dashboard stays sharp beside it, empty at
-first. One centred prompt shows at a time, and each step fades out before the next fades in, 0.1 s each, so the two
-never show together; the two buttons leave at once, with no fade. First, two buttons in "Starta jobb"'s style, its
-height and font, each as wide as its words: **"Starta nytt"**, and **"Importera"**, showing its tip, "från fil", on
-hover and keyboard focus; under them, the zoom's keys ("The app is zoomed as a whole").
+a dashboard") grown open over the controls side in a locked stage, with no way out. While the prompts show, the panel is
+solid, its frost's tint made opaque, and the dashboard stays sharp beside it, empty at first. One centred prompt shows
+at a time, each step fading out before the next fades in. First, two buttons: **"Starta nytt"**, and **"Importera"**,
+with the tip "från fil".
 
 **Starta nytt** makes the first profile at once, the one with the balance (janitor work), in its default colours ("Each
 profile carries its colours"), and then asks three things, with no fields: a lone blinking caret, the browser's own,
 under each prompt.
 
-1. **"Nuvarande flextimmar?"** The balance as it stood at the end of the day before the first day in the app, typed in
-   the dashboard's display font and read as in "Entering a length of time" (`45` is minutes, `12:30` hours and minutes),
-   with two additions: a sign in front, `+` or `-`, no sign meaning plus as Excel writes it; and up to three digits of
-   hours. Only digits, `:`, `+` and `-` are taken, in that shape, the minutes at most 59, and Enter moves on only for a
-   whole length. How it is read shows just under it, sign included ("−12h 30min"). The number wears where it stands: the
-   base colour at 0 or below, the neon in plus. On Enter the dashboard's number and bar count to it, as at a stop.
-2. **"Ditt namn?"** The owner's name for the report ("The report is made in the Rapport tab"), with "Används för
-   PDF-rapporter" close under the prompt, always there, in the label set and the muted colour, as every line that
-   explains ("Shared looks are written once"). It is typed as the profile's name is, in the colour the balance decided,
-   but takes only what a person's name can hold; Enter moves on only when it is not empty. The dashboard does not
-   change.
-3. **"Profilnamn?"** The first profile's name, typed in the colour the balance decided; Enter moves on only when it is
-   not empty.
+1. **The balance** as it stood at the end of the day before the first day in the app, read as in "Entering a length of
+   time", with a sign in front (no sign meaning plus, as Excel writes it) and up to three digits of hours. How it is
+   read shows just under it. The number wears where it stands, the base colour at 0 or below, the neon in plus, and on
+   Enter the dashboard's number and bar count to it, as at a stop.
+2. **The owner's name** for the report ("The report is made in the Rapport tab"), with a line under the prompt saying it
+   is used for the PDF reports.
+3. **The first profile's name**, typed in the colour the balance decided.
 
-Esc goes back a step, the answer kept; back from the balance to the two buttons, the dashboard counts back to 0. After
-the profile's name, the app comes into focus in steps, and the screen takes no input until the last: the panel's text
-fades away; the panel turns to frost, its blur switched on at once behind the still solid tint and only the tint fading,
-so the buttons emerge already blurred; the panel shrinks into the menu button, as the menu closes, and the buttons
-sharpen; the pointer light sweeps once across the button block, arcing down from above its middle on the left to below
-it on the right, small at its edges and largest at its middle, and shrinks to nothing; and as it leaves, the profile's
-letter fades in on the profile button, slower than the interface's other fades. Every time in it is a knob in the
-prototype. The balance is kept in the record as an opening figure dated the first day, apart from the entries: the
-handover carries it, the reports show it ("brought over: +12:30"), a correction can change it, and the balance counts
-from it. The fresh start asks nothing about the ceiling: hours of the other work already worked that month are written
-in as hand-written entries ("The other profiles share a ceiling"). From then on the app records every entry with its
-day. **Importera** reads a handover file instead, as in "Handover between machines", and asks nothing more: the file
-brings the profiles with their colours, the settings, the opening figures and the owner's name, if it has one; the theme
-starts following the system. The owner switches to the app with Phase 1's release, on a day not yet worked: before the
-first click, the balance is read off the Excel file and typed in. The Excel file is kept as a backup until the app is
-finished; its history before the switch stays in it and is not brought in.
+Enter moves on only with a whole answer; Esc goes back a step, the answer kept. After the profile's name, the app comes
+into focus in steps, and the screen takes no input until the last: the panel's text fades away; the panel turns to frost
+and shrinks into the menu button, as the menu closes; the pointer light sweeps once across the button block; and as it
+leaves, the profile's letter fades in on the profile button. The balance is kept in the record as an opening figure
+dated the first day, apart from the entries: the handover carries it, the reports show it ("brought over: +12:30"), a
+correction can change it, and the balance counts from it. The fresh start asks nothing about the ceiling: hours of the
+other work already worked that month are written in as hand-written entries ("The other profiles share a ceiling").
+**Importera** reads a handover file instead, as in "Handover between machines", and asks nothing more; the theme starts
+following the system. The Excel history before the switch is not brought in.
 
 **Why:** the Excel history is not needed by anything the app does, and the boss has not asked for it; parsing the file's
 layout would cost much for it. Figures as of the end of the day before mean the app counts every day from its first, so
@@ -84,29 +69,21 @@ seen every day. "Importera från min andra dator": long, and tied to a machine.
 
 **Decision:** when the record cannot be read at start ("The record is one JSON file"), the app opens on the menu's panel
 locked over the controls side, as at the first start ("A first install starts fresh or imports"), solid, with no way
-out, one centred block of words, buttons and a quiet note in the panel. It says **"Programmet kunde ej startas."**, then
-"Din data är korrupt. Dashboarden till höger visar senaste bra kopian, från tisdag 17 november" ("ovanför" in a narrow
-window, where the dashboard is on top), and offers **"Använd kopian"**, with "Importera" and its tip, "från fil", and
-the note "Inget ändras förrän du väljer." The dashboard beside it shows the copy as it would be, its balance, wheel and
-recent entries, under a label in the dashboard's label style, "KOPIA · TIS 17 NOV", which breathes between its quiet
-colour and the colour of where the profile on screen stands in the copy ("Each profile carries its colours") for as long
-as the screen shows. "Använd kopian" saves the copy as the record, and the panel closes as the menu closes, the screen
-ready at once: a repair, not a welcome, so it has none of the onboarding's ending. Closing the app instead changes
-nothing; the broken file stays as it was, to be put right by hand.
+out. It says the program could not start and that the dashboard shows the last good copy, with its day, and offers
+**"Använd kopian"**, and "Importera", with a note that nothing changes until the owner picks. The dashboard beside it
+shows the copy as it would be, under a "KOPIA" label with the copy's day, which breathes between its quiet colour and
+the colour of where the profile on screen stands in the copy ("Each profile carries its colours") for as long as the
+screen shows. "Använd kopian" saves the copy as the record, and the panel closes as the menu closes, the screen ready at
+once: a repair, not a welcome, so it has none of the onboarding's ending. Closing the app instead changes nothing; the
+broken file stays as it was, to be put right by hand.
 
-With no copy yet, which can only happen in the first session, since a copy is made at every start: "Din data är korrupt,
-och appen hann aldrig spara någon kopia, men det hände tidigt: ladda bara om filen du importerade, eller starta om och
-fyll i för hand om något försvann." It offers **"Starta nytt"**, which runs the onboarding from its balance, and
-"Importera", with the note "Den skadade filen ersätts när du är klar."
+With no copy yet, which can only happen in the first session, since a copy is made at every start, the words say the
+damage is early and small, and it offers **"Starta nytt"**, which runs the onboarding from its balance, and "Importera".
 
-A record from a newer version of the app is not broken: "Din fil kommer från en nyare version.", "Den här versionen av
-TimeFold kan inte öppna den. Installera den senaste versionen.", and **"Installera"**, which goes on into the update's
-steps on the same panel ("The app reaches each machine as an installer from a GitHub release"); the note says what
-follows: "Appen startar om när den nya versionen är installerad." An install that fails says "Uppdateringen kunde inte
-installeras." and "Kontrollera att datorn är ansluten till internet.", with **"Försök igen"**, since there is no version
-to go on with. No copy is offered and the dashboard stays empty.
-
-The words and the note wrap at one width, their lines balanced.
+A record from a newer version of the app is not broken: the screen says so and offers **"Installera"**, which goes on
+into the update's steps on the same panel ("The app reaches each machine as an installer from a GitHub release"); the
+app restarts once the new version is in. An install that fails says to check the internet connection and offers
+**"Försök igen"**, since there is no version to go on with. No copy is offered and the dashboard stays empty.
 
 **Why:** the dashboard is where the owner reads a record, so it is where a copy is best judged before taking it; the
 locked panel puts all the attention on it, and the two screens that start the app share one form. The newest copy is
@@ -125,10 +102,10 @@ changing nothing. A flash across the whole dashboard, or one pulse of the label:
 owner did not see at once that the whole dashboard was the copy. A glow on the label: its colour changing says it with
 the app's own colours. The label breathing into the neon always: it shows where the copy stands, so it follows the
 balance, as the letter does. "Din fil gick inte att läsa": the program not starting is what the owner meets. Advice to
-start, stop and edit an entry to put back what is lost: editing comes in Corrections, where writing a forgotten entry is
-simpler. "Importera" after "Installera": the updated app reads the file itself. "Hämta senaste", opening the releases
-page and closing the app: a hand install the updater does itself, and offline the page does not open either. The
-installed version as a note: the record's version is another number, and with one way on there is nothing to weigh.
-"Stäng" after a failed install: it would leave no app to use.
+start, stop and edit an entry to put back what is lost: writing a forgotten entry by hand is simpler. "Importera" after
+"Installera": the updated app reads the file itself. "Hämta senaste", opening the releases page and closing the app: a
+hand install the updater does itself, and offline the page does not open either. The installed version as a note: the
+record's version is another number, and with one way on there is nothing to weigh. "Stäng" after a failed install: it
+would leave no app to use.
 
 **Revisit if:** a broken file turns out to be common, which would point at a cause worth fixing instead.

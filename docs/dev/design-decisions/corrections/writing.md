@@ -5,31 +5,26 @@ How a whole forgotten entry is written by hand, and how an entry is removed. Eac
 
 ## A forgotten entry is written in the gap where it belongs (2026-11-27)
 
-**Decision:** a forgotten entry is written from "Visa alla", in the gap between two entries. Each gap sits just above
-its row, under the month's line where the row opens a month. At rest a gap is as thin as the rows' own spacing, with a
-hover strip a little taller over the rows' edges. Resting on it for the peek's delay ("Editing an entry on its line"),
-it opens evenly around the pointer, the rows above shifting up and the rows below down by half each, while a centred "+"
-in the quiet text colour fades in and a thin line grows out of it to both sides; the shift is of the rows' look only, so
-nothing farther off moves. A gap has a "+" only if it has room for the smallest entry, 5 minutes, the line's snap; a
-smaller one, such as between entries from start and stop clicked in quick succession, is spaced as rows that touch, with
-nothing to click. One "+" always shows, on the first gap with that room: over the newest finished row, its gap up to
-now, or further down when there is none there, as just after a stop, or below a running entry after a switch of profile.
-That gap stays open and takes no part in the shifting; hovered, its line grows at once and its "+" turns from grey to
-the text colour. In Stilla nothing slides and the "+" and line just appear. Rows that touch keep the same space, with
-nothing to click. A click opens the edit popup on that gap's stretch of time: the always-shown gap over the newest row
-runs from it to the moment it is clicked, any other from the older entry's end to the newer one's start; the entries
-either side show hatched, as neighbours, and there is no "Ta bort". The first click in free time drops a 30-minute entry
-centred on the click, snapped to 5 minutes, sliding away from a wall it meets so it keeps its length, and filling the
-free time exactly when that is shorter; the view fits it, with a neighbour it takes in ("The line's view holds still
-while a handle is dragged"); further clicks on the empty line do nothing. Touching a neighbour of its profile, it takes
-it in as any entry does ("Two entries join by docking"): its own stretch green as time added, its handle at the
-neighbour's far end; before a running entry of its profile it stops short of touching ("A running entry is edited at its
-start"). A gap filled between two entries of its profile so joins all three, with no rule of its own. From then on it is
-edited as any entry: its handles, the pill, its break, its profile, which starts on the active profile, and a reason
-("Every edit carries a reason"). It is moved by its handles, or walked past a neighbour ("Two entries join by docking");
-anything else, "Avbryt" and start over. A new entry has no original: the view fits it and what it has taken in, at the
-usual share, wherever it is walked, and alone nothing of it shows as added or taken away. Saved, it is marked written by
-hand ("Entries remember how they were made").
+**Decision:** a forgotten entry is written from "Visa alla", in the gap between two entries. At rest a gap is as thin as
+the rows' own spacing. Resting on it for the peek's delay ("Editing an entry on its line"), it opens evenly around the
+pointer while a centred "+" fades in and a thin line grows out of it to both sides. A gap has a "+" only if it has room
+for the smallest entry, 5 minutes, the line's snap; a smaller one, such as between entries from start and stop clicked
+in quick succession, is spaced as rows that touch, with nothing to click. One "+" always shows, on the first gap with
+that room: over the newest finished row, its gap up to now, or further down when there is none there, as just after a
+stop, or below a running entry after a switch of profile. That gap stays open; hovered, its line grows at once. A click
+opens the edit popup on that gap's stretch of time: the always-shown gap over the newest row runs from it to the moment
+it is clicked, any other from the older entry's end to the newer one's start; the entries either side show hatched, as
+neighbours, and there is no "Ta bort". The first click in free time drops a 30-minute entry centred on the click,
+snapped to 5 minutes, sliding away from a wall it meets so it keeps its length, and filling the free time exactly when
+that is shorter; the view fits it, with a neighbour it takes in ("The line's view holds still while a handle is
+dragged"); further clicks on the empty line do nothing. Touching a neighbour of its profile, it takes it in as any entry
+does ("Two entries join by docking"); before a running entry of its profile it stops short of touching ("A running entry
+is edited at its start"). A gap filled between two entries of its profile so joins all three, with no rule of its own.
+From then on it is edited as any entry: its handles, the pill, its break, its profile, which starts on the active
+profile, and a reason ("Every edit carries a reason"). It is moved by its handles, or walked past a neighbour ("Two
+entries join by docking"); anything else, "Avbryt" and start over. A new entry has no original: the view fits it and
+what it has taken in, at the usual share, wherever it is walked, and alone nothing of it shows as added or taken away.
+Saved, it is marked written by hand ("Entries remember how they were made").
 
 **Why:** a forgotten entry belongs between two known ones, so the gap clicked says when, with no way to travel the line
 to another day. The one always visible "+" keeps the rule that the app shows what it can do, and its line growing on
