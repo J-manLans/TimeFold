@@ -32,6 +32,7 @@ state, progress, decisions or history here; each has its own home (see "Where th
 | `docs/dev/glossary/README.md`         | The project's terms by part; read the part you need before writing about the app                             |
 | `docs/dev/code-map.md`                | Where the code lives and the path a run takes through it                                                     |
 | `docs/dev/codebase-ideas.md`          | Ideas that are not a problem now, each opening with **Returns when:**                                        |
+| `docs/dev/friction.md`                | Snags in how we work, noted as they happen, cleared at the docs sweep                                        |
 | `docs/dev/noticed-away.md`            | What the owner noticed away from the computer, to deal with when back at it                                  |
 | `docs/dev/procedures/`                | The steps of an occasional job, a mode or a routine, a file each; "Starting a session" says when             |
 | `docs/dev/levels.md`                  | The owner's level per area, which sets how much the agent explains, and what they were told once; gitignored |
@@ -109,6 +110,7 @@ Scaled to the task:
 | A look to try before deciding it                 | a page in `docs/dev/sketches/`; what it settles goes to its decision                             |
 | An idea that is not a problem now                | `codebase-ideas.md`; if it touches what is built, `open-questions.md` instead                    |
 | The steps of an occasional job, mode or routine  | its file in `procedures/`; here only what it is, when it applies and the file to read            |
+| A rule or doc makes the agent guess or redo work | `friction.md`, as it happens                                                                     |
 | An investigation closes, and would cost to redo  | `docs/dev/archive/`; otherwise delete it                                                         |
 | What was done, and what was run                  | the commit message                                                                               |
 
@@ -253,6 +255,7 @@ Each mistake that once cost a wrong conclusion gets a one-line warning here.
   lands.
 - **A selector prefix adds weight where a media query adds none:** a media query turned into a prefix such as
   `:root[data-stacked]` wraps it in `:where()`, or it outranks the states it used to yield to.
+- **A doc looks unused only after its `git log` says so:** empty now may mean just cleared.
 - **A docs edit and its commit run as one chain that stops at the first failure,** so a commit never names docs it does
   not hold.
 
