@@ -1,0 +1,22 @@
+# Carry-over
+
+TimeFold parts lifted out whole, for a next project to take when one fits ("Parts are carried over whole, as a parts
+bin", in `docs/dev/design-decisions/`). Each folder is one part: everything it needs, its tests, and a `NOTE.md` that
+says what it is and what its `PLUG:` marks want, the places where it was tied to TimeFold. TimeFold keeps its own files;
+these are copies.
+
+## Seeing and testing
+
+- `npm run gallery` opens a page with every interface part working, with values to move (`gallery/`).
+- `npm test` in this repo runs every part's tests with TimeFold's.
+
+## Taking a part into a project
+
+1. Copy its folder in, and its section of `gallery/Gallery.svelte` if the project wants to see it alone.
+2. Read its `NOTE.md`: what it needs, and each `PLUG` mark.
+3. Run its tests in the project; they need nothing of TimeFold.
+4. Connect each `PLUG` to the project, or keep what fits as it is.
+
+## The parts
+
+- `flex-bar/`: a value as a bar from a 0 line, over its number, on a scale that picks itself.

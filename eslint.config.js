@@ -20,11 +20,11 @@ export default defineConfig(
 
   // The interface runs in the webview; the config files run in Node
   {
-    files: ['src/**'],
+    files: ['src/**', 'carry-over/**'],
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['*.js', '*.ts'],
+    files: ['*.js', '*.ts', 'carry-over/vite.config.ts'],
     languageOptions: { globals: globals.node },
   },
 
