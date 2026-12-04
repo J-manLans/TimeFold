@@ -58,9 +58,9 @@ in daily use, when lifting it out, above, is the fix.
 **Decision:** the whole app is made larger or smaller only by the webview's zoom (Tauri's `setZoom`), never by a root
 font size. Zoom changes how many screen pixels a CSS pixel takes and lays the page out again, so text and shapes are
 drawn sharp at the new size, px included, and the layout sees a wider or narrower window, which stacks the sides as a
-resize would. The steps are 80, 90, 100, 110, 120, 130 and 150%. Ctrl with plus (or the = it shares a key with) steps
-up, Ctrl with minus steps down, and Ctrl with 0 goes back to 100%, from the main keys or the number pad; nothing else
-zooms, the scroll wheel included. The zoom is kept in the machine's own settings file, beside the theme, since each
+resize would. The steps are 70, 80, 90, 100, 110, 120, 130 and 150%. Ctrl with plus (or the = it shares a key with)
+steps up, Ctrl with minus steps down, and Ctrl with 0 goes back to 100%, from the main keys or the number pad; nothing
+else zooms, the scroll wheel included. The zoom is kept in the machine's own settings file, beside the theme, since each
 machine has its own screen; 100% the first time. It never goes past what the screen fits: as the app starts, the zoom
 kept is stepped down only as far as the window needs to fit the screen, never up, and a key steps up only as far as it
 fits; the window opens at its launch size times the zoom, centred. Tauri's own zoom keys (`zoomHotkeysEnabled`) stay
