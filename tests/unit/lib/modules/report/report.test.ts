@@ -2,7 +2,7 @@ import fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import { ceilingTrend } from '$lib/modules/shared/counting'
 import { freshRecord, type Entry, type FromDay, type Profile, type TimeRecord } from '$lib/modules/shared/record'
-import { fillPages, monthReport, type Report } from '$lib/modules/report/report'
+import { ceilingRows, fillPages, monthReport, smallLine, wheelHours, type Report } from '$lib/modules/report/report'
 import { RUNS } from '$tests/helpers/properties'
 import { at, entry } from '$tests/helpers/records'
 
@@ -58,6 +58,23 @@ function min(text: string): number {
 function trend(r: TimeRecord, month: string, today = LATER): [number, number, string | null] {
   const { work: side } = monthReport(r, month, today)
   return [side.difference / 60, side.total / 60, side.since]
+}
+
+/** Hours and minutes as seconds: '34:39' is 124,740. Used by the ceiling's words */
+function h(text: string): number {
+  return min(text) * 60
+}
+
+/** A month's report with its ceiling's figures set, in seconds, the trend since New Year unless `since` says otherwise */
+function withCeiling(
+  month: string,
+  used: number,
+  ceiling: number,
+  total: number,
+  since: string | null = NEW_YEAR,
+): Report {
+  const report = monthReport(record([]), month, LATER)
+  return { ...report, work: { ...report.work, used, ceiling, difference: used - ceiling, total, since } }
 }
 
 /** The lines of the days that moved the balance, as "3: 47 corrected". Used by that list's cases */
@@ -251,6 +268,69 @@ describe('the report says how far a month under way has come, and whose colours 
 
     expect(monthReport(archived, NEW_YEAR, LATER).work.lead?.id).toBe(ORG.id)
     expect(monthReport(alone, NEW_YEAR, LATER).work.lead).toBeNull()
+  })
+})
+
+describe('the overview says over or under the ceiling by the minutes shown, and its wheel agrees', () => {
+  it('words March 2 h over, the trend 7:30 over since New Year, and draws March alone', () => {
+    const report = withCeiling('2026-03-01', h('36:39'), h('34:39'), h('7:30'))
+
+    expect(ceilingRows(report)).toEqual([
+      ['Över tidsramen i mars', '2:00'],
+      ['Totalt över sedan 1 januari 2026', '7:30'],
+    ])
+    expect(wheelHours(report)).toBe(h('36:39'))
+  })
+
+  it('words a month under with the trend still over', () => {
+    expect(ceilingRows(withCeiling('2026-11-01', h('29:48'), h('34:39'), h('2:39')))).toEqual([
+      ['Under tidsramen i november', '4:51'],
+      ['Totalt över sedan 1 januari 2026', '2:39'],
+    ])
+  })
+
+  it('takes exactly the ceiling as under, its wheel not past it', () => {
+    const report = withCeiling('2026-11-01', h('34:39'), h('34:39'), 0)
+
+    expect(ceilingRows(report)[0]).toEqual(['Under tidsramen i november', '0:00'])
+    expect(wheelHours(report)).toBe(h('34:39'))
+  })
+
+  it('words 3:30 over, its wheel past the ceiling', () => {
+    const report = withCeiling('2026-11-01', h('38:09'), h('34:39'), h('3:30'))
+
+    expect(ceilingRows(report)[0]).toEqual(['Över tidsramen i november', '3:30'])
+    expect(wheelHours(report)).toBeGreaterThan(h('34:39'))
+  })
+
+  it('takes 20 seconds over, from before clicks dropped them, as under, its wheel not past it', () => {
+    const report = withCeiling('2026-11-01', h('34:39') + 20, h('34:39'), 20)
+
+    expect(ceilingRows(report)).toEqual([
+      ['Under tidsramen i november', '0:00'],
+      ['Totalt under sedan 1 januari 2026', '0:00'],
+    ])
+    expect(wheelHours(report)).toBe(h('34:39'))
+  })
+
+  it('names no start for a trend with none', () => {
+    expect(ceilingRows(withCeiling('2026-11-01', h('36:00'), h('34:00'), h('2:00'), null))[1]).toEqual([
+      'Totalt över',
+      '2:00',
+    ])
+  })
+})
+
+describe('the overview sums the small days on a line of their own, unless they show as nothing', () => {
+  it('shows +0:02 of small days, and no line for small days summing to +0:00 after rounding', () => {
+    const report = monthReport(record([]), '2026-11-01', LATER)
+    const small = (seconds: number): Report => ({ ...report, own: { ...report.own, small: seconds } })
+
+    expect([smallLine(small(120)), smallLine(small(20)), smallLine(small(-20))]).toEqual([
+      ['Små avvikelser under månaden', '+0:02'],
+      null,
+      null,
+    ])
   })
 })
 

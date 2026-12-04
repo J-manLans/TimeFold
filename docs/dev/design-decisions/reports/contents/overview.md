@@ -34,8 +34,6 @@ the overview says a day was corrected, and only the lists say why. Clock times p
 
 **Cases:**
 
-- March 2 h over its ceiling, the trend +7:30 since 1 January: the wheel shows March alone, and under it are "Över
-  tidsramen i mars", 2:00, and "Totalt över sedan 1 januari 2026", 7:30.
 - Any month: the overview comes first, with no reasons, and the full lists start on a new page.
 
 ## The overview has a column for each account (2026-12-01)
@@ -54,7 +52,8 @@ level. A list ends with the figure its rows add up to.
 - **Right:** the ceiling wheel with the month's hours in it; "Arbetad tid", "Tidsram" (the ceiling), "Under tidsramen i
   november" or "Över tidsramen i november", and "Totalt under sedan 1 januari 2026" or "Totalt över sedan …", the
   ceiling's trend; then "Arbetad tid per uppdrag", which ends with "Totalt". These rows have no signs: the word says
-  which way, exactly on the line being "under" with 0:00. The start always has its year.
+  which way, by the minutes shown, exactly on the line being "under" with 0:00. The wheel goes by the same minutes, so
+  it passes its ceiling only when the row says "Över". The start always has its year.
 
 A day is one line, and the rows are sized so that 31 of them, the most a month has, fit on the page: the overview never
 goes on to another.
@@ -94,10 +93,6 @@ every row.
 
 **Cases:**
 
-- 29:48 worked of a ceiling of 34:39, and 7:30 over in the months before: "Under tidsramen i november", 4:51, and
-  "Totalt över sedan 1 januari 2026", 2:39.
-- Exactly the ceiling: "Under tidsramen i november", 0:00, and no white lines on the wheel.
-- 38:09 worked of 34:39: "Över tidsramen i november", 3:30, with two white lines.
 - A month of 31 days, each with a line: the overview is one page.
 
 ## The report lists the days the balance moved (2026-12-01)
@@ -127,7 +122,3 @@ made" keeps. Hiding small days with no closing line: the list would not add up t
 nothing to tune yet. Every day listed: the full lists do that. Reasons in this list: the overview is kept clean.
 
 **Revisit if:** the boss asks about days the list leaves out, or 5 minutes proves too much or too little.
-
-**Cases:**
-
-- Small days summing to +0:00 after rounding: no closing line.
