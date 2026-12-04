@@ -20,7 +20,7 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 ## Next
 
 Phase 6: Reports: `v0.5.3` is installed on both machines by the updater, and the record's new version imported on both.
-Next: the narrow window fine-tuned; and at work, the report printed on Windows.
+Next: at work, the report printed on Windows; then a real month's report sent.
 
 ## The phases
 
@@ -45,8 +45,6 @@ starts its code from the owner's cases ("Tests come first, from the owner's rule
 2. `[written]` `[tests]` `[seen: linux]` The report's full lists, on pages of their own: janitor work and "Särskilda
    uppdrag", a row per profile and day, with "rättad", the reasons and the totals, laid out and paged as in the
    prototype. Printed on Windows too.
-3. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
-   time's calendar covers its date button.
 
 **Done when:** the owner sends a real month's report and it reads without explanation. Then the Excel backup goes, and
 the app is `1.0.0`.

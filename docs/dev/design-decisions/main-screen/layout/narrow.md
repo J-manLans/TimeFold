@@ -17,7 +17,10 @@ dashboard's width and its height at launch, set in `tauri.conf.json`, so the win
 loads; the token for the dashboard's width points to it. In a narrow window the menu button sits in the controls side's
 lower left corner instead of the top left; the bottom row keeps its room, and the top row the same, so the button block,
 the status line and the pause row sit evenly between. The panel grows from that corner, and its heading takes the top
-row.
+row. What floats in the menu, the date button's calendar and the colour picker, keeps the full window's one rule, under
+its button or over it, inside the menu: in a narrow window a panel too short for it on either side lets it cover its
+button, which Esc gives back. A narrow window is a compromise, and a change made there a few times a year can be made in
+a wider one.
 
 **Why:** the owner keeps the app on a second screen, often squeezed beside another window: tall and thin, the screen's
 full height but little of its width. There it is mostly looked at, and the figures are what is looked at, so they come
@@ -38,9 +41,14 @@ their heights differ, so it never sat true; side by side in the corner is an edg
 on top when stacked, as the prototype first had it; tried against the dashboard on top: it puts what is pressed over
 what is read. A minimum width that never lets the sides stack: the strip beside another window is how the app is used.
 Shrinking side by side instead of stacking: in a tall, thin window both sides would be cramped while the height went
-unused.
+unused. What floats lifted out of the menu (the `popover` attribute), on the side with more room, so it never covers its
+button and may reach over the dashboard: one rule in `Floating.svelte`, but it touches five things that work now: the
+menu's close on a click outside, which would count it as outside; Esc, the tab's scroll and the focus, caught there
+today; its place, worked out against the window instead of the menu; the frost and the shadow once outside the menu; and
+`popover` in both WebKitGTK and WebView2.
 
-**Revisit if:** the strip is used wider than the stacking width.
+**Revisit if:** the strip is used wider than the stacking width; or the calendar covering its button bothers the owner
+in daily use, when lifting it out, above, is the fix.
 
 - A narrow window: the menu button in the lower left corner, a row above the button block as tall as its row below;
   opened, the panel grows from that corner and "Meny" sits at the top left.
