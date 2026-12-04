@@ -98,7 +98,6 @@ every row.
   "Totalt över sedan 1 januari 2026", 2:39.
 - Exactly the ceiling: "Under tidsramen i november", 0:00, and no white lines on the wheel.
 - 38:09 worked of 34:39: "Över tidsramen i november", 3:30, with two white lines.
-- The first of the other profiles archived after November: November's report made again has the same colours.
 - A month of 31 days, each with a line: the overview is one page.
 
 ## The report lists the days the balance moved (2026-12-01)
