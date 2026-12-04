@@ -1,0 +1,18 @@
+/* The design tokens the field's look reads, copied from TimeFold's `src/styles/design-tokens.css` and its surfaces in
+   `base.css`, with their values as tuned there. In TimeFold every surface (controls, dashboard, menu, popup) sets its
+   own --surface-*; these are the controls' values. PLUG: a project with tokens of its own merges these into its file.
+   --field-refused is TimeFold's --edit-remove. */
+
+:root {
+  color-scheme: light dark;
+
+  --spacing: 4px;
+  --spacing-xs: var(--spacing); /* 4px */
+  --spacing-md: calc(var(--spacing) * 2); /* 8px */
+  --radius-md: 6px;
+  --text-size-body: 13px;
+
+  --surface-text: light-dark(#1f2227, #e4e6ea);
+  --surface-button-line: light-dark(#3f5578, #3a3e45); /* borders of fields and small buttons */
+  --field-refused: light-dark(#ff7a70, #f0605a); /* removal red */
+}

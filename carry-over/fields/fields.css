@@ -1,0 +1,27 @@
+/* The field's look, lifted from TimeFold's `src/styles/base.css`: a box you type into, edged in the surface's button
+   line as a small button is, see-through, its text centred. It shows its focus as its edge in the colour of where the
+   profile on screen stands (--profile-state), or the text's, in place of the ring. A small button shares its padding,
+   so one swaps for the other in place. :where() keeps these at no weight, so a component's own rules win.
+   .warn is a refused value, red and still open; in TimeFold each component writes it, here it is shared. */
+
+:where(.field) {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: 1px solid var(--surface-button-line);
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--surface-text);
+  font: inherit;
+  font-size: var(--text-size-body);
+  letter-spacing: normal;
+  text-align: center;
+}
+
+:where(.field):focus-visible {
+  outline: none;
+  border-color: var(--profile-state, var(--surface-text));
+}
+
+:where(.field.warn) {
+  border-color: var(--field-refused);
+  color: var(--field-refused);
+}

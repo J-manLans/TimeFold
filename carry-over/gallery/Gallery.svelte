@@ -7,6 +7,7 @@
   import '../ceiling-wheel/tokens.css'
   import FlexBar from '../flex-bar/FlexBar.svelte'
   import CeilingWheel from '../ceiling-wheel/CeilingWheel.svelte'
+  import FieldsDemo from './FieldsDemo.svelte'
 
   // === State ===
 
@@ -76,6 +77,11 @@
       <label><input type="checkbox" bind:checked={greyWheel} /> Grey (no colours)</label>
       <span>Rest the pointer on the ring to wind the over lap back.</span>
     </div>
+  </section>
+
+  <section>
+    <h2>Fields <code>fields/</code></h2>
+    <FieldsDemo />
   </section>
 </main>
 
