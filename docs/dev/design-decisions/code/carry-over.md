@@ -5,8 +5,6 @@ What of TimeFold's code is kept for the owner's next projects, and in what shape
 
 ## Parts are carried over whole, as a parts bin (2026-12-04)
 
-**Built by:** Carry-over.
-
 **Decision:** `carry-over/`, at the root of this repo, holds TimeFold parts lifted out whole, for the owner's next
 project to take when a talk there shows one fits, the monthly budget first. A part is copied, never moved: TimeFold
 keeps its own files. Each part is a folder of everything it needs, or of all but another part it uses, which its note
