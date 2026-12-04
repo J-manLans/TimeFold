@@ -6,10 +6,9 @@
 -->
 <script lang="ts">
   import { onPaper, paperRoles, dimmed } from '$lib/modules/shared/colours'
-  import { shownMinutes } from '$lib/modules/shared/counting'
-  import { dateInWords, dayAndMonth, monthName } from '$lib/modules/shared/dates'
+  import { dayAndMonth, monthName } from '$lib/modules/shared/dates'
   import { balanceText, barScale, barSide, hoursText } from '$lib/modules/shared/figures'
-  import type { Report } from '$lib/modules/report/report'
+  import { ceilingRows, smallLine, wheelHours, type Report } from '$lib/modules/report/report'
   import BarDrawing from '$lib/components/shared/BarDrawing.svelte'
   import WheelDrawing from '$lib/components/shared/WheelDrawing.svelte'
   import ReportPage from './ReportPage.svelte'
@@ -35,20 +34,10 @@
   let wheelColours = $derived(
     work.lead ? paperRoles(work.lead) : { base: GREY, dimmed: dimmed(GREY, '#ffffff'), neon: GREY },
   )
+  let used = $derived(wheelHours(report))
   /** Every piece is lit: the wheel is for all the other profiles together */
-  let runs = $derived([{ from: 0, to: Math.min(work.used, 2 * work.ceiling), lit: true }])
-
-  // === Helpers ===
-
-  /** "över" or "under", as the minutes shown have it; exactly on the line is under */
-  function way(seconds: number): string {
-    return shownMinutes(seconds) > 0 ? 'över' : 'under'
-  }
-
-  /** The size of a difference, with no sign, since a word says which way */
-  function size(seconds: number): string {
-    return hoursText(Math.abs(seconds))
-  }
+  let runs = $derived([{ from: 0, to: Math.min(used, 2 * work.ceiling), lit: true }])
+  let small = $derived(smallLine(report))
 </script>
 
 {#snippet row(name: string, value: string, look = '')}
@@ -77,8 +66,8 @@
       <span class="value">{balanceText(day.change)}</span>
     </div>
   {/each}
-  {#if shownMinutes(own.small) !== 0}
-    {@render row('Små avvikelser under månaden', balanceText(own.small))}
+  {#if small}
+    {@render row(small[0], small[1])}
   {/if}
   {@render row(`Förändring i ${month}`, balanceText(own.change), 'total')}
 {/snippet}
@@ -87,19 +76,20 @@
   <h2>Särskilda uppdrag<span class="kind">Timlön</span></h2>
   <div class="figure">
     <WheelDrawing
-      used={work.used}
+      {used}
       ceiling={work.ceiling}
       {runs}
       colours={wheelColours}
       fadedColours={wheelColours}
-      past={work.used > work.ceiling}
+      past={used > work.ceiling}
       paper
     />
   </div>
   {@render row('Arbetad tid', hoursText(work.used))}
   {@render row('Tidsram', hoursText(work.ceiling))}
-  {@render row(`${way(work.difference) === 'över' ? 'Över' : 'Under'} tidsramen i ${month}`, size(work.difference))}
-  {@render row(`Totalt ${way(work.total)}${work.since ? ` sedan ${dateInWords(work.since)}` : ''}`, size(work.total))}
+  {#each ceilingRows(report) as [name, value] (name)}
+    {@render row(name, value)}
+  {/each}
   <h3>Arbetad tid per uppdrag</h3>
   {#each work.profiles as profile, i (i)}
     {@render row(profile.name, hoursText(profile.worked))}

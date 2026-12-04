@@ -17,6 +17,8 @@ import {
   trendSince,
   type Month,
 } from '$lib/modules/shared/counting'
+import { dateInWords, monthName } from '$lib/modules/shared/dates'
+import { balanceText, hoursText } from '$lib/modules/shared/figures'
 import { isCorrected, reasonText } from '$lib/modules/shared/made'
 import { type Day, type Entry, type Profile, type TimeRecord } from '$lib/modules/shared/record'
 
@@ -106,6 +108,40 @@ export function monthReport(record: TimeRecord, day: Day, today: Day): Report {
 }
 
 /**
+ * The two rows under the ceiling wheel, each a name and a value: the month against its ceiling, then the trend's total
+ * since it started, each "över" or "under" by the minutes shown, exactly on the line under, its size with no sign
+ * ("The overview has a column for each account"). Used by the overview: 29:48 of 34:39, after 7:30 over, gives "Under
+ * tidsramen i november", 4:51, and "Totalt över sedan 1 januari 2026", 2:39.
+ */
+export function ceilingRows({ month, work }: Report): [string, string][] {
+  const since = work.since ? ` sedan ${dateInWords(work.since)}` : ''
+  return [
+    [
+      `${over(work.difference) ? 'Över' : 'Under'} tidsramen i ${monthName(month)}`,
+      hoursText(Math.abs(work.difference)),
+    ],
+    [`Totalt ${over(work.total) ? 'över' : 'under'}${since}`, hoursText(Math.abs(work.total))],
+  ]
+}
+
+/**
+ * The hours the ceiling wheel draws: the month's, as the minutes shown, so the wheel passes its ceiling, with the hours
+ * over in the neon and their white lines, exactly when its words say "Över". Used by the overview: 34:39:20 of 34:39
+ * draws 34:39, not past it.
+ */
+export function wheelHours({ work }: Report): number {
+  return shownMinutes(work.used) * 60
+}
+
+/**
+ * The row that sums the small days, a name and a value, or null when they show as +0:00 ("The report lists the days
+ * the balance moved"). Used by the overview: small days of 2 minutes give "Små avvikelser under månaden", +0:02.
+ */
+export function smallLine({ own }: Report): [string, string] | null {
+  return shownMinutes(own.small) === 0 ? null : ['Små avvikelser under månaden', balanceText(own.small)]
+}
+
+/**
  * Shares a full list out over pages, in order, no day split: a day that does not fit opens the next page, and the last
  * day and the totals go together ("The full lists follow the overview's columns"). Used for each list once its days are
  * measured: days of 10, 10 and 10 with totals of 21, in 50, give [[0, 1], [2]].
@@ -132,6 +168,11 @@ export function fillPages(days: number[], totals: number, room: number): number[
 // ======================================
 //               Helpers
 // ======================================
+
+/** Whether some seconds stand over the line, as the minutes shown; exactly on it is not. Used by the ceiling's words */
+function over(seconds: number): boolean {
+  return shownMinutes(seconds) > 0
+}
 
 /** A day whose change, as shown, is less than this many minutes either way is summed with the others like it */
 const SMALL_MINUTES = 5
