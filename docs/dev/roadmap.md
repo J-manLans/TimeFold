@@ -19,8 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 7: Carry-over: the owner reads the parts' notes and `carry-over/budget-prompt.md`; once both read right, the phase
-is done.
+Phase 8: Wrap-up: settle first where the starters' repository lives, what it is called, and whether it is a plain
+repository or a GitHub template, in design mode.
 
 ## The phases
 
@@ -31,30 +31,6 @@ starters in a repository of their own. The owner switches to the app with Phase 
 a backup until the app is finished ("A first install starts fresh or imports", in `design-decisions/`). Every phase
 starts its code from the owner's cases ("Tests come first, from the owner's rules"), and tests animation on Linux early
 ("Tauri, desktop on Windows and Linux").
-
-### Phase 7: Carry-over
-
-**Produces:** `carry-over/`, a parts bin of TimeFold parts lifted out whole, each with its tests, its ties to TimeFold
-cut and marked, and a note, shown working in one gallery page; and the prompt for the owner's next project, the monthly
-budget first ("Parts are carried over whole, as a parts bin").
-
-**Settle first:** which parts, chosen by the owner: the flex bar, the record's file work, the ceiling wheel, settings
-that change from a date, the fields, the calendar's general shape, and the locked value with its date button. Not
-chosen: the design tokens as a part of their own (each part carries its own), the menu's frame, and a separate length
-field.
-
-1. `[written]` `[tests]` The folder's setup: its README, the gallery page and the test setup, with the flex bar as the
-   first part.
-2. `[written]` `[tests]` The chosen parts: `record/`, `ceiling-wheel/`, `dated-settings/`, `fields/`, `calendar/` and
-   `locked-value/`, each with its note, the interface parts in the gallery.
-3. `[written]` A prompt in the same folder, `budget-prompt.md`, written with the owner, describing the next project for
-   the agent that starts it. It stays with the folder. For the budget, what the owner has said so far: income and
-   expenses per month, with recurring items; the stock and fund portfolio, kept as holdings and their counts, valued by
-   an "Uppdatera kurser" button that fetches prices with no login, saved as a dated snapshot per month, a failed price
-   typed by hand; and a savings goal showing the monthly target and what was actually saved.
-
-**Done when:** every part the owner chose is in the folder, its tests passing and shown in the gallery; the owner has
-read each note and knows what the part is for; and the prompt reads as the owner means it.
 
 ### Phase 8: Wrap-up
 
@@ -103,6 +79,10 @@ backup goes, and the app is `1.0.0`.
 - **Phase 6: Reports.** The monthly report to the boss as a PDF, its overview and full lists; the updater that brings
   each version to both machines; clicks saved as the minute; the owner's name in the record; the app zoomed as a whole.
   Done when the owner read November's report through and it needed no explanation. Released as `v0.5.4`.
+- **Phase 7: Carry-over.** `carry-over/`, a parts bin of TimeFold parts lifted out whole for the owner's next projects:
+  the flex bar, the record's file work, the ceiling wheel, settings from a date, the fields, the calendar and the locked
+  value, each with its tests, its `PLUG:` marks and a note, shown working in one gallery; and the budget's opening
+  prompt. The owner's read of the notes and the prompt comes when the budget starts. No release: the app did not change.
 
 ## Not on this roadmap
 
