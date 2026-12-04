@@ -19,8 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 7: Carry-over: the owner looks at the gallery (`npm run gallery`) and reads the parts' notes; then the budget's
-prompt, with the owner.
+Phase 7: Carry-over: the owner reads the parts' notes and `carry-over/budget-prompt.md`; once both read right, the phase
+is done.
 
 ## The phases
 
@@ -47,11 +47,11 @@ field.
    first part.
 2. `[written]` `[tests]` The chosen parts: `record/`, `ceiling-wheel/`, `dated-settings/`, `fields/`, `calendar/` and
    `locked-value/`, each with its note, the interface parts in the gallery.
-3. A prompt in the same folder, written with the owner, describing the next project for the agent that starts it. It
-   stays with the folder. For the budget, what the owner has said so far: income and expenses per month, with recurring
-   items; the stock and fund portfolio, kept as holdings and their counts, valued by an "Uppdatera kurser" button that
-   fetches prices with no login, saved as a dated snapshot per month, a failed price typed by hand; and a savings goal
-   showing the monthly target and what was actually saved.
+3. `[written]` A prompt in the same folder, `budget-prompt.md`, written with the owner, describing the next project for
+   the agent that starts it. It stays with the folder. For the budget, what the owner has said so far: income and
+   expenses per month, with recurring items; the stock and fund portfolio, kept as holdings and their counts, valued by
+   an "Uppdatera kurser" button that fetches prices with no login, saved as a dated snapshot per month, a failed price
+   typed by hand; and a savings goal showing the monthly target and what was actually saved.
 
 **Done when:** every part the owner chose is in the folder, its tests passing and shown in the gallery; the owner has
 read each note and knows what the part is for; and the prompt reads as the owner means it.

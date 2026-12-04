@@ -5,6 +5,9 @@ bin", in `docs/dev/design-decisions/`). Each folder is one part: everything it n
 says what it is and what its `PLUG:` marks want, the places where it was tied to TimeFold. TimeFold keeps its own files;
 these are copies.
 
+`budget-prompt.md` is the opening prompt for the owner's next project, a monthly budget: the first thing its agent
+reads.
+
 ## Seeing and testing
 
 - `npm run gallery` opens a page with every interface part working, with values to move (`gallery/`), to see a part
