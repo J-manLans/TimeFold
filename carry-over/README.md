@@ -22,3 +22,4 @@ these are copies.
 ## The parts
 
 - `flex-bar/`: a value as a bar from a 0 line, over its number, on a scale that picks itself.
+- `record/`: the data's file kept safe, with daily copies, an export and the machine's settings; Rust and TypeScript.

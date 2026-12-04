@@ -60,7 +60,7 @@ several test files share, such as a sound record and `RUNS`, how many cases ever
 TimeFold parts copied out whole for a next project ("Parts are carried over whole, as a parts bin", in
 `design-decisions/`): a folder per part, with its tests and a `NOTE.md` naming its `PLUG:` marks; `gallery/`, the page
 `npm run gallery` opens on port 5174 with `carry-over/vite.config.ts`, showing each part working. Its tests run in
-`npm test`; the app's build never reads it.
+`npm test`, the record's Rust ones from `carry-over/record/rust/`; the app's build never reads it.
 
 ## Configuration at the root
 
