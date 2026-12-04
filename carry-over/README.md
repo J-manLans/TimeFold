@@ -21,6 +21,7 @@ these are copies.
 
 ## The parts
 
+- `calendar/`: a month's days, weeks from Monday, under its month and arrows; what is locked and picked is its owner's.
 - `dated-settings/`: settings that change from a date, each day counted with the value in force on it.
 - `fields/`: a field that opens in place, keeps on Enter and drops on Esc, taking only what its value can hold.
 - `flex-bar/`: a value as a bar from a 0 line, over its number, on a scale that picks itself.

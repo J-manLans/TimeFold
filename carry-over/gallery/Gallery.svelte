@@ -8,6 +8,7 @@
   import FlexBar from '../flex-bar/FlexBar.svelte'
   import CeilingWheel from '../ceiling-wheel/CeilingWheel.svelte'
   import FieldsDemo from './FieldsDemo.svelte'
+  import CalendarDemo from './CalendarDemo.svelte'
 
   // === State ===
 
@@ -82,6 +83,11 @@
   <section>
     <h2>Fields <code>fields/</code></h2>
     <FieldsDemo />
+  </section>
+
+  <section>
+    <h2>Calendar <code>calendar/</code></h2>
+    <CalendarDemo />
   </section>
 </main>
 
