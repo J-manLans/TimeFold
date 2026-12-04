@@ -49,8 +49,9 @@ starts its code from the owner's cases ("Tests come first, from the owner's rule
    signing key and its secrets, the plugin, the build's signed installers and `latest.json`, and the offer on the menu's
    panel at start, also from the refused newer record. Seen on both: `v0.5.3` offered to `v0.5.2` and installed. Not yet
    seen anywhere: "Senare", a failed install and the newer record's "Installera".
-4. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
-   the window's least size.
+4. `[written]` `[tests]` The zoom: the app zoomed as a whole, with Ctrl+/− and Ctrl+0, before the narrow window, since
+   it moves when the sides stack and the window's least size. Then the line naming the keys, on the onboarding's first
+   screen and in the Om tab, drawn in the prototype first.
 5. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
    time's calendar covers its date button.
 
