@@ -55,8 +55,10 @@
 </div>
 
 <style>
+  /* As wide as its days, not the section: the month over it is centred on them */
   .calendar {
-    display: inline-grid;
+    display: grid;
+    justify-self: start;
     gap: var(--spacing-xs);
     padding: 12px;
     border-radius: var(--radius-md);
