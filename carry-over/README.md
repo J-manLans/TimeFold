@@ -7,12 +7,14 @@ these are copies.
 
 ## Seeing and testing
 
-- `npm run gallery` opens a page with every interface part working, with values to move (`gallery/`).
+- `npm run gallery` opens a page with every interface part working, with values to move (`gallery/`), to see a part
+  before a project takes it.
 - `npm test` in this repo runs every part's tests with TimeFold's.
 
 ## Taking a part into a project
 
-1. Copy its folder in, and its section of `gallery/Gallery.svelte` if the project wants to see it alone.
+1. Copy its folder in, and nothing else: the other parts stay here, and the gallery is for choosing a part, not for
+   using it.
 2. Read its `NOTE.md`: what it needs, and each `PLUG` mark.
 3. Run its tests in the project; they need nothing of TimeFold.
 4. Connect each `PLUG` to the project, or keep what fits as it is.
