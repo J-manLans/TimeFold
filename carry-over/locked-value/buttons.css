@@ -1,0 +1,30 @@
+/* The small button's look, lifted from TimeFold's `src/styles/base.css`: "Ändra", "Spara", "Avbryt" and the date
+   button. Its edge is the surface's button line, so it reads as something to click, and lights under the pointer; .main
+   fills the main choice. It shares its padding with a field (`../fields/fields.css`), so one swaps for the other in
+   place. :where() keeps these at no weight, so a component's own rules win. */
+
+:where(.button-small) {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: 1px solid var(--surface-button-line);
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--surface-text);
+  font: inherit;
+  font-size: var(--text-size-body);
+  cursor: pointer;
+}
+
+:where(.button-small.main) {
+  border-color: var(--surface-text);
+  background: var(--surface-text);
+  color: var(--picker-background);
+}
+
+:where(.button-small:hover:enabled) {
+  border-color: var(--surface-text);
+}
+
+:where(.button-small:disabled) {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}

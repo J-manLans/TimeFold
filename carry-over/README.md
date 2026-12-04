@@ -13,8 +13,8 @@ these are copies.
 
 ## Taking a part into a project
 
-1. Copy its folder in, and nothing else: the other parts stay here, and the gallery is for choosing a part, not for
-   using it.
+1. Copy its folder in, with any part its note says it needs, beside it as here; nothing else: the other parts stay here,
+   and the gallery is for choosing a part, not for using it.
 2. Read its `NOTE.md`: what it needs, and each `PLUG` mark.
 3. Run its tests in the project; they need nothing of TimeFold.
 4. Connect each `PLUG` to the project, or keep what fits as it is.
@@ -26,4 +26,6 @@ these are copies.
 - `fields/`: a field that opens in place, keeps on Enter and drops on Esc, taking only what its value can hold.
 - `flex-bar/`: a value as a bar from a 0 line, over its number, on a scale that picks itself.
 - `ceiling-wheel/`: a month against a limit as a ring, in pieces, what goes over on a second lap.
+- `locked-value/`: a value locked behind "Ändra", changed in place, dated from a day picked in a calendar; needs
+  `calendar/` and `fields/`.
 - `record/`: the data's file kept safe, with daily copies, an export and the machine's settings; Rust and TypeScript.

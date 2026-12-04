@@ -19,8 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 7: Carry-over: the folder's setup with the flex bar as its first part, in vibe mode; then the next part the owner
-names.
+Phase 7: Carry-over: the owner looks at the gallery (`npm run gallery`) and reads the parts' notes; then the budget's
+prompt, with the owner.
 
 ## The phases
 
@@ -38,13 +38,16 @@ starts its code from the owner's cases ("Tests come first, from the owner's rule
 cut and marked, and a note, shown working in one gallery page; and the prompt for the owner's next project, the monthly
 budget first ("Parts are carried over whole, as a parts bin").
 
-**Settle first:** which parts, chosen one at a time by the owner. Candidates: the flex bar, settings that change from a
-date, the record with its safe save and daily copies, the design tokens and the look, the menu with its locked values,
-and the field for entering a length.
+**Settle first:** which parts, chosen by the owner: the flex bar, the record's file work, the ceiling wheel, settings
+that change from a date, the fields, the calendar's general shape, and the locked value with its date button. Not
+chosen: the design tokens as a part of their own (each part carries its own), the menu's frame, and a separate length
+field.
 
 1. `[written]` `[tests]` The folder's setup: its README, the gallery page and the test setup, with the flex bar as the
    first part.
-2. A prompt in the same folder, written with the owner, describing the next project for the agent that starts it. It
+2. `[written]` `[tests]` The chosen parts: `record/`, `ceiling-wheel/`, `dated-settings/`, `fields/`, `calendar/` and
+   `locked-value/`, each with its note, the interface parts in the gallery.
+3. A prompt in the same folder, written with the owner, describing the next project for the agent that starts it. It
    stays with the folder. For the budget, what the owner has said so far: income and expenses per month, with recurring
    items; the stock and fund portfolio, kept as holdings and their counts, valued by an "Uppdatera kurser" button that
    fetches prices with no login, saved as a dated snapshot per month, a failed price typed by hand; and a savings goal

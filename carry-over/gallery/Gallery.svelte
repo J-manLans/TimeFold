@@ -9,6 +9,7 @@
   import CeilingWheel from '../ceiling-wheel/CeilingWheel.svelte'
   import FieldsDemo from './FieldsDemo.svelte'
   import CalendarDemo from './CalendarDemo.svelte'
+  import LockedValueDemo from './LockedValueDemo.svelte'
 
   // === State ===
 
@@ -88,6 +89,11 @@
   <section>
     <h2>Calendar <code>calendar/</code></h2>
     <CalendarDemo />
+  </section>
+
+  <section>
+    <h2>Locked value <code>locked-value/</code></h2>
+    <LockedValueDemo />
   </section>
 </main>
 
