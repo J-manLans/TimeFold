@@ -34,9 +34,9 @@ describe('only Ctrl with plus, minus or 0 zooms', () => {
   })
 })
 
-describe('the zoom steps from 80% to 150%, never past what the screen fits', () => {
-  it('steps through 80, 90, 100, 110, 120, 130 and 150%', () => {
-    expect(ZOOMS).toEqual([0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5])
+describe('the zoom steps from 70% to 150%, never past what the screen fits', () => {
+  it('steps through 70, 80, 90, 100, 110, 120, 130 and 150%', () => {
+    expect(ZOOMS).toEqual([0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5])
   })
 
   it('steps one up, one down, and back to 100%', () => {
@@ -49,7 +49,7 @@ describe('the zoom steps from 80% to 150%, never past what the screen fits', () 
   })
 
   it('stays at its ends', () => {
-    expect([zoomAfter(1.5, 'in', BIG), zoomAfter(0.8, 'out', BIG)]).toEqual([1.5, 0.8])
+    expect([zoomAfter(1.5, 'in', BIG), zoomAfter(0.7, 'out', BIG)]).toEqual([1.5, 0.7])
   })
 
   it('steps up only as far as the window still fits the screen', () => {
@@ -74,8 +74,8 @@ describe('the app starts at the zoom kept, stepped down only as far as the scree
     expect([fittingZoom(1.5, BIG), fittingZoom(1.5, LAPTOP)]).toEqual([1.5, 1])
   })
 
-  it('never goes under 80%, even on a screen too small for it', () => {
-    expect(fittingZoom(1, { width: 400, height: 400 })).toBe(0.8)
+  it('never goes under 70%, even on a screen too small for it', () => {
+    expect(fittingZoom(1, { width: 300, height: 300 })).toBe(0.7)
   })
 })
 

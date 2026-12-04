@@ -1,5 +1,5 @@
 /**
- * The app's zoom ("The app is zoomed as a whole"): the webview's own, in fixed steps from 80% to 150%, changed with
+ * The app's zoom ("The app is zoomed as a whole"): the webview's own, in fixed steps from 70% to 150%, changed with
  * Ctrl and plus, minus or 0, and never more than the screen fits. The window's least size follows it, so the zoomed
  * layout always has the room it has at 100%. The steps and the rules here; the window and the webview are changed
  * through Tauri at the end.
@@ -24,7 +24,7 @@ export interface Room {
 // ======================================
 
 /** The zoom's steps, whole tens where 1 px lines land cleanly, then 150% */
-export const ZOOMS = [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5]
+export const ZOOMS = [0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5]
 
 /**
  * What a key press asks of the zoom: Ctrl with plus (or the = it shares a key with), minus or 0, from the main keys or
