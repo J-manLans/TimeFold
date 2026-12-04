@@ -5,8 +5,6 @@ cited by its title.
 
 ## A report covers one month (2026-12-01)
 
-**Built by:** Reports.
-
 **Decision:** a report covers one month ("The app's month is the calendar month"); any month can be exported, the
 current one partway through included. It opens with a clean overview, and the full lists follow, always, starting on a
 page of their own ("The report's full lists keep each account apart"). The overview shows: the month, the year and the
@@ -32,13 +30,7 @@ the overview says a day was corrected, and only the lists say why. Clock times p
 
 **Revisit if:** the boss or payroll asks for clock times, or for a period other than the month.
 
-**Cases:**
-
-- Any month: the overview comes first, with no reasons, and the full lists start on a new page.
-
 ## The overview has a column for each account (2026-12-01)
-
-**Built by:** Reports.
 
 **Decision:** the overview is one white A4 page with dark text, in both themes, in the app's fonts. The month and the
 year are its title, with "till och med 1 december" after them while the month is under way, and the owner's name is
@@ -91,13 +83,7 @@ every row.
 
 **Revisit if:** the boss asks what a row means, or larger text is wanted, since 31 rows then no longer fit.
 
-**Cases:**
-
-- A month of 31 days, each with a line: the overview is one page.
-
 ## The report lists the days the balance moved (2026-12-01)
-
-**Built by:** Reports.
 
 **Decision:** in the overview, under the flex bar, the report lists the month's days that moved the janitor balance, one
 line each, in date order: the date and the day's net change, in whole minutes ("A click is saved as the minute on the

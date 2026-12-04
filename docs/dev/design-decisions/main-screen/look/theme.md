@@ -7,10 +7,10 @@ cited by its title.
 
 **Decision:** the app has a theme: light or dark. A fresh install follows the computer's light or dark mode, and goes on
 following it until the theme button is first clicked; from then on the app keeps the theme chosen. The button is round,
-beside the menu's heading, drawn like the profile button's disc in its dent: a sun for Ljust, a moon for Mörkt, always
-showing the theme in force, with a label naming it. Each click switches to the other. The dashboard follows it too, as a
-near-black panel in the dark theme and a slate-blue one in the light theme ("The main screen has a controls side and a
-dashboard"). The theme belongs to each machine and is not carried by the handover.
+beside the menu's heading, drawn like the profile button's disc, always showing the theme in force, with a label naming
+it. Each click switches to the other. The dashboard follows it too, as a near-black panel in the dark theme and a
+slate-blue one in the light theme ("The main screen has a controls side and a dashboard"). The theme belongs to each
+machine and is not carried by the handover.
 
 **Why:** the owner's two computers may be set differently, and following the system at first needs no choice at all.
 Once the owner has picked a theme, a third state to come back to the system is one more click in every round for

@@ -5,8 +5,6 @@ title.
 
 ## The report's full lists keep each account apart (2026-12-01)
 
-**Built by:** Reports.
-
 **Decision:** after the overview come two lists, one for each account, so every figure in a list belongs to the same
 one. A row is one profile's day, with its hours and no clock times.
 
@@ -39,8 +37,6 @@ profile's own name. "Uppdrag" alone: it can be read as freelance work.
 
 ## The full lists follow the overview's columns (2026-12-01)
 
-**Built by:** Reports.
-
 **Decision:** the full lists start on the page after the overview, in its two columns: janitor work on the left,
 "Särskilda uppdrag" on the right, each under the overview's heading with its pay kind. Every page has the month and the
 owner's name as the overview does, and after the month, on its line, "· Detaljerad sammanställning".
@@ -53,9 +49,8 @@ owner's name as the overview does, and after the month, on its line, "· Detalje
 
 A reason is smaller quiet text under its row. It starts where its row does, under the date on the left and under the
 profile's name on the right, and wraps only at the column's right edge. A day with any reason, corrected or only
-explained, is on light grey, which reaches a little outside the column, so its text lines up with the other days'; two
-such days in a row have white between them. The room for that is inside the printed page, since what reaches into the
-print margin is cut. Nothing depends on the grey: a reason is always right under its row.
+explained, is on light grey, its text lined up with the other days'. Nothing depends on the grey: a reason is always
+right under its row.
 
 Each list goes on down its own column of as many pages as it needs, its headings again at the top of each; once one list
 ends, its column is empty. A day is never split from what is under it, and the last day moves with the totals, so totals
@@ -78,11 +73,3 @@ month with one entry more would not. Totals alone on the last page.
 
 **Revisit if:** a day's reasons alone fill more than a page, which nothing handles; the grey is too faint on the boss's
 paper; or 8 pt reasons prove too small to read (9 pt was the next size to try).
-
-**Cases:**
-
-- Janitor work ends on page 2 and "Särskilda uppdrag" on page 3: page 3's left column is empty, with no heading.
-- Organisationsutveckling, "rättad" and its hours on one row: the name is not cut.
-- A day with only an explanation: on grey, with no "rättad". A day with no reason: not on grey.
-- No other work: the right list has its headings and "Totalt" 0:00.
-- The printed report has as many pages as were laid out, and the grey is not cut at the page's outer edges.

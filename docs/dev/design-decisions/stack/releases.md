@@ -17,27 +17,25 @@ if the tag and the app's version disagree. The owner's hours are in the installe
 home has a data folder of its own, with made-up hours for testing; a newer installer updates the program in place and
 leaves the app's data folder (the record, its copies and the settings) untouched, and uninstalling keeps it unless the
 owner ticks to delete it. The version is major.minor.patch, raised by hand in `tauri.conf.json`, `package.json` and
-`Cargo.toml` alike, by the release procedure: one minor version per phase (Phase 1 ships as `0.1.0`), a patch for a
-release within a phase or between two, and `1.0.0` the day the app is finished and the Excel backup goes.
+`Cargo.toml` alike, by the release procedure: one minor version per phase, a patch for a release within a phase or
+between two, and `1.0.0` the day the app is finished and the Excel backup goes.
 
 The app has an updater. At each start it reads a small file on the newest published release, naming its version and its
 installers; when that version is newer, the app opens on the menu's panel locked over the controls side, as for a record
-that cannot be read ("A record that cannot be read offers the newest copy"), solid, its words centred, the dashboard
-beside it showing today as usual: "Ny version", "TimeFold 0.6.0 finns.", **"Installera"** and **"Senare"** in "Starta
-jobb"'s style, and the note "Du har 0.5.1." The panel is left only by its buttons, never by Esc or a click outside.
-"Senare" closes it as the menu closes, the screen ready at once, and the next start offers it again. The screen is
-static: each step's words take the place of the last, with no fades. "Installera" fetches the installer of the kind the
-app came from, checks its signature and installs it: on Windows the `-setup.exe` with a small progress bar and no
-clicks; on Linux the `.deb`, which asks for the owner's password, since a `.deb` installs for the whole system.
-Meanwhile the panel says "Hämtar…", with no buttons, then "Startar om…" as the new version takes over. An install that
-fails, the signature refused, the password box cancelled or the network gone, says "Uppdateringen kunde inte
-installeras." and "Den här versionen fortsätter som förut.", with "Stäng", which closes the panel as "Senare" does. The
-look runs as the app opens, never delaying it, and gives up after ten seconds, so the panel shows just after start or
-not at all; offline, nothing is offered. When the popup for a running entry from an earlier day asks, the offer waits
-until it is answered. A record from a newer version, refused with the message to update ("The record is one JSON file"),
-offers the same update. The first version with the updater is installed by hand, once per machine; every later one
-through the app. Because of the updater, the Windows installer's page for an older version ("Avinstallera inte") keeps
-Tauri's words: a normal update never shows it.
+that cannot be read ("A record that cannot be read offers the newest copy"), solid, the dashboard beside it showing
+today as usual, naming the new version, with **"Installera"** and **"Senare"**, and a note with the installed version.
+The panel is left only by its buttons, never by Esc or a click outside. "Senare" closes it as the menu closes, the
+screen ready at once, and the next start offers it again. The screen is static: each step's words take the place of the
+last, with no fades. "Installera" fetches the installer of the kind the app came from, checks its signature and installs
+it: on Windows the `-setup.exe` with a small progress bar and no clicks; on Linux the `.deb`, which asks for the owner's
+password, since a `.deb` installs for the whole system. Meanwhile the panel says what it is doing, with no buttons. An
+install that fails, the signature refused, the password box cancelled or the network gone, says so and that this version
+goes on as before, with "Stäng", which closes the panel as "Senare" does. The look runs as the app opens, never delaying
+it, and gives up after ten seconds, so the panel shows just after start or not at all; offline, nothing is offered. When
+the popup for a running entry from an earlier day asks, the offer waits until it is answered. A record from a newer
+version, refused with the message to update ("The record is one JSON file"), offers the same update. The first version
+with the updater is installed by hand, once per machine; every later one through the app. Because of the updater, the
+Windows installer's page for an older version ("Avinstallera inte") keeps Tauri's words: a normal update never shows it.
 
 Every release is signed with a key pair of the owner's own, made once on the dev machine. The public key is in
 `tauri.conf.json` and so in every installed app; the private key and its password are two GitHub secrets, which the
@@ -73,16 +71,3 @@ backup of the private key: one more copy to keep safe, against a loss that costs
 
 **Revisit if:** the app is rolled out at the school, whose IT may rather push each installer itself ("The app for the
 whole school", in `codebase-ideas.md`).
-
-**Cases:**
-
-- Version 0.2.0 installed over 0.1.0 on Windows: the app opens on the record as it was.
-- Tag `v0.2.0` pushed while `tauri.conf.json` still says 0.1.0: the build stops and names the mismatch.
-- The app uninstalled with the box left unticked, then installed again: the record is there.
-- `0.6.0` published while `0.5.1` is installed: at the next start the panel offers it; "Senare" leaves it until the
-  start after.
-- `0.6.0` still a draft: no machine is offered it.
-- "Installera" with the network gone halfway: "Uppdateringen kunde inte installeras.", and "Stäng" leaves `0.5.1`
-  running on its record.
-- Offline at start: no panel, and the app opens as usual.
-- An installer whose signature does not match the app's public key: refused, and nothing is installed.

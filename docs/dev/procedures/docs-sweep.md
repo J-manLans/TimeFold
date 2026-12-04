@@ -4,7 +4,8 @@ What a docs sweep checks and how it reports. Read when the owner says yes to one
 
 ## The checks, in order
 
-1. The roadmap and open questions against what was done, and each **Built by** (one naming a finished phase or part is
+1. The roadmap and open questions against what was done, and each **Built by** and **Cases** line, found with
+   `grep -rn '^\*\*Built by:\*\*\|^\*\*Cases:\*\*' docs/dev/design-decisions` (one naming a finished phase or part is
    stale).
 2. Decisions from the session missing from their file.
 3. New terms.
@@ -12,7 +13,6 @@ What a docs sweep checks and how it reports. Read when the owner says yes to one
    mode or a routine belong in `procedures/`.
 5. Sizes, by "How docs grow" in `AGENTS.md`.
 6. The ideas: built ones move to decisions, dropped ones go.
-7. The friction, as counts by kind with a fix for each.
 
 ## The report
 

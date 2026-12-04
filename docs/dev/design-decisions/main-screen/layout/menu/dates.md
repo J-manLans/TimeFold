@@ -11,12 +11,12 @@ every side, placed and surfaced as the colour picker is, on the date's month and
 never changes its height.
 
 It is the flex days' calendar ("A flex day can be marked ahead, and the screen counts it at once"), its two pieces
-written once: the month nav (`MonthNav`), the month with its arrows, whose padlock is left out where there are no days
-to unlock, and the days (`Calendar`). A click on the month's name goes back to the month the calendar opened on. The
-days are only drawn, and their clicks passed on; whose calendar it is decides what is marked, what else is locked and
-what a click does. One rule holds in both: a day gone by is behind the padlock, and a day before the record's first day
-is locked, padlock or not. A weekend or a day worked can be picked as a date; only for flex days are they locked. The
-date's padlock is shut each time its calendar opens. The chosen day is filled in the text colour.
+written once: the month nav, whose padlock is left out where there are no days to unlock, and the days. A click on the
+month's name goes back to the month the calendar opened on. The days are only drawn, and their clicks passed on; whose
+calendar it is decides what is marked, what else is locked and what a click does. One rule holds in both: a day gone by
+is behind the padlock, and a day before the record's first day is locked, padlock or not. A weekend or a day worked can
+be picked as a date; only for flex days are they locked. The date's padlock is shut each time its calendar opens. The
+chosen day is filled in the text colour.
 
 A click on a day makes it the date, shown on the button, and the calendar stays open. The arrow keys move only the
 focus, into other months too and never onto a locked day; Enter picks the day it is on, closes the calendar and goes on

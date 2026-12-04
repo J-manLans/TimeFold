@@ -6,28 +6,21 @@ and is cited by its title.
 ## Handover between machines (2026-12-01)
 
 **Decision:** the record moves between the two machines by handover, a file the owner carries (for example by email to
-themselves). "Exportera" opens the system's save dialog, suggesting `TimeFold 2026-12-07 16.42.json` in Downloads, the
-time with a dot since Windows refuses a colon in a name. The file holds everything in the record (profiles, settings,
-entries, flex days, opening figures and the owner's name) and the time it was made; the theme and the machine's own
-settings stay behind. A saved file and a cancelled dialog show nothing. A file that could not be saved is said in the
-popup a refused import uses, headed "Exportera": "Filen kunde inte sparas.", with "Stäng".
+themselves). "Exportera" saves it through the system's save dialog, named with the date and time; the file holds
+everything in the record (profiles, settings, entries, flex days, opening figures and the owner's name) and the time it
+was made, while the theme and the machine's own settings stay behind. A saved file and a cancelled dialog show nothing;
+only a failed save is said, in the popup a refused import uses.
 
-"Importera" opens the system's open dialog, showing `.json` files. A file that is not a record is refused with a plain
-message in the same popup, and nothing changes. A file of a newer version is refused in the same popup with the words
-and button the app shows at start-up ("The record is one JSON file"): "Din fil kommer från en nyare version.", "Den här
-versionen av TimeFold kan inte öppna den. Installera den senaste versionen.", and "Installera", which closes the popup
-and goes on into the update's steps on the menu's panel ("The app reaches each machine as an installer from a GitHub
-release"), where a failure closes with "Stäng"; with "Avbryt" beside it, since the record here still works. Otherwise a
-popup in the popups' frame, centred on the controls side, asks before anything is replaced: "Importen ersätter den här
-datorns data med filens, med de val du gör nedan.", then "Filen skapades: sön 6 dec, 17:10", then up to three folded
-lists, each shown only with rows in it:
+"Importera" reads a file through the system's open dialog. A file that is not a record is refused with a plain message,
+and nothing changes; a file from a newer version is refused with the same words and way on as at start-up ("The record
+is one JSON file"), the update's steps ("The app reaches each machine as an installer from a GitHub release"), with
+"Avbryt" beside them since the record here still works. Otherwise a popup asks before anything is replaced, saying when
+the file was made, with up to three folded lists, each shown only with rows in it:
 
-- **What the file adds:** "Filen har 3 ändringar som saknas här ▸", every row ticked.
-- **What only this machine has:** "Den här datorn har 2 ändringar som saknas i filen ▸", in the warning colour, every
-  row unticked.
-- **The clashes:** "1 krock ▸", two versions of one thing, one row each: what it is ("tor 3 dec · Vaktmästare
-  07:30–15:00"), then its two versions one under the other as a pick ("paus 30 min · filens", "ingen paus · här"), the
-  file's picked; in the warning colour, since a version left unpicked is lost.
+- **What the file adds,** every row ticked.
+- **What only this machine has,** in the warning colour, every row unticked.
+- **The clashes:** two versions of one thing as a pick, the file's picked; in the warning colour, since a version left
+  unpicked is lost.
 
 When this machine has anything the file lacks, whole or as a version, the question is a warning; otherwise it is calm.
 
@@ -36,20 +29,16 @@ opening ("Old history is pruned past three years"), so months one side has prune
 the record comes out as the file has it. A row is an entry, a dated setting (pay, full time, the split), a flex day, a
 profile's name, the owner's name, or a profile only one side has. Two versions that cannot both stand in a record
 (entries that overlap, two values of one setting from one day, two names of one profile, two names of the owner) are a
-clash, so an entry edited on both machines is kept in whichever version the owner picks. A profile is the same on both
-machines by its id, or failing that by its name, since a name belongs to one profile, so a profile made on both under
-one name is one. Ticking an entry of a profile only one side has ticks that profile too, picking this machine's version
-of a clash ticks the profile it belongs to, and unticking the profile unticks its entries and gives its clashes back to
-the file. A name picked here that another profile in the result already carries stays the file's. The profiles' colours,
-the reason list, the archived mark and the tax follow the file, with no rows. The owner's name ("The report is made in
-the Rapport tab") follows the same rules: two different names are a clash, and a name only one side has is a row in that
-side's list, so one only this machine has goes unless it is ticked. Its rows call it "Ditt namn", since a profile's
-clash says "Namn". A folded line says only how many rows its list holds.
+clash. A profile is the same on both machines by its id, or failing that by its name, since a name belongs to one
+profile. Ticking an entry of a profile only one side has ticks that profile too, picking this machine's version of a
+clash ticks its profile, and unticking the profile unticks its entries and gives its clashes back to the file. A name
+picked here that another profile in the result already carries stays the file's. The profiles' colours, the reason list,
+the archived mark and the tax follow the file, with no rows. The owner's name follows the same rules as a profile's, and
+a name only this machine has goes unless it is ticked.
 
 "Ersätt" saves the current record into `copies/` and then makes the record the file, minus the file's rows unticked,
-plus this machine's rows ticked and its versions picked; the rows kept from this machine get new ids. "Avbryt" changes
-nothing. An import has no undo. Export and import are greyed out while any job runs, so a handover never carries or
-replaces a running entry.
+plus this machine's rows ticked and its versions picked; the rows kept from this machine get new ids. An import has no
+undo. Export and import are greyed out while any job runs, so a handover never carries or replaces a running entry.
 
 **Why:** the owner works at school and sometimes at home, and uses one machine at a time. Left at its defaults, the
 import is a full replace, simple and unable to double hours. The comparison shows the one thing that matters before
@@ -74,28 +63,22 @@ older than the local data: asking every time is simpler and always checked.
 
 ## Old history is pruned past three years (2026-12-01)
 
-**Decision:** the record keeps a rolling window of three years, pruned automatically by default. "Historik" with "Rensa
-äldre än tre år automatiskt", a checkbox at the top of the menu's **Tid** tab ("The menu has tabs, with every value
-locked behind "Ändra""), is on unless the owner turns it off; it is kept in the record, so it travels with the handover
-and both machines prune alike. A prune cuts at the start of a month: the balance and the ceiling's trend up to that
-month, where it reaches back past the cut ("The ceiling's trend"), are frozen as opening figures, the trend with the
-month it started in, dated the month's first day ("The app's month is the calendar month"), as at a first install ("A
-first install starts fresh or imports"), and every entry that ended before it is deleted. A prune takes only what grows
-and is no longer needed; what later figures or reports need, and does not grow, is kept. The trend's start month stays
-through every later prune and goes with the handover; when full time or the split changes, the trend and its start both
-start again from the change's month. The balance is frozen to the second, so no figure moves by a rounding; an entry
-across the cut is kept whole, its part before the cut inside the opening, since a day before the record's first day
-counts nothing; the flex days before the cut go with it. A month may go when it ended more than three years before today
-and more than three years before the newest entry's day.
+**Decision:** the record keeps a rolling window of three years, pruned automatically by default. The setting, "Rensa
+äldre än tre år automatiskt" in the menu's **Tid** tab, is on unless the owner turns it off; it is kept in the record,
+so it travels with the handover and both machines prune alike. A prune cuts at the start of a month: the balance and the
+ceiling's trend up to that month, where it reaches back past the cut ("The ceiling's trend"), are frozen as opening
+figures dated the month's first day, the trend with the month it started in, as at a first install ("A first install
+starts fresh or imports"), and every entry that ended before it is deleted, with the flex days before it. A prune takes
+only what grows and is no longer needed; what later figures or reports need, and does not grow, is kept. The trend's
+start month stays through every later prune and goes with the handover; when full time or the split changes, the trend
+and its start both start again from the change's month. The balance is frozen to the second, so no figure moves by a
+rounding; an entry across the cut is kept whole. A month may go when it ended more than three years before today and
+more than three years before the newest entry's day.
 
 With the setting on, the day's first start, after the day's copy ("The record is one JSON file"), cuts the oldest such
-month, silently and at most one month per start: in normal use one month passes the line each month, and a backlog
-(after a long break, or the setting turned on late) leaves a month a day. With it off, when such a month exists, a quiet
-line at the bottom of the main screen offers to prune ("Du har över tre års historik. Rensa de äldsta 3 månaderna?", or
-"Rensa den äldsta månaden?" for one), with "Rensa" and "Inte nu". In a narrow window the line starts right of the menu
-button in the corner, its words wrapping over the left and its two buttons stacked on the right. "Rensa" asks once more,
-as "Ta bort" does ("The look: a fresh display face, mono text and soft buttons"), and cuts every month offered; "Inte
-nu" hides the line until the next month, and is kept with the machine, beside the theme, as the day the line comes back.
+month, silently and at most one month per start, so a backlog leaves a month a day. With it off, a quiet line at the
+bottom of the main screen offers to prune the months due, with "Rensa", which asks once more as "Ta bort" does, and
+"Inte nu", which hides the line until the next month and is kept with the machine.
 
 **Why:** the owner does not want the record to grow forever, and sees no reason to keep older days: the boss and payroll
 work from the monthly reports already sent. Confirming each month is a chore for an answer that is always yes; the

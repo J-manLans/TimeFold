@@ -19,8 +19,6 @@ leak. A phone app: the owner clicks at a computer, as with the Excel file today.
 
 ## The app is in Swedish (2026-11-15)
 
-**Built by:** each part, for its own words.
-
 **Decision:** the app's interface and the report are in Swedish. The app is called TimeFold, in English, as its
 repository is.
 
@@ -49,8 +47,6 @@ autostart ("A tray icon, with autostart", in `codebase-ideas.md`).
 **Revisit if:** the owner opens the app many times a day just to see what runs.
 
 ## What the app does (2026-11-14)
-
-**Built by:** Reports.
 
 **Decision:** the app starts and stops an entry with one click; records errands, taken off the day's total; lets the
 owner write entries by hand and edit clicked ones; keeps past entries, at least the last three years ("Old history is

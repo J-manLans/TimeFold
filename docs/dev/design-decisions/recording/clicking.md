@@ -9,13 +9,12 @@ decision follows the template in `../README.md`, and is cited by its title.
 on screen runs. Beside it is a profile button that opens the list of profiles. Picking a profile changes only which
 profile is on screen; a running entry goes on. Pressing start on the profile on screen ends the running entry, if any,
 at that moment and starts one on that profile, so at most one entry runs at a time. While another profile's entry runs,
-a small custom label says what pressing it will stop ("stoppar A"), on a slightly see-through dark background edged in
-that profile's colour: it fades in at once when the pointer enters the button, follows the pointer while it is over it,
-to its right and centred on its height, and fades out where it stood when it leaves; with keyboard focus it shows under
-the button. The same tip explains other buttons, such as the undo ("Ångra: stopp 15:40") and the onboarding's
-"Importera" ("från fil"). The running profile is shown. The button never changes size: "Starta jobb" and "Stoppa jobb"
-fit the same width. A forgotten switch back is corrected by hand. The totals, the flex bar and the ceiling wheel update
-when an entry stops; nothing ticks while it runs, and the update at stop is the visual effect.
+a small custom label, the tip, says what pressing it will stop ("stoppar A"), edged in that profile's colour: it shows
+at once when the pointer enters the button and follows the pointer while it is over it; with keyboard focus it shows
+under the button. The same tip explains other buttons, such as the undo and the onboarding's "Importera". The running
+profile is shown. The button never changes size: "Starta jobb" and "Stoppa jobb" fit the same width. A forgotten switch
+back is corrected by hand. The totals, the flex bar and the ceiling wheel update when an entry stops; nothing ticks
+while it runs, and the update at stop is the visual effect.
 
 **Why:** one running entry is the simplest record, and it is how common time trackers work. A break needs no control of
 its own ("Time away is a gap or an added break").
@@ -46,19 +45,17 @@ shows what runs, but opening on the running profile is what the owner expects.
 
 ## The last click can be undone for a few seconds (2026-12-01)
 
-**Decision:** a round undo button sits beside "Lägg till paus", the two centred together under the button block, drawn
-like the profile button's disc in its dent with a turning-back arrow. It is faded out when there is nothing to undo, and
-eases between faded and awake in 0.2 seconds rather than snapping. After a start, a stop or a break set ("Time away is a
-gap or an added break") it wakes for 15 seconds: an afterglow in the profile's neon lies over the disc only, not the
-dent around it, under the arrow, starting at about two thirds strength, so the disc's own sheen shows through, and
-fading evenly to nothing over that time; hovered, the pointer-following label says what it would undo ("Ångra: stopp
-15:40"). Pressing it reverses exactly that click: an undone start removes the entry it created; an undone stop lets the
-entry run on as if never stopped; an undone break puts the entry's break back as it was; an undone switch ("Starta jobb"
-on one profile while another runs) reverses both halves, removing the new entry and letting the old one run on. Only the
-latest click can be undone, and only within its 15 seconds, counted from the exact moment of the click, not from the
-minute it is saved as ("A click is saved as the minute on the clock"); opening an edit puts it out, whether the edit is
-saved or not, and it never undoes an edit. An undone click leaves no mark in the record ("Entries remember how they were
-made"); after that, changes go through editing as usual.
+**Decision:** a round undo button sits beside "Lägg till paus", drawn like the profile button's disc with a turning-back
+arrow. It is faded out when there is nothing to undo. After a start, a stop or a break set ("Time away is a gap or an
+added break") it wakes for 15 seconds: an afterglow in the profile's neon lies over the disc, under the arrow, fading
+evenly to nothing over that time; hovered, the tip says what it would undo ("Ångra: stopp 15:40"). Pressing it reverses
+exactly that click: an undone start removes the entry it created; an undone stop lets the entry run on as if never
+stopped; an undone break puts the entry's break back as it was; an undone switch ("Starta jobb" on one profile while
+another runs) reverses both halves, removing the new entry and letting the old one run on. Only the latest click can be
+undone, and only within its 15 seconds, counted from the exact moment of the click, not from the minute it is saved as
+("A click is saved as the minute on the clock"); opening an edit puts it out, whether the edit is saved or not, and it
+never undoes an edit. An undone click leaves no mark in the record ("Entries remember how they were made"); after that,
+changes go through editing as usual.
 
 **Why:** one click makes a mis-click easy, and putting it right should be one click too, not a trip to the editor. A
 slip caught within seconds is not a correction of the record, so it leaves no trace; a later change is, and is marked.
@@ -81,14 +78,13 @@ runs, and pairs the two quiet controls.
 ## A running entry from an earlier day asks (2026-11-27)
 
 **Decision:** nothing stops an entry by itself. During the day, the stop click is the only signal of when work ended.
-When the app opens on a later date than a still-running entry started, it says so: when it started ("Startad igår", or
-for an older day its weekday and date, "Startad lördag 14 november") and which profile runs since when ("Vaktis pågår
-sedan igår 21:30.") in a popup centred on the controls side, so the figures stay in view, with a line saying that if it
-is a mistake, press Stoppa and correct the entry ("Editing an entry on its line"). It offers two answers: **Stoppa**
-stops the running entry as the start/stop button does, undo included, whichever profile is on screen; **Fortfarande
-igång** closes the popup and the entry runs on, remembered with the machine for that entry until the date changes:
-opening the app again that day asks nothing, and if the entry still runs on a later day, it asks again. The check is
-made only when the app opens, never while it runs. The popup's words are settled when it is drawn in the prototype.
+When the app opens on a later date than a still-running entry started, it says so, when it started and which profile
+runs since when, in a popup centred on the controls side, so the figures stay in view, with a line saying that if it is
+a mistake, press Stoppa and correct the entry ("Editing an entry on its line"). It offers two answers: **Stoppa** stops
+the running entry as the start/stop button does, undo included, whichever profile is on screen; **Fortfarande igång**
+closes the popup and the entry runs on, remembered with the machine for that entry until the date changes: opening the
+app again that day asks nothing, and if the entry still runs on a later day, it asks again. The check is made only when
+the app opens, never while it runs.
 
 **Why:** late work from home can cross midnight, so a running entry is not always a mistake; but usually it is, and the
 owner should hear of it at once, not find it in the report. Opening is the one moment the app can tell without guessing:

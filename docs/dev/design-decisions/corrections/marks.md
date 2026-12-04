@@ -5,8 +5,6 @@ cited by its title.
 
 ## Entries remember how they were made (2026-12-01)
 
-**Built by:** Reports, for the report's "rättad" tag.
-
 **Decision:** every entry keeps one mark of how it was made: clicked, written by hand, or edited after it was recorded.
 The mark is stored from the first entry, and an edited or hand-written entry also keeps its reason ("Every edit carries
 a reason"). In the lists, an entry that was not clicked carries an "e" tag after its break's, from _editera_, in
@@ -26,49 +24,37 @@ edit.
 
 ## Every edit carries a reason (2026-12-01)
 
-**Built by:** Reports, for the reasons in the report.
-
 **Decision:** an edit that changes an entry's time or its profile, on its line or by writing a forgotten entry by hand,
 needs a reason before it is saved. Under the entry line sits one closed field, "Välj orsak"; clicked, it opens the list
-of reasons, which grows open and then fades its reasons in, and closes by fading them out and then shrinking, at the
-interface's speed (at once in Stilla); and the confirm stays greyed out until one is chosen. The list starts with
-"Glömde stämpla in", "Glömde stämpla ut", "Fel profil", "Ärende", "Glömd paus" and "Glömd post", and ends with "Annan
-orsak", always last: a field in the list itself, looking like the other reasons but with a faint underline exactly as
-long as the text it shows: "Annan orsak" while empty, else the text, growing and shrinking as it is typed, up to the
-popup's padding. The list is never wider than the popup: a longer text scrolls inside the field, and the other reasons
-stay in place. Typing in it makes the text the reason from its first character, so the confirm lights up; Enter, or a
-click elsewhere, keeps it. A reason shows up to the length of "Glömde stämpla ut" and a longer one is cut with "…", both
-in the closed field, typed or from the list, and in "Annan orsak" at rest; clicked again, the field opens to the whole
-text. Esc puts back the text it had when clicked and closes the list, not the edit. The chosen reason stays in its place
-in the list, greyed, and a click on it does nothing; a typed one is greyed the same, but clicked, it turns white to be
-edited. The text stays while the edit is open: after another reason is chosen, the list shows it in place of "Annan
-orsak", and a click opens it again; a cancel drops it. An empty field is no reason. The other reasons are in
-alphabetical order, the Swedish way, with Å, Ä and Ö after Z, so one learned or renamed lands where it can be guessed.
+of reasons, and the confirm stays greyed out until one is chosen. The list starts with "Glömde stämpla in", "Glömde
+stämpla ut", "Fel profil", "Ärende", "Glömd paus" and "Glömd post", and ends with "Annan orsak", always last: a field in
+the list itself, looking like the other reasons, whose text is the reason from its first character typed; Enter, or a
+click elsewhere, keeps it, and Esc puts back the text it had when clicked and closes the list, not the edit. A long
+reason is cut with "…" where it shows, and the field opens to the whole text. The chosen reason stays in its place in
+the list, greyed; a typed one stays while the edit is open, shown in place of "Annan orsak", and a cancel drops it. An
+empty field is no reason. The other reasons are in alphabetical order, the Swedish way, with Å, Ä and Ö after Z, so one
+learned or renamed lands where it can be guessed.
+
 The entry stores the reason's text, not a link to the list, and keeps only its latest one, as it keeps one mark
 ("Entries remember how they were made"). An edit that divides an entry gives every entry it makes the "edited" mark: the
 new entry in a filled gap carries the reason chosen, and the parts around it an automatic one naming what divided them,
-"Delad av Utveckling"; with a plain gap, both parts carry the reason chosen. The automatic text is never counted among
-the "Annan orsak" texts. Any entry can also be given a reason with nothing else changed, such as why a day ran over
-("Stannade kvar och monterade barngrind hos Bantis"): it keeps its mark and its times, has no "e" tag, and "Visa alla"
-shows its reason with no prefix; a later edit's reason replaces it. Undo needs no reason: it puts back what was.
-Deleting an entry needs none either, only "Ta bort?" to confirm. The list is kept in the picker itself, with no tab of
-its own. It learns: an "Annan orsak" text written three times, matched after lowercasing and dropping punctuation and
-extra spaces, joins the list in its place, its first letter a capital; the automatic text never counts. While "Annan
-orsak" holds text, a "+" after it, drawn as the pen, adds the text to the list at once, spaces single and first letter a
-capital, and chooses it there; a text already a reason is refused with "Orsaken finns redan" under the field in the
-removal red, and one removed earlier is let back in, since adding it is asked for on purpose. The list shows at most
-seven lines, "Annan orsak" counted as one, which is as many as it starts with, and scrolls past them. Under the pointer,
-each reason's line shows a pen at its end, drawn as the flex-day calendar's padlock; the pen turns the line into a field
-drawn as "Annan orsak", holding its text, and editing it does not choose it. Enter keeps a new text, its first letter
-turning a capital as it is typed; a name already in the list, matched the same way, is refused with "Orsaken finns
-redan" under the field in the removal red, the field left open. Emptied, Enter asks "Ta bort?" in the removal red in the
-field, and a second Enter removes the reason. The field is never narrower than one character, so an emptied one keeps
-its caret. Esc or a click outside puts the line back as it was, as a locked value in the menu does ("The menu has tabs,
-with every value locked behind "Ändra""), not as "Annan orsak", which keeps its text, since typing there chooses the
-edit's reason while the pen changes the list. Every line can be edited, the six the list starts with too. A removed
-reason is remembered, so it is never learned again, though it can still be written after "Annan orsak". Renaming or
-removing a reason changes no entry. "Visa alla" shows every entry's reason, and so do the report's full lists, in the
-same words ("The report's full lists keep each account apart").
+"Delad av Utveckling"; with a plain gap, both parts carry the reason chosen. Any entry can also be given a reason with
+nothing else changed, such as why a day ran over: it keeps its mark and its times, has no "e" tag, and "Visa alla" shows
+its reason with no prefix; a later edit's reason replaces it. Undo needs no reason: it puts back what was. Deleting an
+entry needs none either, only "Ta bort?" to confirm.
+
+The list is kept in the picker itself, with no tab of its own. It learns: an "Annan orsak" text written three times,
+matched after lowercasing and dropping punctuation and extra spaces, joins the list, its first letter a capital; the
+automatic text never counts. While "Annan orsak" holds text, a "+" after it adds the text to the list at once and
+chooses it; a text already a reason is refused, and one removed earlier is let back in, since adding it is asked for on
+purpose. The list shows at most seven lines and scrolls past them. Each line has a pen under the pointer that turns it
+into a field holding its text, and editing it does not choose it: Enter keeps a new text, a name already in the list is
+refused, and an emptied line asks "Ta bort?" and a second Enter removes the reason; Esc or a click outside puts the line
+back as it was, as a locked value in the menu does ("The menu has tabs, with every value locked behind "Ändra""). Every
+line can be edited, the six the list starts with too. A removed reason is remembered, so it is never learned again,
+though it can still be written after "Annan orsak". Renaming or removing a reason changes no entry. "Visa alla" shows
+every entry's reason, and so do the report's full lists, in the same words ("The report's full lists keep each account
+apart").
 
 **Why:** honesty in reporting: a time set by hand comes with why, so the owner and the boss can trust it. A short list
 keeps the reason one click and keeps notes readable; a required free text after "Annan orsak" stops it becoming an empty

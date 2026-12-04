@@ -9,25 +9,23 @@ its title.
 **Decision:** janitor work is the only profile with expected hours, and so the only balance. All other profiles together
 share one ceiling: the rest of full time. Full time is a setting, entered as a week (38 h 15 min), and the ceiling is
 not set but follows from it. Full time and janitor's expected hours are set together, as a week, with one slider that
-splits full time between them (30 h | 8 h 15 min); how it looks is settled with the look and feel. Both are set in
-quarter hours: a week that is not, such as 38 h 16 min, is refused, the field staying open with "Ange veckan i steg om
-15 minuter" until it is fixed or Esc drops it. Janitor's hours are never more than full time, on any day: a full time or
-a split saved from a date that would make them so on that day or any later one, a change already saved for a later date
-included, is refused, its date left open with the reason ("Vaktmästare har 30h. Minska fördelningen först.", or for the
-split "Heltid är bara 28h från 1 juli 2026."), since saving one value never changes another ("The menu has tabs, with
-every value locked behind "Ändra""); lowering full time below janitor's hours takes the split first, then full time,
-from the same date. A full time equal to janitor's hours leaves a ceiling of 0. The counting stays per weekday, each
-weekday owing a fifth of the week: a 38 h 15 min week is 7 h 39 min a weekday, janitor's 30 h is 6 h, and the ceiling
-grows by the rest, 1 h 39 min, on each weekday of its period, so janitor work and the ceiling together make exactly full
-time. Hours in the other profiles count the same whenever they are worked: night or day, weekday or weekend. The
-ceiling's period is the month ("The app's month is the calendar month"), and the month the app is first started in has
-its whole ceiling, whatever day that is. Each month counts only its own hours: nothing over or under a month's ceiling
-carries into the next, which starts from zero; how the months add up is the ceiling's trend ("The ceiling's trend").
-Hours of the other work already worked in a month before its profile is in the app are written in as hand-written
-entries on their days, like any forgotten entry ("A forgotten entry is written in the gap where it belongs"); nothing
-asks for them as a sum. The ceiling is never owed: working under it costs nothing, and the janitor balance has no cap
-either. The front page shows how much of it is used on the ceiling wheel, beside the flex bar ("The ceiling wheel"). It
-never blocks a click.
+splits full time between them (30 h | 8 h 15 min). Both are set in quarter hours: a week that is not, such as 38 h 16
+min, is refused as any refused value is. Janitor's hours are never more than full time, on any day: a full time or a
+split saved from a date that would make them so on that day or any later one, a change already saved for a later date
+included, is refused, its date left open with the reason, since saving one value never changes another ("The menu has
+tabs, with every value locked behind "Ändra""); lowering full time below janitor's hours takes the split first, then
+full time, from the same date. A full time equal to janitor's hours leaves a ceiling of 0. The counting stays per
+weekday, each weekday owing a fifth of the week: a 38 h 15 min week is 7 h 39 min a weekday, janitor's 30 h is 6 h, and
+the ceiling grows by the rest, 1 h 39 min, on each weekday of its period, so janitor work and the ceiling together make
+exactly full time. Hours in the other profiles count the same whenever they are worked: night or day, weekday or
+weekend. The ceiling's period is the month ("The app's month is the calendar month"), and the month the app is first
+started in has its whole ceiling, whatever day that is. Each month counts only its own hours: nothing over or under a
+month's ceiling carries into the next, which starts from zero; how the months add up is the ceiling's trend ("The
+ceiling's trend"). Hours of the other work already worked in a month before its profile is in the app are written in as
+hand-written entries on their days, like any forgotten entry ("A forgotten entry is written in the gap where it
+belongs"); nothing asks for them as a sum. The ceiling is never owed: working under it costs nothing, and the janitor
+balance has no cap either. The front page shows how much of it is used on the ceiling wheel, beside the flex bar ("The
+ceiling wheel"). It never blocks a click.
 
 **Why:** the owner's other work comes on top of the janitor job, within what full time and the law allow, and the
 balance between the two may shift. Deriving the ceiling means one change moves both, and they cannot disagree. Showing
@@ -58,8 +56,6 @@ ceiling does not show.
 
 ## The ceiling's trend (2026-12-01)
 
-**Built by:** Reports, for the trend in the report.
-
 **Decision:** the ceiling's trend is the sum, over finished months, of each month's hours over or under its ceiling
 (hours used less the ceiling), counted from the month the ceiling last changed, a change to full time or the split, the
 ceiling following from both ("The other profiles share a ceiling"); with no change yet, from the first month in the app.
@@ -68,11 +64,10 @@ under the ceiling in force on each of its days. The month under way never counts
 ends, never day by day. It belongs to the wheel in any setup, shown as a quiet number under it, with no label, in the
 muted colour, written as the balance is: signed hours and minutes, "+7:30", "−3:45", and "0:00" at zero or after a
 change. It shows whatever profile is on screen, as the wheel does. A new year does not start it again. The report shows
-it under the month's wheel, up to and including that month, in words and with where it starts ("Totalt över sedan 1
-januari 2026"; "The overview has a column for each account"). Its total and its start are as of the report's last day,
-today while its month is under way: a change after that day moves neither, so an older month's report made again says
-what it said. It is never owed and moves nothing else: over says the other work needs more room than the split gives it,
-under says there is room for more.
+it under the month's wheel, up to and including that month, in words and with where it starts ("The overview has a
+column for each account"). Its total and its start are as of the report's last day, today while its month is under way:
+a change after that day moves neither, so an older month's report made again says what it said. It is never owed and
+moves nothing else: over says the other work needs more room than the split gives it, under says there is room for more.
 
 **Why:** the talk with the boss is about the split, so the trend starts again when the split changes and says whether
 the split in force fits: after an adjustment, months that stay near 0:00 say it does. Counting from the start would keep

@@ -24,36 +24,30 @@ it is a plain repository or a GitHub template, in design mode.
 
 ## The phases
 
-In this order because each builds on the one before, and so the app can be tried on real days early: clocking first,
-then what a real day needs (breaks, then putting mistakes right), then the other work, then the second machine, then the
-report, then what carries over to the owner's next project, and last the wrap-up that leaves the docs lean and the
-starters in a repository of their own. The owner switches to the app with Phase 1's release and keeps the Excel file as
-a backup until the app is finished ("A first install starts fresh or imports", in `design-decisions/`). Every phase
-starts its code from the owner's cases ("Tests come first, from the owner's rules"), and tests animation on Linux early
-("Tauri, desktop on Windows and Linux").
+Phase 8 is the last on the roadmap; work after `1.0.0` opens a phase of its own. The owner keeps the Excel file as a
+backup until `1.0.0`. Every phase starts its code from the owner's cases ("Tests come first, from the owner's rules"),
+and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 
 ### Phase 8: Wrap-up
 
 **Produces:** a finished app's docs, lean enough to keep up for years; a README for people outside the project; and the
 starters in a repository of their own, streamlined by what this project showed.
 
-**Settle first:** where the starters' repository lives and what it is called, and whether it is a plain repository,
-whose `starters/` a new project copies in, or a GitHub template holding what a set-up project begins with (a template's
-files land in the new project's first commit, where the starters must never be, and later changes to it reach no project
-already made); which procedures served only the building.
+**Settle first:** "Where the starters' repository lives" and "Which procedures served only the building", in
+`open-questions.md`.
 
 1. The prototype split, in `docs/vision/prototype/`: `index.html` keeps the page's structure, about 250 lines, while the
    CSS and the scripts go in a file per part (the onboarding, the controls, the menu, the dashboard, the popups, the
    report), with the knobs in a file of their own, grouped by screen as now. Plain `<script src>` files, not modules, so
    it still opens with a double-click: a browser refuses modules and fetched partials from the disk.
-2. The docs compacted: what served only the building goes (finished phases to their **Done** lines, **Built by**,
-   **Cases** once tests hold them, sketches, procedures only the building used), and each decision keeps its **Why** and
-   **Rejected**, the app's memory against undoing a choice whose reason the code does not show. Measured before the
-   decisions themselves are trimmed.
+2. `[written]` The docs compacted: what served only the building goes (finished phases to their **Done** lines, **Built
+   by**, **Cases** once tests hold them, sketches, procedures only the building used), and each decision keeps its
+   **Why** and **Rejected**, the app's memory against undoing a choice whose reason the code does not show. Measured
+   before the decisions themselves are trimmed.
 3. A `README.md` for people outside the project, kept general: what the app is for and who it is for, how it is
    installed and that it updates itself; one or two pictures of the main screen taken from the real app, perhaps a page
    of the report, and nothing step by step, since the app explains its own screens.
-4. `AGENTS.md` and the starters streamlined, by what the compaction showed was worth keeping.
+4. `[written]` `AGENTS.md` and the starters streamlined, by what the compaction showed was worth keeping.
 5. The starters lifted out of `starters/` into a repository of their own.
 
 **Done when:** a fresh session reads less to start than before and loses nothing it needs; the README reads to a

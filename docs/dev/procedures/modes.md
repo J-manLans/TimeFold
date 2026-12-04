@@ -30,10 +30,10 @@ through git. A question that comes up and blocks nothing is collected and asked 
 that would change what is built stops the work and is asked at once.
 
 **The prototype is the source of truth for the look:** every value, colour, size, time and behaviour of a screen is
-taken from it as tuned, through the decision that holds its numbers. Where the two disagree on a value, the prototype
-wins and the agent fixes the decision, since the owner owns the prototype and the agent the docs; where they disagree on
-behaviour or meaning, the agent asks. A screen or state the prototype does not show stops the work: it goes back to
-design mode to be drawn, and the agent does not invent a look.
+taken from it as tuned. Where the two disagree on a value, the prototype wins and the agent fixes the decision, since
+the owner owns the prototype and the agent the docs; where they disagree on behaviour or meaning, the agent asks. A
+screen or state the prototype does not show stops the work: it goes back to design mode to be drawn, and the agent does
+not invent a look.
 
 Each batch with a screen ends with a short list of what to check by eye in the running app. Afterwards the owner goes by
 look and feel, and tunes a part's steps in its component or a scale in `design-tokens.css`, or asks the agent for
@@ -42,10 +42,7 @@ mode, tuning included ("While tuning, just change the code", in `AGENTS.md`), un
 
 ## Pop-in mode
 
-Vibe mode with features held back for the owner to write, started by the owner by name for a phase. The agent mentions
-it once, as the first vibe phase the owner works in is about to start: that it exists, how it works in short, and that
-they can start it before any vibe phase; it notes the mention under **Told once** in `levels.md` and never brings it up
-again.
+Vibe mode with features held back for the owner to write, started by the owner by name for a phase.
 
 At the end of the phase's design pass, when the owner asks, the agent lists the features the phase builds, and the owner
 picks as many as they want. The agent then builds, as in vibe mode, everything that does not depend on a picked feature,

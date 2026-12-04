@@ -6,16 +6,13 @@ them are in `figures/`. Each decision follows the template in `../README.md`, an
 ## Each profile carries its colours (2026-11-18)
 
 **Decision:** each profile has a hue, a base colour and a neon. Only the hue is picked, with the app's own colour
-picker; the base and the neon follow from it and are never picked by hand. The profile's row in the menu shows "Färg"
-with the pair it wears, the base and the neon as two small swatches, and "Ändra", like every value in the menu, which
-opens the picker; a second press closes it. The picker opens onto a hue strip, and under it two rows, each a small
-swatch and a code: the base's, then the neon's. The picker is as wide as the rows, the strip spanning it. The codes can
-be selected and copied but not typed in. The picker is placed so it always fits inside the menu; only "Ändra" opens it.
+picker; the base and the neon follow from it and are never picked by hand. The profile's row in the menu shows the pair
+it wears, the base and the neon, and "Ändra", which opens the picker: a hue strip, and under it the base's and the
+neon's codes, which can be copied but not typed in.
 
 - **The hue** is where the strip sits. The strip shows each hue as its base colour, so what is picked is what the
-  profile wears. The circle dragged along it is filled with the neon of where it sits, following the drag, with no
-  border or ring, only a soft shadow, the same size and edge as the entry line's handles ("A clicked handle steps by the
-  minute"); nothing else changes until the pointer is released. The strip is remembered with the profile.
+  profile wears. The circle dragged along it is filled with the neon of where it sits, the same knob as the entry line's
+  handles ("A clicked handle steps by the minute"). The strip is remembered with the profile.
 - **The base colour** is the hue muted and drawn toward a soft middle lightness.
 - **The neon** is the opposite hue at its most vivid, in OKLCH. It moves only when the strip moves.
 - **The dimmed colour** is the base faded toward the panel it sits on, and kept a visible step from the base where the
