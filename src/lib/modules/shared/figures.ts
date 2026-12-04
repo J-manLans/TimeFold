@@ -10,6 +10,7 @@ import {
   ceilingTrend,
   payShown,
   shownMinutes,
+  shownSeconds,
   type CeilingMonth,
 } from '$lib/modules/shared/counting'
 import { type Day, type Profile, type TimeRecord } from '$lib/modules/shared/record'
@@ -122,7 +123,7 @@ export function standsOver(record: TimeRecord, profileId: string, day: Day): boo
   if (profile === undefined) throw new Error(`No profile ${profileId} in the record`)
   if (profile.expectedMinutes !== undefined) return barSide(balanceOnScreen(record, profileId, day)) === 'plus'
   const month = ceilingMonth(record, day)
-  return month.used > month.ceiling
+  return shownSeconds(month.used) > month.ceiling
 }
 
 // ======================================

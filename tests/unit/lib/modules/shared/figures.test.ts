@@ -57,12 +57,14 @@ describe('the balance is a side of the bar and a number, by the minutes shown', 
 
 describe('a profile stands over its line in plus, or past the ceiling; at 0 it does not', () => {
   /** The shared record with the janitor's opening at `minutes` and a development profile's work. Used below */
-  function standing(minutes: number, devHours = 0): TimeRecord {
+  function standing(minutes: number, devHours = 0, devSeconds = 0): TimeRecord {
     const dev = { id: 'p2', name: 'Utveckling', hue: 285, base: '#a99cf0' }
     const end = new Date(2026, 10, 17, 8 + devHours)
     const endDay = `2026-11-${String(end.getDate()).padStart(2, '0')}`
     const work =
-      devHours > 0 ? [entry(at('2026-11-17', '08:00'), at(endDay, `${end.getHours()}:00`), { profile: dev.id })] : []
+      devHours > 0
+        ? [entry(at('2026-11-17', '08:00'), at(endDay, `${end.getHours()}:00:${devSeconds}`), { profile: dev.id })]
+        : []
     return {
       ...RECORD,
       profiles: [...RECORD.profiles, dev],
@@ -81,6 +83,12 @@ describe('a profile stands over its line in plus, or past the ceiling; at 0 it d
     const day = '2026-11-20'
 
     expect([standsOver(standing(0, 43), 'p2', day), standsOver(standing(0, 41), 'p2', day)]).toEqual([true, false])
+  })
+
+  it('goes by the minutes shown: 42:00:20 is not past the ceiling, 42:00:40 is', () => {
+    const day = '2026-11-20'
+
+    expect([20, 40].map((seconds) => standsOver(standing(0, 42, seconds), 'p2', day))).toEqual([false, true])
   })
 })
 

@@ -14,6 +14,7 @@ import {
   payShown,
   secondsByDay,
   shownMinutes,
+  shownSeconds,
   timeOfDay,
 } from '$lib/modules/shared/counting'
 import {
@@ -186,6 +187,13 @@ describe('figures are shown to the nearest minute', () => {
 
   it('rounds a minus balance the same way, away from zero', () => {
     expect(shownMinutes(-(3 * HOUR + 31 * 60 + 30))).toBe(-(3 * 60 + 32))
+  })
+
+  it('keeps 34:39:20 as 34:39 and 34:39:40 as 34:40, in seconds, for what is drawn against a line', () => {
+    expect([shownSeconds(34 * HOUR + 39 * 60 + 20), shownSeconds(34 * HOUR + 39 * 60 + 40)]).toEqual([
+      34 * HOUR + 39 * 60,
+      34 * HOUR + 40 * 60,
+    ])
   })
 })
 

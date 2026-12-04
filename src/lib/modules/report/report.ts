@@ -14,6 +14,7 @@ import {
   monthOf,
   secondsByDay,
   shownMinutes,
+  shownSeconds,
   trendSince,
   type Month,
 } from '$lib/modules/shared/counting'
@@ -130,7 +131,7 @@ export function ceilingRows({ month, work }: Report): [string, string][] {
  * draws 34:39, not past it.
  */
 export function wheelHours({ work }: Report): number {
-  return shownMinutes(work.used) * 60
+  return shownSeconds(work.used)
 }
 
 /**
