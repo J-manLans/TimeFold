@@ -5,8 +5,6 @@ and is cited by its title.
 
 ## Handover between machines (2026-12-01)
 
-**Built by:** Reports, for the updater, which "Installera" starts for a file of a newer version.
-
 **Decision:** the record moves between the two machines by handover, a file the owner carries (for example by email to
 themselves). "Exportera" opens the system's save dialog, suggesting `TimeFold 2026-12-07 16.42.json` in Downloads, the
 time with a dot since Windows refuses a colon in a name. The file holds everything in the record (profiles, settings,
