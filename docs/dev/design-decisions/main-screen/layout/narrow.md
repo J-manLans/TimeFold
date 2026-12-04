@@ -47,23 +47,33 @@ unused.
 
 ## The app is zoomed as a whole (2026-11-28)
 
-**Built by:** Reports.
+**Built by:** Reports; the line naming the keys after it is drawn in the prototype.
 
 **Decision:** the whole app is made larger or smaller only by the webview's zoom (Tauri's `setZoom`), never by a root
 font size. Zoom changes how many screen pixels a CSS pixel takes and lays the page out again, so text and shapes are
 drawn sharp at the new size, px included, and the layout sees a wider or narrower window, which stacks the sides as a
-resize would. As it starts, the app picks a zoom that fits the screen; the owner changes it with Ctrl+/−, in steps
-inside a range, and the app keeps it between runs. Tauri's own zoom keys (`zoomHotkeysEnabled`) stay off, since they
-have no limits; the app catches the keys itself. The window's minimum size follows the zoom: the dashboard's width and
-the launch height times the factor. The steps and the range are picked when it is built, whole steps such as 90% or
-110%, where 1 px lines land cleanly.
+resize would. The steps are 80, 90, 100, 110, 120, 130 and 150%. Ctrl with plus (or the = it shares a key with) steps
+up, Ctrl with minus steps down, and Ctrl with 0 goes back to 100%, from the main keys or the number pad; nothing else
+zooms, the scroll wheel included. The zoom is kept in the machine's own settings file, beside the theme, since each
+machine has its own screen; 100% the first time. It never goes past what the screen fits: as the app starts, the zoom
+kept is stepped down only as far as the window needs to fit the screen, never up, and a key steps up only as far as it
+fits; the window opens at its launch size times the zoom, centred. Tauri's own zoom keys (`zoomHotkeysEnabled`) stay
+off, since they have no limits; the app catches the keys itself. The window's minimum size follows the zoom: the
+dashboard's width and the launch height times the factor. A line on the onboarding's first screen, under "Starta nytt"
+and "Importera", and in the Om tab names the keys, as a line that explains: "Ctrl + och Ctrl − ändrar storleken, Ctrl 0
+återställer."
 
 **Why:** someone on a small screen or with poor sight can make the app fit or grow, while the layout never meets
-extremes. Zoom scales everything at once, so the look stays in px, as it is tuned by eye, and no value has to remember
-to follow a root.
+extremes. 100% is the look as tuned, so the start only ever steps down: a big screen opens the app as it was drawn, and
+a small laptop (1366 × 768 at 125%, 614 px high) opens it whole, at 90%, with nothing for a first-time user to do. The
+line on the first screen is the one place every user reads, those who import too; nothing else says the keys exist. Zoom
+scales everything at once, so the look stays in px, as it is tuned by eye, and no value has to remember to follow a
+root.
 
-**Rejected:** a root font size with every value in rem: on the web rem follows the reader's browser text size, which a
-window app has none of, and a value left in px would not follow. Free zoom with Tauri's own keys: the layout would have
-to hold at any size.
+**Rejected:** the largest step that fits as the start: a big screen would open at 150%. Only a line telling the keys,
+with no step down: on a screen too small the app, and the line, are cut off. The line on a screen of its own: a click
+for one sentence. Ctrl with the scroll wheel: a scroll with Ctrl held by chance would resize the whole app. A root font
+size with every value in rem: on the web rem follows the reader's browser text size, which a window app has none of, and
+a value left in px would not follow. Free zoom with Tauri's own keys: the layout would have to hold at any size.
 
 **Revisit if:** `setZoom` does not run on WebKitGTK, or 1 px lines look soft at the chosen steps.

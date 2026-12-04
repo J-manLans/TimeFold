@@ -1,8 +1,10 @@
 /**
  * The machine's own settings: what belongs to this computer and never travels with the record, the theme ("A light or
- * dark theme, following the system") and the motion ("Motion can be switched off in the app"). Their shape, the
- * defaults, the check on reading, and what each button shows and switches to.
+ * dark theme, following the system"), the motion ("Motion can be switched off in the app") and the zoom ("The app is
+ * zoomed as a whole"). Their shape, the defaults, the check on reading, and what each button shows and switches to.
  */
+
+import { ZOOMS } from '$lib/modules/shared/zoom'
 
 // ======================================
 //                 API
@@ -38,6 +40,8 @@ export interface Settings {
   onScreen?: string
   /** "Fortfarande igång": the entry it was answered for and the day, not asked about again that day */
   lateKept?: { entry: string; day: string }
+  /** The zoom last chosen with the keys, one of its steps; 100% when missing ("The app is zoomed as a whole") */
+  zoom?: number
 }
 
 /** A day written YYYY-MM-DD, as the settings keep "Inte nu" and "Fortfarande igång" */
@@ -58,11 +62,13 @@ export function readSettings(text: string | null): Settings {
       prunedOn?: unknown
       onScreen?: unknown
       lateKept?: { entry?: unknown; day?: unknown }
+      zoom?: unknown
     } | null
     const later = parsed?.pruneLater
     const pruned = parsed?.prunedOn
     const kept = parsed?.onScreen
     const lateKept = parsed?.lateKept
+    const zoom = parsed?.zoom
     return {
       theme: isTheme(parsed?.theme) ? parsed.theme : DEFAULTS.theme,
       motion: isMotion(parsed?.motion) ? parsed.motion : DEFAULTS.motion,
@@ -72,6 +78,7 @@ export function readSettings(text: string | null): Settings {
       ...(typeof lateKept?.entry === 'string' && typeof lateKept.day === 'string' && DAY.test(lateKept.day)
         ? { lateKept: { entry: lateKept.entry, day: lateKept.day } }
         : {}),
+      ...(typeof zoom === 'number' && ZOOMS.includes(zoom) ? { zoom } : {}),
     }
   } catch {
     return { ...DEFAULTS }

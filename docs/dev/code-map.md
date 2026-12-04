@@ -32,7 +32,8 @@ with a comment saying what they do; why the code is as it is lives in `design-de
   wheel's drawings, `BarDrawing` and `WheelDrawing`).
 - `lib/modules/`: the logic in TypeScript, in the same folders as the components that use it; a module that gains a user
   in another part moves to `shared/`, where the record's shape and check (`record.ts`), the counting (`counting.ts`),
-  the colours (`colours.ts`), the storage and the updater (`updater.ts`) live.
+  the colours (`colours.ts`), the storage, the updater (`updater.ts`) and the zoom (`zoom.ts`, which alone sizes the
+  window) live.
 - `styles/design-tokens.css`: the look's scales, its colours, and the values several parts share or the code reads ("The
   look is a few scales, picked in each part"); `styles/base.css`: the reset, the fonts, the body, the surfaces' colours
   under each `data-surface`, the shared looks (`.tag`, `.button-small`, `.field`, `.dropdown`, `.caps`, `.plastic`,

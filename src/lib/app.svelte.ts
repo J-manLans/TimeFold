@@ -56,6 +56,15 @@ import {
 import { findUpdate, installUpdate, restart, type Found, type UpdatePanel } from '$lib/modules/shared/updater'
 
 import { monthReport, type Report } from '$lib/modules/report/report'
+import {
+  applyZoom,
+  fittingZoom,
+  roomOnScreen,
+  zoomAfter,
+  zoomKey,
+  type Room,
+  type ZoomKey,
+} from '$lib/modules/shared/zoom'
 
 // ======================================
 //                 API
@@ -137,6 +146,10 @@ class AppState {
   #prunedOn: Day | undefined = undefined
   /** The entry "Fortfarande igång" was answered for and the day, from the machine's settings */
   #lateKept: LateKept | undefined = undefined
+  /** The zoom last chosen with the keys, kept with the machine's settings; what shows may be less, to fit the screen */
+  #zoomKept = 1
+  /** The zoom on screen: the one kept, stepped down as far as the screen needs */
+  #zoom = 1
   /** The last click, for the undo; kept only while the app runs, never in the record */
   lastClick = $state<Click | null>(null)
   /** This machine's theme, from its settings file */
@@ -194,9 +207,17 @@ class AppState {
       this.#applyMotion(this.motion)
     })
     this.#applyMotion(this.motion)
+    addEventListener('keydown', (event) => {
+      const key = zoomKey(event)
+      if (key === null) return
+      event.preventDefault()
+      void this.zoomBy(key)
+    })
     const settings = await loadSettings()
     this.#applyTheme(settings.theme)
     this.#applyMotion(settings.motion)
+    this.#zoomKept = settings.zoom ?? 1
+    await this.#showZoom(true)
     this.pruneLater = settings.pruneLater ?? null
     this.#kept = settings.onScreen
     this.#prunedOn = settings.prunedOn
@@ -653,7 +674,19 @@ class AppState {
       ...(this.#lateKept ? { lateKept: this.#lateKept } : {}),
       ...(this.pruneLater ? { pruneLater: this.pruneLater } : {}),
       ...(this.#prunedOn ? { prunedOn: this.#prunedOn } : {}),
+      zoom: this.#zoomKept,
     })
+  }
+
+  /**
+   * A zoom key pressed. Used by Ctrl and plus, minus or 0, anywhere in the app: steps the zoom, as far as the screen
+   * fits, shows it at once, then keeps it with the machine
+   */
+  async zoomBy(key: ZoomKey): Promise<void> {
+    const room = await roomOnScreen().catch(() => null)
+    this.#zoomKept = zoomAfter(this.#zoom, key, room ?? NO_LIMIT)
+    await this.#showZoom(false)
+    await this.#saveMachine()
   }
 
   /**
@@ -675,6 +708,21 @@ class AppState {
   }
 
   // === Helpers ===
+
+  /**
+   * Shows the zoom kept, stepped down as far as the screen needs, and fits the window to it. Used as the app starts
+   * (`opening`, which also sizes and centres the window) and by each zoom key. A zoom that cannot be set leaves the app
+   * at 100%, since nothing else depends on it
+   */
+  async #showZoom(opening: boolean): Promise<void> {
+    try {
+      const room = await roomOnScreen()
+      this.#zoom = fittingZoom(this.#zoomKept, room ?? NO_LIMIT)
+      await applyZoom(this.#zoom, room, opening)
+    } catch (error) {
+      console.error('The zoom could not be set', error)
+    }
+  }
 
   /**
    * Shows `theme`: color-scheme on the page picks each token's light or dark side, and "System" leaves the pick to
@@ -731,6 +779,9 @@ async function readNewestCopy(): Promise<Copy | null> {
     return null
   }
 }
+
+/** The room when the screen cannot be read: any zoom fits */
+const NO_LIMIT: Room = { width: Infinity, height: Infinity }
 
 /** The locked panel as it opens, before any step of its ending */
 const PANEL_OPEN: LockedPanel = { ending: false, frosted: false, folded: false, sweeping: false, letter: false }

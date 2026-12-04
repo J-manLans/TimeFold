@@ -44,6 +44,16 @@ describe('the day the automatic prune last ran is kept with the machine', () => 
   })
 })
 
+describe('the zoom is kept with the machine, as one of its steps', () => {
+  it('reads 120%, and leaves out a zoom that is not a step', () => {
+    expect(readSettings('{"zoom":1.2}')).toEqual({ theme: 'system', motion: 'system', zoom: 1.2 })
+    expect([readSettings('{"zoom":1.25}'), readSettings('{"zoom":"1.2"}')]).toEqual([
+      { theme: 'system', motion: 'system' },
+      { theme: 'system', motion: 'system' },
+    ])
+  })
+})
+
 describe('the profile on screen at close is kept with the machine', () => {
   it('reads it, and leaves out one that is not text', () => {
     expect(readSettings('{"onScreen":"p2"}')).toEqual({ theme: 'system', motion: 'system', onScreen: 'p2' })
