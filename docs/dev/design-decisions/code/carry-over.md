@@ -17,10 +17,10 @@ what each `PLUG` wants, what it depends on, and how it looks and behaves in Time
 the owner, as the next project comes into view. One gallery page shows every interface part working, a section each,
 with sample values and controls to move them (`npm run gallery`), and this repo's `npm test` runs every part's tests
 with TimeFold's, so the folder stays green; both use the tools this repo already has, so the folder has no
-`package.json` of its own and comes into a new project as it is. The app's build never reads it. Five lines tie the
-repo's tools to it: the `gallery` script in `package.json`, `carry-over/**` in the includes of `tsconfig.app.json` and
-`tsconfig.node.json`, and in two file lists of the ESLint config; when the folder leaves this repo, they go with it, and
-nothing else in TimeFold changes.
+`package.json` of its own and comes into a new project as it is. The app's build never reads it. Six lines tie the
+repo's tools to it: the `gallery` script and the record's `cargo test` in `package.json`, `carry-over/**` in the
+includes of `tsconfig.app.json` and `tsconfig.node.json`, and in two file lists of the ESLint config; when the folder
+leaves this repo, they go with it, and nothing else in TimeFold changes.
 
 **Why:** an agent here knows TimeFold's code, its ties and its tests, so cutting a part loose costs little now; a fresh
 agent in the next project would have to read its way into TimeFold to find the same seams, at a far higher price in
