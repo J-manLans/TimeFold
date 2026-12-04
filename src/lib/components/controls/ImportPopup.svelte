@@ -20,6 +20,8 @@
   // === State ===
 
   let main: ChoiceButton | undefined = $state()
+  /** Whether the popup is open: a pick or a tick changes what it holds, never this */
+  let open = $derived(app.importing !== null)
   let asking = $derived(app.importing?.kind === 'asking' ? app.importing : null)
   let refused = $derived(app.importing?.kind === 'refused' ? app.importing.why : null)
   /** An export that could not be saved, which the popup says in place of an import */
@@ -32,9 +34,9 @@
 
   // === Logic ===
 
-  // The focus starts on the main choice, and every list starts folded, each time the popup opens
+  // The focus starts on the main choice, and every list starts folded, each time the popup opens, and only then
   $effect(() => {
-    if (app.importing === null) return
+    if (!open) return
     unfolded = {}
     queueMicrotask(() => main?.focus())
   })
@@ -90,7 +92,7 @@
 {/snippet}
 
 <Popup
-  open={app.importing !== null}
+  {open}
   heading={notSaved ? 'Exportera' : 'Importera'}
   surface="popup"
   over="side"
@@ -272,8 +274,13 @@
     list-style: none;
   }
 
+  /* A row's words wrap beside their box, its box on their first line, centred on it as on a row of one line */
   .rows .check {
-    white-space: nowrap;
+    align-items: start;
+  }
+
+  .rows .check input {
+    margin-top: calc((1lh - var(--box)) / 2);
   }
 
   /* A clash: what it is, then its two versions one under the other, one picked */
