@@ -9,7 +9,8 @@ What of TimeFold's code is kept for the owner's next projects, and in what shape
 
 **Decision:** `carry-over/`, at the root of this repo, holds TimeFold parts lifted out whole, for the owner's next
 project to take when a talk there shows one fits, the monthly budget first. A part is copied, never moved: TimeFold
-keeps its own files. Each part is a folder of everything it needs: its Svelte components, the TypeScript they count
+keeps its own files. Each part is a folder of everything it needs, or of all but another part it uses, which its note
+names and which goes beside it in the next project as it sits here: its Svelte components, the TypeScript they count
 with, its CSS and the design tokens it reads, its Rust only where it has some, and its tests, edited to the copy. Its
 code and names stay as they are; only its ties to TimeFold are cut, each marked in the code with `PLUG:` and what it
 expects there, such as "three colours handed in" where it took a profile's. A `NOTE.md` in each part says what it is,
