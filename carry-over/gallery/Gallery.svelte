@@ -4,7 +4,9 @@
 -->
 <script lang="ts">
   import '../flex-bar/tokens.css'
+  import '../ceiling-wheel/tokens.css'
   import FlexBar from '../flex-bar/FlexBar.svelte'
+  import CeilingWheel from '../ceiling-wheel/CeilingWheel.svelte'
 
   // === State ===
 
@@ -15,6 +17,20 @@
 
   let seconds = $state(3 * HOUR + 20 * 60)
   let still = $state(false)
+
+  /** A second profile's colours on the dark dashboard, and both profiles' faded ones, as TimeFold works them out */
+  const DEV = { base: '#a99cf0', neon: '#fdee00', dimmed: '#36354d' }
+  const DEV_FADED = { base: '#8681ad', neon: '#c1bb65' }
+  const CEILING = 34 * HOUR + 39 * 60
+
+  /** The month's pieces, Dev's and Org's, in the order worked */
+  let pieces = $state([
+    { profile: 'dev', seconds: 6 * HOUR },
+    { profile: 'org', seconds: 4 * HOUR },
+    { profile: 'dev', seconds: 8 * HOUR },
+  ])
+  let used = $derived(pieces.reduce((sum, piece) => sum + piece.seconds, 0))
+  let greyWheel = $state(false)
 </script>
 
 <main>
@@ -34,6 +50,31 @@
       <button type="button" onclick={() => (seconds = 0)}>0</button>
       <button type="button" onclick={() => (seconds = 20)}>+20 s</button>
       <label><input type="checkbox" bind:checked={still} /> Still (no motion)</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ceiling wheel <code>ceiling-wheel/</code></h2>
+    <div class="panel">
+      <CeilingWheel
+        month={{ ceiling: CEILING, pieces, used }}
+        trend={used - CEILING}
+        lights="dev"
+        colours={greyWheel ? null : DEV}
+        fadedColours={DEV_FADED}
+        {still}
+      />
+    </div>
+    <div class="controls">
+      <button type="button" onclick={() => (pieces = [...pieces, { profile: 'dev', seconds: 5 * HOUR }])}
+        >+5 h Dev</button
+      >
+      <button type="button" onclick={() => (pieces = [...pieces, { profile: 'org', seconds: 5 * HOUR }])}
+        >+5 h Org</button
+      >
+      <button type="button" onclick={() => (pieces = pieces.slice(0, -1))}>Undo a piece</button>
+      <label><input type="checkbox" bind:checked={greyWheel} /> Grey (no colours)</label>
+      <span>Rest the pointer on the ring to wind the over lap back.</span>
     </div>
   </section>
 </main>
