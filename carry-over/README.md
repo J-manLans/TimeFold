@@ -21,6 +21,7 @@ these are copies.
 
 ## The parts
 
+- `dated-settings/`: settings that change from a date, each day counted with the value in force on it.
 - `flex-bar/`: a value as a bar from a 0 line, over its number, on a scale that picks itself.
 - `ceiling-wheel/`: a month against a limit as a ring, in pieces, what goes over on a second lap.
 - `record/`: the data's file kept safe, with daily copies, an export and the machine's settings; Rust and TypeScript.
