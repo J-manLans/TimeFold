@@ -19,8 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 8: Wrap-up: settle first where the starters' repository lives, what it is called, and whether it is a plain
-repository or a GitHub template, in design mode.
+Phase 8: Wrap-up: a docs sweep first; then settle where the starters' repository lives, what it is called, and whether
+it is a plain repository or a GitHub template, in design mode.
 
 ## The phases
 
