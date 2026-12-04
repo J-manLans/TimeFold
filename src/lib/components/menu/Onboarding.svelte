@@ -1,8 +1,8 @@
 <!--
   The onboarding ("A first install starts fresh or imports"), in the menu's panel locked open: one centred prompt at
   a time, the one leaving fading out before the next fades in. First "Starta nytt" and "Importera", which reads a
-  handover file and asks nothing more, with its tip, "från fil", and under them, when the app opens the onboarding
-  in Stilla, a note with the motion switch ("Motion can be switched off in the app"); once its switch is clicked,
+  handover file and asks nothing more, with its tip, "från fil", under them the zoom's keys, and under those, when
+  the app opens the onboarding in Stilla, a note with the motion switch ("Motion can be switched off in the app"); once its switch is clicked,
   the sentence gives way to the switch's label, as in the menu; then "Nuvarande flextimmar?", "Ditt namn?", the
   owner's for the report, and "Profilnamn?", typed with no field, only the caret. The balance takes only a
   duration's shape and wears where it stands; the dashboard counts to it on Enter. Both names are typed in the
@@ -142,6 +142,7 @@
   <div class="step choices" class:on={step === 'choice'} inert={step !== 'choice'}>
     <ChoiceButton label="Starta nytt" onclick={() => show('balance')} bind:this={fresh} />
     <ChoiceButton label="Importera" tip="från fil" onclick={importFile} />
+    <p class="keys">Ctrl + och Ctrl − ändrar storleken, Ctrl 0 återställer.</p>
     {#if stillAtStart}
       <div class="note">
         <MotionButton label={clicked} onswitch={() => (clicked = true)} />
@@ -236,6 +237,18 @@
     justify-content: center;
     gap: var(--spacing-md);
     width: auto;
+  }
+
+  /* The zoom's keys ("The app is zoomed as a whole"): as wide as the two choices together, as a line that explains */
+  .keys {
+    grid-column: 1 / -1;
+    width: 0;
+    min-width: 100%;
+    margin: 0;
+    color: var(--menu-text-muted);
+    font-size: var(--text-size-label);
+    text-align: center;
+    text-wrap: balance;
   }
 
   /* The motion note: as wide as the two choices together, the switch centred on the words' height */

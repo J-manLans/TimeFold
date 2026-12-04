@@ -451,6 +451,8 @@ body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui)
 .ob-choice .label { text-transform: uppercase; font-family: var(--display); font-stretch: var(--display-stretch);  font-size: calc(var(--size-start) * var(--ob-choice-scale)); font-weight: var(--display-weight); letter-spacing: 0.03em; line-height: 1; text-box: trim-both cap alphabetic; }
 /* Importera, greyed out until Handover, still takes the pointer and the focus, so its tip ("från fil") can show. */
 .ob-choice[aria-disabled="true"] { opacity: var(--disabled-o); cursor: default; }
+/* The zoom's keys, under the two choices and as wide as they are together, as a line that explains */
+.ob-keys { grid-column: 1 / -1; width: 0; min-width: 100%; margin: 0; font-size: var(--size-note); color: var(--c-muted); text-align: center; text-wrap: balance; }
 .ob-prompt { font-size: var(--ob-prompt); font-weight: 600; color: var(--c-fg); }
 /* The motion note, under the two choices and as wide as they are together; the switch centred on the words' height. */
 .ob-motion { grid-column: 1 / -1; width: 0; min-width: 100%; margin-top: calc(var(--ob-note-space) - var(--block-gap)); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--ob-note-gap); }
@@ -1153,6 +1155,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
             <div class="om">
               <p class="om-version" id="omVersion">TimeFold 0.5.0</p>
               <p class="om-line">Klicka in, klicka ut. Resten räknar TimeFold.</p>
+              <p class="om-line">Ctrl + och Ctrl − ändrar storleken, Ctrl 0 återställer.</p>
             </div>
           </div>
         </div>
@@ -1161,6 +1164,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-
           <div class="ob-step" data-step="choice">
             <button class="plastic ob-choice" id="obFresh" type="button"><span class="label">Starta nytt</span></button>
             <button class="plastic ob-choice" id="obImport" type="button" aria-disabled="true"><span class="label">Importera</span></button>
+            <p class="ob-keys">Ctrl + och Ctrl − ändrar storleken, Ctrl 0 återställer.</p>
             <div class="ob-motion" id="obMotion" hidden>
               <button class="motion-btn" type="button"><span class="dot"><svg class="motion-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><line class="l1" x1="7" y1="12" x2="17" y2="12"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="9" y1="12" x2="20" y2="12"/></svg></span></button>
               <p>Appen är i stilla läge och fungerar precis som den ska. Vill du ha lite mer flair, slå på knappen.</p>
