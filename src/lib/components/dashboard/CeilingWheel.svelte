@@ -15,7 +15,7 @@
   import { cubicOut } from 'svelte/easing'
   import { colourRoles, dimmed, faded } from '$lib/modules/shared/colours'
   import { balanceText } from '$lib/modules/shared/figures'
-  import { type CeilingMonth } from '$lib/modules/shared/counting'
+  import { shownSeconds, type CeilingMonth } from '$lib/modules/shared/counting'
   import WheelDrawing from '$lib/components/shared/WheelDrawing.svelte'
   import type { Profile } from '$lib/modules/shared/record'
 
@@ -71,10 +71,11 @@
     }
   })
 
-  // New used hours: they count to them; the first show at once
+  // New used hours: they count to them, as the minutes shown, so the wheel passes its ceiling when its number does; the
+  // first show at once
   let first = true
   $effect(() => {
-    const used = month.used
+    const used = shownSeconds(month.used)
     const duration = first ? 0 : untrack(() => moving(motion.count))
     first = false
     void shownUsed.set(used, { duration })

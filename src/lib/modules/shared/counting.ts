@@ -247,6 +247,15 @@ export function shownMinutes(seconds: number): number {
 }
 
 /**
+ * Seconds as the whole minutes shown, still in seconds. Used for hours drawn or judged against the ceiling, so they pass
+ * it exactly when their figure does: the ceiling wheel, on screen and in the report, and whether a profile stands over;
+ * 34:39:20 is 34:39:00.
+ */
+export function shownSeconds(seconds: number): number {
+  return shownMinutes(seconds) * 60
+}
+
+/**
  * A moment with its seconds dropped: the minute the clock shows. Cut from the moment itself, not from its hours and
  * minutes, which come twice the night the clocks go back. Used wherever a time is saved ("A click is saved as the minute
  * on the clock"): every click, the edit's now, and its minute steps; 10:05:40 gives 10:05:00.
