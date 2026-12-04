@@ -19,8 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 6: Reports: `v0.5.3` is installed on both machines by the updater, and the record's new version imported on both.
-Next: at work, the report printed on Windows; then a real month's report sent.
+Phase 7: Carry-over: its **Settle first**, which parts carry over, where the folder lives and what their general names
+are.
 
 ## The phases
 
@@ -31,23 +31,6 @@ starters in a repository of their own. The owner switches to the app with Phase 
 a backup until the app is finished ("A first install starts fresh or imports", in `design-decisions/`). Every phase
 starts its code from the owner's cases ("Tests come first, from the owner's rules"), and tests animation on Linux early
 ("Tauri, desktop on Windows and Linux").
-
-### Phase 6: Reports
-
-**Produces:** the monthly report to the boss, as a PDF.
-
-**Settle first:** nothing is left.
-
-1. `[written]` `[tests]` `[seen: linux]` The report's overview, its two columns, words and colours as drawn in the
-   prototype: name and month, the flex bar with its carried balance, the ceiling wheel and the ceiling's trend, hours
-   per profile, with the pay kind in each account's heading; the days the balance moved, with flex days, the "rättad"
-   tag and the "Små avvikelser" line. Printed on Windows too.
-2. `[written]` `[tests]` `[seen: linux]` The report's full lists, on pages of their own: janitor work and "Särskilda
-   uppdrag", a row per profile and day, with "rättad", the reasons and the totals, laid out and paged as in the
-   prototype. Printed on Windows too.
-
-**Done when:** the owner sends a real month's report and it reads without explanation. Then the Excel backup goes, and
-the app is `1.0.0`.
 
 ### Phase 7: Carry-over
 
@@ -94,7 +77,8 @@ already made); which procedures served only the building.
 5. The starters lifted out of `starters/` into a repository of their own.
 
 **Done when:** a fresh session reads less to start than before and loses nothing it needs; the README reads to a
-stranger without explanation; and the starters' repository holds them, with nothing left in this one.
+stranger without explanation; and the starters' repository holds them, with nothing left in this one. Then the Excel
+backup goes, and the app is `1.0.0`.
 
 ## Done
 
@@ -112,6 +96,9 @@ stranger without explanation; and the starters' repository holds them, with noth
   the file adds, what only this machine has and the clashes, each picked to keep; random ids; old history pruned on its
   own; the Om tab; the looks the screens share, each written once, and the figures as parts. Closed before its week on
   both machines, which the owner runs after the release. Released as `v0.5.0`.
+- **Phase 6: Reports.** The monthly report to the boss as a PDF, its overview and full lists; the updater that brings
+  each version to both machines; clicks saved as the minute; the owner's name in the record; the app zoomed as a whole.
+  Done when the owner read November's report through and it needed no explanation. Released as `v0.5.4`.
 
 ## Not on this roadmap
 
