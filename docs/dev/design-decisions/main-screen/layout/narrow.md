@@ -47,8 +47,6 @@ unused.
 
 ## The app is zoomed as a whole (2026-11-28)
 
-**Built by:** Reports.
-
 **Decision:** the whole app is made larger or smaller only by the webview's zoom (Tauri's `setZoom`), never by a root
 font size. Zoom changes how many screen pixels a CSS pixel takes and lays the page out again, so text and shapes are
 drawn sharp at the new size, px included, and the layout sees a wider or narrower window, which stacks the sides as a
