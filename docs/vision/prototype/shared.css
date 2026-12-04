@@ -1,0 +1,120 @@
+/* The page, the sketch toolbar, the app window with its theme colours, and the narrow window. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page-bg: #111317; --page-fg: #e3e6eb; --page-muted: #8b919c; --page-line: #2a2e35; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page-bg: #111317; --page-fg: #e3e6eb; --page-muted: #8b919c; --page-line: #2a2e35; color-scheme: dark; }
+/* So the page also works opened straight from the folder, without the artifact's wrapper. */
+[hidden] { display: none !important; }
+body { margin: 0; }
+body { background: var(--page-bg); color: var(--page-fg); font-family: var(--ui); font-size: 14px; }
+.page {
+  max-width: 1100px; margin: 0 auto; display: grid; gap: 16px;
+  padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Sketch toolbar */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 14px; border: 1px dashed var(--page-line); border-radius: 8px; font-size: 13px; color: var(--page-muted); }
+.toolbar label { display: flex; align-items: center; gap: 8px; }
+.toolbar input[type="range"] { width: 140px; }
+.toolbar .val { font-family: var(--mono); color: var(--page-fg); min-width: 6ch; }
+.toolbar button { font: inherit; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--page-line); background: transparent; color: var(--page-fg); cursor: pointer; }
+
+/* The app window. */
+.app {
+  color-scheme: light;   /* the script sets .dark from the theme setting and the system */
+
+  /* ================= THEME COLOURS: light-dark(light theme, dark theme) ================= */
+  /* Control side: surfaces and text. Light theme: cool greys, so they sit with the blue buttons and the dashboard. */
+  --c-bg:        light-dark(#f2f4f7, #1a1c20);
+  --c-fg:        light-dark(#1f2227, #e4e6ea);
+  --c-muted:     light-dark(#556070, #8f949d);   /* light: 5.8:1 on the page */
+  --c-line:      light-dark(#d9dfe8, #2c2f35);
+  --c-scrim:     rgba(0, 0, 0, 0.4);   /* behind every popup, the edit stacked on "Alla poster" again */
+  --c-remove:    light-dark(#c8372d, #f0605a);   /* removal red on this side: "Rensa"; light: 4.7:1 on the page */
+  /* Buttons. Light theme: the dashboard's blue, a step deeper so light text reads well. */
+  --c-btn:       light-dark(#4f688e, #2a2d33);   /* light: text 5.2:1 on it */
+  --c-btn-line:  light-dark(#3f5578, #3a3e45);
+  --c-hover:     light-dark(#40577b, #343840);   /* light: a step darker on hover; text 6.8:1 */
+  --c-btn-fg:    light-dark(#f4f6fa, #eef0f3);   /* text and lines on buttons */
+  --press-shade: light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.18));
+  /* Surfaces that hold dark text: fields in the menu, the profile popup, the profile disc */
+  --c-field:     light-dark(#ffffff, #2a2d33);   /* fields: text 16:1 */
+  --popup-bg:    var(--c-btn);                   /* the profile popup: the buttons' colour, as in the dark theme */
+  --popup-fg:    var(--c-btn-fg);
+  --popup-pick:  light-dark(#5f789e, #343840);   /* the chosen or hovered profile in the popup: a lighter step, as in dark */
+  --sheet-bg:    light-dark(#e6ecf4, #2a2d33);   /* light surfaces holding dark text: the colour picker */
+  /* The theme button's disc and icon. Trying the buttons' blue; to go back to near white, use
+     --theme-face: light-dark(#e3e9f2, #2a2d33) and --theme-ink: var(--c-fg). */
+  --theme-face:  var(--c-btn);
+  --theme-ink:   var(--c-btn-fg);
+  --dot-face:    var(--c-btn);                   /* the profile disc: the button's own colour */
+  /* Profile circle: the disc's shadow and its dent */
+  --dot-drop:    light-dark(rgba(10, 25, 55, 0.45), rgba(0, 0, 0, 0.60));
+  --well-edge:   light-dark(rgba(10, 25, 55, 0.30), rgba(0, 0, 0, 0.18));   /* the dent is see-through in both themes, */
+  --well-shade:  light-dark(rgba(10, 25, 55, 0.35), rgba(0, 0, 0, 0.25));   /* so it is always a shade of the button */
+  --well-lip:    light-dark(rgba(190, 210, 240, 0.35), rgba(255, 255, 255, 0.08));   /* light: a blue sheen, not white */
+  /* Menu: the frosted panel (the last number is how solid it is) and its quiet text */
+  --menu-frost:  light-dark(rgba(208, 216, 230, 0.55), rgba(26, 28, 32, 0.50));
+  --ob-solid:    light-dark(rgb(208, 216, 230), rgb(26, 28, 32));   /* the onboarding's panel: the frost's tint, made solid */
+  --glow-c:      light-dark(rgba(225, 235, 252, 0.20), rgba(255, 255, 255, 0.08));   /* the pointer light's colour and strength */
+  --menu-muted:  light-dark(#333c4b, #8f949d);   /* light: 8.8:1 on the frost */
+  --menu-fg:     light-dark(#141a24, #e4e6ea);   /* light: 13.8:1 on the frost */
+  /* Lines and borders in the menu, against its frost. Faint lines read weaker on light than on dark at the same
+     ratio, so the light theme's are a little stronger: lines 1.59:1 / 1.49:1, borders 2.2:1 / 2.0:1. */
+  --menu-line:      light-dark(#9aa6b8, #373a3c);   /* light: 1.95:1 */
+  --menu-btn-line:  light-dark(#7d8ba1, #4a4d4f);   /* light: 2.7:1 */
+  /* Figures side. Light theme: a deep slate blue instead of black. Against the white control side it has about half
+     the contrast black had (9.7:1 instead of 17:1), so it no longer glares, while its light text keeps a high
+     contrast on it (9.6:1, where the grey panel gave 2.6:1). Blue is also the complement of the default orange, so
+     the figures' colours stand out on it.
+     To try a violet panel instead, swap in the second value of each comment. */
+  --f-bg:        light-dark(#2c3e5c, #0d1014);   /* the panel                                   violet: #37345f */
+  --f-row:       light-dark(#233350, #141920);   /* the entry rows, a step darker              violet: #2d2a52 */
+  --f-line:      light-dark(#4a6185, #232a33);   /* thin lines and borders                     violet: #57528a */
+  --f-fg:        light-dark(#eef2f8, #d9dee6);   /* main text: entries, the balance            violet: #f0eef8 */
+  --f-muted:     light-dark(#a9b8cf, #7b8592);   /* grey text: pay estimate, "Senaste", tags   violet: #b7b1d6 */
+  --el-add:      light-dark(#4cc47a, #3fb96f);   /* the entry line: time added, green */
+  --f-remove:    light-dark(#ff7a70, #f0605a);   /* removal red: the line's time taken away, "Ta bort"; light: 4.2:1 on the panel */
+  --f-ink:       light-dark(#b8c5d9, #7b8592);   /* small marks: the bar's scale, "AV 42:00 H" violet: #c6c1e2 */
+  --f-tick:      light-dark(#6a82a8, #2c3440);   /* the wheel's tick marks                     violet: #736ea6 */
+  --f-zero:      light-dark(#e6ecf5, #c9d1db);   /* the bar's 0 line                           violet: #ebe8f5 */
+  /* ======================================================================================== */
+
+  /* Theme values that are not single colours (gradients, shadows, amounts): light here, dark in .app.dark */
+  --dot-bg: linear-gradient(180deg, rgba(190, 210, 240, 0.35), rgba(190, 210, 240, 0) 60%, rgba(10, 25, 55, 0.12));
+  --dot-inner: inset 0 1px 1px rgba(200, 218, 245, 0.55), inset 0 -2px 4px rgba(10, 25, 55, 0.25);
+  --well-bg: linear-gradient(180deg, rgba(10, 25, 55, 0.22), rgba(10, 25, 55, 0.04));
+
+  font-family: var(--text-font); font-stretch: var(--text-stretch); font-weight: var(--text-weight); font-size: var(--size-body);
+  text-transform: var(--text-case); letter-spacing: var(--text-tracking);
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--dash-w);
+  height: 620px; border-radius: var(--r-panel); overflow: hidden; border: 1px solid var(--page-line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+.app.dark {
+  color-scheme: dark;
+  --dot-bg: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 65%);
+  --dot-inner: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 4px rgba(0, 0, 0, 0.30);
+  --well-bg: linear-gradient(180deg, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.02));
+}
+/* A narrow window: the sides stack, the dashboard on top ("A narrow window stacks the dashboard over the controls").
+   The "Narrow window" box in the sketch bar sets .narrow; a narrow page sets it too. */
+.app.narrow { grid-template-columns: minmax(0, 1fr); height: auto; width: var(--narrow-w); margin-inline: auto; }
+.app.narrow .figures { order: -1; }
+/* Narrow, the menu button moves to the lower left corner: the bottom row keeps its room, and the top row the same, so
+   the middle sits evenly; the panel grows from that corner, its heading takes the top row, and the prune line keeps
+   clear of the button */
+.app.narrow .controls { grid-template-rows: 64px 1fr minmax(64px, auto); }
+.app.narrow .menu:not(.open) { clip-path: inset(calc(100% - 52px) calc(100% - 52px) 12px 12px round var(--r-small)); }
+.app.narrow .menu-toggle { top: auto; bottom: 12px; }
+.app.narrow .menu-head { margin-left: 0; }
+.app.narrow .menu .body { padding-bottom: 64px; }
+.app.narrow .prune { margin-left: 64px; min-height: 40px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 6px 10px; align-items: center; }
+/* Narrow, the offer wraps over the left, its two buttons stacked on the right */
+.app.narrow .prune > span:first-child { grid-row: 1 / span 2; grid-column: 1; }
+.app.narrow .prune .spacer { display: none; }
+.app.narrow .prune button { grid-column: 2; }
+.app.narrow .divider { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 1px; }

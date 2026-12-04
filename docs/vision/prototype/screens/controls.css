@@ -1,0 +1,94 @@
+/* The controls side: the button block, the profile circle, the tip, the undo, the status row and the prune line. */
+
+/* Control side */
+.controls { position: relative; background: var(--c-bg); color: var(--c-fg); display: grid; grid-template-rows: auto 1fr auto; min-height: 420px; overflow: hidden; }
+.controls > *, .figures > * { position: relative; z-index: 1; }
+.controls > .menu, .controls > .scrim { position: absolute; }
+.icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: transparent; color: var(--c-fg); border-radius: var(--r-small); cursor: pointer; }
+.icon-btn:hover { background: var(--c-hover); }
+.top { height: 64px; }
+.center { display: grid; place-content: center; gap: 14px; justify-items: center; padding: 0 16px; }
+
+/* Buttons: flat surfaces in the theme's button colour */
+.plastic {
+  position: relative; border: var(--border-w) solid var(--c-btn-line); color: var(--c-btn-fg); cursor: pointer;
+  background-color: var(--c-btn); border-radius: var(--r-btn); box-shadow: var(--btn-shadow);
+  transition: background-color var(--speed-ui) ease, box-shadow var(--speed-ui) ease, color var(--speed-ui) ease, opacity var(--speed-ui) ease;
+}
+/* Hover and press only on buttons that can be used: a disabled button stays as it is */
+.plastic:not(:disabled):not([aria-disabled="true"]):hover { background-color: var(--c-hover); }
+.plastic:not(:disabled):not([aria-disabled="true"]):active, .plastic.pressed { background-image: linear-gradient(180deg, var(--press-shade), transparent 70%); box-shadow: none; }
+
+/* The button block: Starta jobb over Exportera | Importera; the profile button spans both rows */
+.block { display: grid; grid-template-columns: var(--start-w) var(--profile-w); grid-template-rows: var(--start-h) var(--pair-h); gap: var(--block-gap); grid-template-areas: "start prof" "pair prof"; }
+.start { grid-area: start; display: grid; place-items: center; padding: 0 6px; }
+.start .label { text-transform: uppercase; font-family: var(--display); font-stretch: var(--display-stretch); font-size: var(--size-start); font-weight: var(--display-weight); letter-spacing: 0.03em; text-transform: uppercase; line-height: 1; }
+.start.running { box-shadow: 0 0 0 2px var(--run, #e80003); }
+.profile-btn { grid-area: prof; display: grid; place-items: center; isolation: isolate; }
+/* The profile circle: a raised light disc sitting in a recessed well, after the CodePen pen
+   "bthehuman/pen/zGKBvm" (MIT), scaled down and put on theme tokens. */
+.profile-btn .dot, .theme-btn .dot, .motion-btn .dot, .undo-btn .dot {
+  position: relative; width: var(--dot-size); height: var(--dot-size); border-radius: 50%;
+  background-color: var(--dot-face); background-image: var(--dot-bg);
+  box-shadow: 0 2px 5px var(--dot-drop), var(--dot-inner);
+  display: grid; place-items: center;
+  font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--dot-letter); line-height: 1;
+}
+/* The profile letter is trimmed to its capital, so centring the box centres the letter itself, not its line. */
+.profile-btn .dot { text-box: trim-both cap alphabetic; }
+.profile-btn .dot::before, .theme-btn .dot::before, .motion-btn .dot::before, .undo-btn .dot::before {
+  content: ""; position: absolute; inset: calc(-1 * var(--dent)); border-radius: 50%; z-index: -1;
+  background: var(--well-bg); border-top: 1px solid var(--well-edge);
+  box-shadow: inset 0 4px 14px var(--well-shade), 0 1px 0 var(--well-lip);
+}
+.profile-btn[aria-disabled="true"] { cursor: default; }
+.pair { grid-area: pair; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair button { font: inherit; font-size: var(--size-ui); font-weight: 600; }
+
+/* The warning label that follows the pointer over the start button */
+.tip { position: fixed; z-index: 50; pointer-events: none; padding: 4px 9px; border-radius: var(--r-small); font-size: var(--size-small); background: rgba(13, 16, 20, 0.78); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: #e6eaf0; border: 1px solid var(--tipc, #e80003); white-space: nowrap; opacity: 0; transition: opacity var(--speed-fade) ease; }
+.tip.show { opacity: 1; }
+.app.still .tip { transition: none; }
+.status { font-size: var(--size-note); color: var(--c-muted); height: 16px; line-height: 16px; } /* keeps its room even when empty */
+.pause-area { height: 36px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+/* The undo: a disc like the profile's, faded when there is nothing to undo; a ring drains over its minute */
+.undo-btn { --dot-size: 26px; --dent: 4px; position: relative; width: 36px; height: 36px; border: 0; padding: 0; background: none; display: grid; place-items: center; cursor: pointer; isolation: isolate; color: var(--c-btn-fg); border-radius: 50%; }
+.undo-btn { transition: opacity var(--undo-dim) ease; }   /* waking and dimming ease instead of snapping */
+.undo-btn:disabled { opacity: var(--disabled-o); cursor: default; }
+/* While the undo is available, an afterglow in the profile's neon lies over the disc only (not the dent around it),
+   starting strong and fading evenly to nothing over --undo-time; the arrow stays on top of it. */
+.undo-btn .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 2; pointer-events: none;
+  background: var(--undo-fill, transparent); opacity: 0; }
+.undo-btn.live .dot::after { animation: undo-fade var(--undo-time) linear forwards; }
+@keyframes undo-fade { from { opacity: var(--undo-afterglow); } to { opacity: 0; } }
+.undo-btn .undo-icon { position: relative; z-index: 3; }
+.app.still .undo-btn.live .dot::after { animation: none; opacity: var(--undo-afterglow); }
+.pause { font: inherit; font-size: var(--size-body); font-weight: 600; padding: 0 14px; height: 30px; }
+.pair .plastic:disabled { opacity: var(--disabled-o); cursor: default; }
+.pause:disabled { opacity: var(--disabled-o); cursor: default; filter: none; transform: none; }
+.pause-field { position: relative; display: grid; place-items: center; height: 30px; }
+.pause-field input { font: inherit; text-transform: none; letter-spacing: 0.02em; font-size: var(--size-body); height: 30px; box-sizing: border-box; padding: var(--pad-small); border: 1px solid var(--c-btn-line); border-radius: var(--r-small); background: transparent; color: var(--c-fg); }
+.pause-field .reading { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; font-size: var(--size-small); color: var(--c-muted); white-space: nowrap; pointer-events: none; }
+.pause-field button { font: inherit; font-size: var(--size-small); height: 28px; padding: 0 10px; border-radius: var(--r-small); }
+.status .live { color: var(--run, #e80003); }
+/* The status text and today's pie are one row, centred together; it keeps the pie's room, so nothing moves when it shows */
+.status-row { display: flex; align-items: center; justify-content: center; gap: var(--pie-gap); height: var(--pie); }
+.today-pie { flex: none; width: var(--pie); height: var(--pie); }
+.today-pie path.empty { fill: none; stroke: var(--pie-base); stroke-width: var(--pie-border); }
+.today-pie path.done { fill: var(--pie-base); }
+.today-pie path.over { fill: var(--pie-neon); }
+.today-pie path.fresh { animation: pie-click var(--pie-flash) ease-out; }
+@keyframes pie-click { from { filter: brightness(1.9); } to { filter: brightness(1); } }
+.app.still .today-pie path.fresh { animation: none; }
+/* Answered, the offer leaves and takes its room with it, narrow too */
+.app .controls .prune[hidden] { display: none; }
+.prune { margin: 12px; padding: 9px 12px; border-top: 1px solid var(--c-line); font-size: var(--size-note); color: var(--c-muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.prune button { font: inherit; font-size: var(--size-label); background: none; border: 1px solid var(--c-btn-line); color: var(--c-fg); border-radius: var(--r-small); padding: var(--pad-small); cursor: pointer; }
+.prune .spacer { flex: 1; }
+/* "Rensa" removes, as "Ta bort" does: red text, and a red border with "Rensa?" once clicked */
+#pruneYes { color: var(--c-remove); border-color: transparent; }
+#pruneYes.ask { border-color: var(--c-remove); }
+/* A removal button keeps room for its "?" from the start, so it never changes width when it asks */
+#pruneYes .q, #edDel .q { visibility: hidden; }
+#pruneYes.ask .q, #edDel.ask .q { visibility: visible; }
+.toast { font-size: var(--size-note); color: var(--c-muted); height: 16px; line-height: 16px; text-align: center; }

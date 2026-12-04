@@ -36,10 +36,10 @@ starters in a repository of their own, streamlined by what this project showed.
 **Settle first:** "Where the starters' repository lives" and "Which procedures served only the building", in
 `open-questions.md`.
 
-1. The prototype split, in `docs/vision/prototype/`: `index.html` keeps the page's structure, about 250 lines, while the
-   CSS and the scripts go in a file per part (the onboarding, the controls, the menu, the dashboard, the popups, the
-   report), with the knobs in a file of their own, grouped by screen as now. Plain `<script src>` files, not modules, so
-   it still opens with a double-click: a browser refuses modules and fetched partials from the disk.
+1. `[written]` The prototype split, in `docs/vision/prototype/`: `index.html` keeps the page's structure, about 250
+   lines, while the CSS and the scripts go in a file per part (the onboarding, the controls, the menu, the dashboard,
+   the popups, the report), with the knobs in a file of their own, grouped by screen as now. Plain `<script src>` files,
+   not modules, so it still opens with a double-click: a browser refuses modules and fetched partials from the disk.
 2. `[written]` The docs compacted: what served only the building goes (finished phases to their **Done** lines, **Built
    by**, **Cases** once tests hold them, sketches, procedures only the building used), and each decision keeps its
    **Why** and **Rejected**, the app's memory against undoing a choice whose reason the code does not show. Measured

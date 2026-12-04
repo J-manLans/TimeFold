@@ -7,7 +7,7 @@ import ts from 'typescript-eslint'
 import svelteConfig from './svelte.config.js'
 
 export default defineConfig(
-  { ignores: ['dist/', 'src-tauri/', 'docs/dev/sketches/'] },
+  { ignores: ['dist/', 'src-tauri/', 'docs/dev/sketches/', 'docs/vision/prototype/'] },
 
   // The recommended rules: JavaScript, TypeScript, Svelte
   js.configs.recommended,

@@ -1,0 +1,194 @@
+/* The knobs: every value worth tuning, grouped by screen. Change these to tune the feel. */
+
+/* Layout: a sketch toolbar, then the app window: controls on the left (follow the app theme), a dark dashboard on the right. */
+:root {
+  --page-bg: #e9ebee; --page-fg: #1d2026; --page-muted: #5d6370; --page-line: #cfd3da;
+  --ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+
+  /* ================= KNOBS: change these to tune the feel ================= */
+  /* Shape */
+  --r-btn: 5px;          /* Starta jobb, the profile button, Exportera/Importera, Lägg till paus */
+  --r-small: 6px;        /* fields, small buttons, the warning label, menu controls */
+  --r-panel: 12px;       /* the app window, popups, cards */
+  --r-tag: 4px;          /* tags ("paus", the percentage), colour swatches, the edit's pickers and the list's buttons */
+  --border-w: 0px;       /* borders on buttons and fields */
+  /* Buttons */
+  --btn-shadow: 2px 3px 12px 0px rgba(0, 0, 0, 0.14);   /* was 5px 5px 20px 0.3; flatter: 0 1px 3px rgba(0, 0, 0, 0.08) */
+  /* The button block */
+  --start-w: 214px;  --start-h: 64px;  --pair-h: 34px;  --profile-w: 76px;  --block-gap: 8px;
+  --block-room: 24px;    /* the least room each side of the block; with less, the sides stack */
+  /* The profile circle */
+  --dot-size: 42px;      /* the raised disc */
+  --dent: 6px;           /* how far the dent reaches around the disc */
+  --dot-letter: 26px;
+  /* Type */
+  /* The big ones: Starta jobb, the profile letter, the balance, the wheel's hours. All loaded, to try:
+     "Outfit" (weight 500-900), "Archivo Black" (weight 400 only), "Archivo" (stretch 62%-125%, weight 500-900),
+     "Syne" (600-800), "Unbounded" (500-900), "Bricolage Grotesque" (stretch 75%-100%), "Instrument Serif" (an
+     edgy serif, weight 400 only), "Tektur" (stretch 75%-100%). --display-stretch only works on Archivo, Bricolage
+     Grotesque and Tektur. Redaction is not on Google Fonts: drop its font file into fonts/ to try it. */
+  --display: "Bricolage Grotesque", "Arial", sans-serif;  --display-stretch: 50%;  --display-weight: 700;
+  --size-start: 38px;  --size-balance: 46px;  --size-wheel: 34px;
+  --size-note: var(--size-label);  /* the quiet lines: what runs ("Vaktmästare pågår sedan") and the prune line */
+  /* The smaller text, shared: each size is used wherever text plays that part, so one knob moves them all */
+  --size-label: 11px;    /* the smallest: tags, the keys under a field, headings in capitals, month lines, a line's reason */
+  --size-small: var(--size-body);  /* small buttons and fields, earlier values, hints, the edit's times and pickers, the calendar's days */
+  --size-body: 13px;     /* the entry lines, the edit's head, "Lägg till paus" and its field */
+  --size-ui: var(--size-body);  /* the tabs, Exportera/Importera, the pay, the calendar's month, a handle's ± */
+  --size-heading: 15px;  /* the type sets: heading, body (13px) and label (11px); caps is the label in capitals */
+  --heading-tracking: 0.1em;    /* headings in capitals: Profil, Arkiverade, the menu's and the late popup's */
+  --pad-tag: 2px 5px;    /* inside a tag: "paus", "arkiverad", and a field in a tag's place */
+  --field-w: 11ch;       /* every "Ändra", "Ny profil" and the field each turns into, one size: "Vaktmästeri" fits */
+  --pad-small: 3px 8px;  /* inside a small button: Ändra, Ny profil, the prune line's, the edit's list */
+  /* Text on the control side: everything except the big ones (Starta jobb, the profile letter). The figures side
+     keeps the mono.
+     Fonts to try, all loaded: "Tektur" (with --text-stretch 75% or 100%), "Chakra Petch", "Oxanium", "Rajdhani",
+     "Share Tech", "Antonio", "JetBrains Mono", "Inter". With a font that has no width axis, --text-stretch does
+     nothing. --text-case: uppercase or none. */
+  --text-font: "JetBrains Mono", "Cascadia Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  --text-stretch: 75%;  --text-weight: 500;  --text-case: normal;  --text-tracking: 0.06em;
+  /* Motion */
+  --undo-time: 15s;     /* how long a click can be undone */
+  --undo-afterglow: 0.65;   /* how strong the coloured afterglow is when it appears (translucent, so the disc's sheen shows); it fades to nothing */
+  --glow-r: 70px;      /* the pointer light on the buttons: its reach */
+  --glow-disc: 0.7;    /* the light on the profile disc, against the faces' (0 none, 1 as strong); other discs get it in full */
+  --disabled-o: 0.4;    /* how faded an unavailable button is: "Lägg till paus", the undo, Exportera/Importera */
+  --speed-ui: 0.2s;     /* every transition in the interface: hover, press, fades, the menu, tabs, rows, theme */
+  --speed-press: var(--speed-ui);  --speed-fade: var(--speed-ui);  --speed-menu: var(--speed-ui);
+  --speed-tab: var(--speed-ui);    --speed-row: var(--speed-ui);   --undo-dim: var(--speed-ui);
+  /* The menu panel */
+  --menu-blur: 12px;    /* how much the control side is blurred behind the open menu; its colour and solidity are --menu-frost */
+  /* The screen for a record that cannot be read ("Broken record" in the toolbar) */
+  --rc-gap: 18px;       /* between the words, the buttons and the quiet note */
+  --rc-line: 13px;      /* the problem and what is offered, under the heading */
+  --rc-width: 34ch;     /* the most the words and the note take before they wrap */
+  --rc-pulse: 2.4s;     /* the "KOPIA" label breathing into the balance's colour and back, for as long as the screen shows */
+  /* The tip, following the pointer over a button */
+  --tip-x: 17px;        /* from the pointer to the tip's left edge */
+  --tip-y: 5px;         /* up or down from centred on the pointer */
+  --tip-focus-gap: 6px; /* under a button with keyboard focus */
+  /* The onboarding: the menu's panel, locked, at the first start ("Replay onboarding" in the toolbar) */
+  --ob-prompt: var(--size-heading);   /* "Nuvarande flextimmar?", "Ditt namn?" and "Profilnamn?" */
+  --ob-ask-gap: 4px;    /* from "Ditt namn?" to its line, "Används för PDF-rapporter" */
+  --ob-name: 26px;      /* a name as it is typed; the balance is typed at the dashboard's --size-balance */
+  --ob-gap: 14px;       /* between a prompt, what is typed and how it is read */
+  --ob-step-fade: 0.1s; /* a step fading out, then the next fading in after it: twice this in all */
+  --ob-frost-in: 0.8s;  /* after the name: the solid panel turning to frost, before it shrinks into the menu button */
+  --ob-choice-pad: 24px;  /* each side of the words on "Starta nytt" and "Importera", before the scale */
+  --ob-choice-scale: 0.8;   /* the two buttons against Starta jobb, height, text and sides alike: 0.8 is 80% */
+  --ob-letter-delay: -0.6s;  /* after the light is gone, before the letter fades in; negative starts it while the light is leaving */
+  --ob-letter-fade: 0.6s;   /* how slowly the letter fades in, the last thing to happen; the screen unlocks after */
+  --ob-sweep-delay: 0.2s;   /* after the panel has shrunk into the menu button, before the light sweeps across the button block */
+  --ob-sweep: 1.2s;         /* the pointer light crossing the button block, left to right */
+  --ob-sweep-ends: 0.3;   /* how large the light is as it enters and leaves the block, against its usual --glow-r */
+  --ob-sweep-grow: 2;     /* how large it grows at the block's middle, against --glow-r */
+  --ob-note-space: 22px;  /* above the motion note under "Starta nytt" and "Importera" (only when the system asks for reduced motion) */
+  --ob-note-gap: 12px;    /* between the motion switch and the note's words */
+  --ob-sweep-rise: 60px;  /* how far above the block's middle the light starts */
+  --ob-sweep-fade: 0.3s;  /* after the arc, the light shrinking from its end size to nothing */
+  --ob-sweep-drop: 60px;  /* how far below it the light ends; between, it arcs down, quickest at first, levelling off */
+  /* Every round knob that is dragged: the entry line's handles and the colour picker's circle */
+  --knob: 22px;
+  --knob-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);   /* its only edge: no border or ring; each knob keeps its own fill */
+  /* The colour picker: only the hue is picked, on a strip of base colours */
+  --cp-strip-h: 14px;   /* the hue strip's height */
+  --cp-thumb: var(--knob);  /* the circle dragged along it, filled with the neon of where it sits */
+  --cp-swatch: 20px;    /* the small swatch before each code */
+  /* The popup for a running entry from an earlier day ("Running since yesterday" in the toolbar) */
+  --late-gap: 12px;     /* between the heading, the line, the note and the buttons */
+  --late-line: 13px;    /* what runs and since when */
+  --late-width: 30ch;   /* the most the words take before they wrap */
+  --late-choice-scale: 0.42;  /* Stoppa and Fortfarande igång against Starta jobb, as --ob-choice-scale */
+  /* The import's popup ("Import file" in the toolbar): the late popup's frame, holding two folded lists of rows to tick */
+  --imp-width: 52ch;    /* the popup's width: room for a row's day, profile and times on one line */
+  --imp-list-max: 200px;  /* an unfolded list at its tallest; past it, it scrolls */
+  --imp-row-gap: 2px;   /* between the rows of a list */
+  --imp-warn: #f0605a;  /* the warning: what only this machine has (the popup is dark in both themes) */
+  /* A value in the menu: its label, then its text, with "Ändra" (and the field it turns into) under the text */
+  --lv-label: 128px;      /* the label's column, as wide as the longest label */
+  --lv-note-gap: 14px;    /* from a value to its quieter note, such as Heltid's weekday */
+  /* The Rapport tab: the month and "Skapa rapport", then "Namn" */
+  --rep-gap: 10px;        /* between the month and the button */
+  --rep-month-w: 16ch;    /* the month's room between its arrows, as wide as "september 2026", so the arrows stay put */
+  /* The report ("Skapa rapport"): an A4 page, white in both themes. REPORT in the script holds its colour rule */
+  --rp-margin: 16mm;      /* round the page; for printing, @page and the page's padding there add up to it, since @page cannot read this */
+  --rp-ink: #1b222c;      /* its text */
+  --rp-muted: #414a56;    /* its quiet text: the reasons, the pay kinds, the lists' headings; at least 7:1 on white and on the grey */
+  --rp-line: #c5ccd5;     /* its thin lines */
+  --rp-text: 9pt;         /* every row */
+  --rp-small: 8pt;        /* the quiet text and the tag */
+  --rp-title: 17pt;       /* the month */
+  --rp-head: 11pt;        /* "Vaktmästare" and "Särskilda uppdrag" */
+  --rp-number: 30pt;      /* the balance over its bar */
+  --rp-gap: 12mm;         /* between the two columns */
+  --rp-figure: 46mm;      /* the room both figures have, so what is under them starts level */
+  --rp-wheel: 43mm;       /* the wheel's width */
+  --rp-row: 5.1mm;        /* a row: 31 of them, the most a month has, still fit on the page */
+  --rp-space: 5mm;        /* above and below each part */
+  --rp-value: 20mm;       /* the full lists' "Arbetad tid" and "Förändring", a column each */
+  --rp-note: 4mm;         /* the full lists: a line of a reason, under its row */
+  --rp-shade: #eff1f4;    /* the grey behind a day with a reason */
+  --rp-day-gap: 1mm;      /* the full lists: between two days */
+  /* The Om tab: the version, then the app's one line */
+  --om-gap: 6px;          /* between the version and the line */
+  /* A profile's colours in its menu row: the pair it wears, beside "Ändra" */
+  --pair-swatch: 18px;    /* each of the two small swatches, the base and the neon */
+  /* "Ny profil": a taken name's note under the field, in the removal red as every refused value */
+  --name-warn-size: var(--size-note);   /* the note's text */
+  --name-warn-gap: 8px;   /* from the field down to the note */
+  /* "Arkiverade": the folded section at the bottom of Profiler */
+  --arch-gap: 14px;       /* from the line above (Ny profil) down to its head */
+  /* The ceiling's trend, beside the pay estimate under the wheel, worked out from the past months and Tid's settings */
+  --trend-gap: 14px;      /* from the estimate to the trend */
+  /* Today's pie, beside the status line ("Worked today" in the toolbar) */
+  --pie: 40px;            /* its size */
+  --pie-gap: 10px;        /* from the end of the status text */
+  --pie-border: 2.5;      /* an empty slice's border, in the pie's own units (100 across) */
+  --pie-flash: 1.2s;      /* a slice clicking in lights and fades, as a new entry's row does */
+  /* The entry rows */
+  --entry-month-gap: 12px;  /* in "Visa alla", above the line naming a new month */
+  --ins-gap: 2px;       /* in "Visa alla", the gap's own room between rows, as thin as the rows' spacing */
+  --ins-hit: 10px;      /* its hover strip, overlapping the rows a little so a thin gap is still easy to land on */
+  --ins-open: 12px;     /* how much more a gap opens while hovered, half upward and half downward (0: it stays) */
+  --entry-time-w: 13.5ch;  /* the times' column: "21:30–07:00" and the "+1" after it */
+  --entry-later: 0.72em;  /* the "+1" after the end time of an entry that ends on a later day, against the row's text */
+  /* The edit popup: an entry edited on its line, opened alone from "Senaste" or on top of "Alla poster" (EDIT_SNAP,
+     EDIT_FILL, EDIT_NEW, EDIT_TICKS and STEP_DELAY in the script) */
+  --peek-delay: 0.25s;  /* resting on the list behind before the edit fades, and on a gap in "Visa alla" before its "+" shows */
+  --ed-peek: 0.2;       /* the pointer resting on the list behind: how much of the edit popup still shows (0 gone, 1 all) */
+  --ed-width: 480px;    /* the edit popup's width, a little narrower than the list's 560px */
+  --el-h: 34px;         /* the line's height, the handles' room */
+  --el-bar: 14px;       /* the entry's bar, and the blocked time of other entries */
+  --el-pill: calc(var(--knob) * 2.1);  /* a clicked handle grown into its pill, − and + at its ends */
+  --el-pill-ease: cubic-bezier(.34, 1.56, .64, 1);  /* its growing and shrinking: overshoots a little and settles, a soft bounce (1.56: higher bounces more, 1 none) */
+  --el-pill-time: calc(var(--speed-ui) * 1.5);      /* a bounce needs a little longer than a plain ease to read */
+  --el-pill-breath: 1.2;  /* as it grows it also takes a breath: its height swells to this share and settles (1: none) */
+  --el-handle: var(--knob);  /* a handle: the same round knob as the colour picker's */
+  --ed-tag-gap: 6px;    /* between an entry's times and its "paus" tag in the edit */
+  --ed-chevron: 5px;   /* the chevron after "Välj orsak" and the profile picker that marks a list to choose from; "Välj orsak"'s turns up while its list is open */
+  --ed-list-rows: 7;    /* the open list of reasons at its tallest, in lines, "Annan orsak" included; past it, it scrolls */
+  --ed-pen: 12px;       /* the pen after a reason under the pointer, drawn as the calendar's padlock */
+  /* The date button ("från 1 jan 2027"), and the calendar it opens */
+  --date-w: 11ch;       /* the date's room in its button, as wide as the longest date, so another date moves nothing */
+  --date-icon: 13px;    /* the calendar icon after the date */
+  --date-gap: 8px;      /* between the date and its icon */
+  --float-pad: 10px;    /* inside what floats in the menu: the date's calendar and the colour picker */
+  /* The calendar, shared by the flex days in the menu's Tid tab and the date button */
+  --cal-cell: 30px;     /* each day's square */
+  --cal-gap: 4px;       /* between the days */
+  --cal-ink: #10141a;   /* a day's number on the base colour */
+  --cal-side-gap: 24px; /* between the calendar and the list of marked days on its right */
+  --cal-head-h: 28px;   /* the month and its arrows */
+  --cal-head-gap: 8px;  /* between the month and the weekday names */
+  --cal-lock: 14px;     /* the padlock beside the month name, which unlocks the days gone by */
+  --cal-wd-h: 16px;     /* the weekday names; with the two above, sets where the list's first line starts */
+  /* The figures */
+  --bar-share: 0.5;     /* the flex bar's thickness, as a share of the ceiling wheel's band (0.5 a half, 0.333 a third); centred on the 0 line, which keeps its height */
+  /* Focus */
+  --focus-w: 2px;
+  /* The narrow window ("Narrow window" in the sketch bar) */
+  --narrow-w: 440px;
+  --dash-w: 440px;       /* the dashboard's width side by side; the controls take the rest */
+  /* ======================================================================== */
+}

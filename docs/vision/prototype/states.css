@@ -1,0 +1,79 @@
+/* Focus, motion and Stilla, the pointer light, and the recent rows' hover. */
+
+/* Inside the app, every focus ring takes the colour of the profile on screen. */
+.app button:focus-visible, .app input:focus-visible { outline-width: var(--focus-w); outline-color: var(--state, #4b8bff); }
+/* A field shows its focus as its edge in that colour, in place of the ring; the onboarding's and "Annan orsak" keep their own */
+.app input:is([type="text"], :not([type])):not(.ob-lone):not(.other):focus-visible { outline: none; border-color: var(--state, #4b8bff); }
+/* A field's text is centred, where the words of the button or tag it replaced stood */
+.app input:is([type="text"], :not([type])):not(.ob-lone):not(.other) { text-align: center; }
+.app.still .menu, .app.still .menu .body, .app.still .menu.open .body, .app.still .menu-toggle span { transition: none; }
+.app.still .entries li.new, .app.still .zero { animation: none; }
+/* "KOPIA" holds still in the balance's colour, the pulse's strong end. */
+.app.still .copy-label.pulse { animation: none; color: var(--state, var(--f-fg)); }
+
+/* Everything else that changes state eases over --speed-ui too: theme colours, the profile letter's colour, tabs,
+   rows, swatches, the popup. A text that changes swaps at once. */
+.controls, .figures, .popup, .tab, .prow, .swatch, .menu-toggle, .cp-now, .entries li, .entries .more {
+  transition: background-color var(--speed-ui) ease, color var(--speed-ui) ease, border-color var(--speed-ui) ease;
+}
+.profile-btn .dot, .theme-btn .dot, .motion-btn .dot, .undo-btn .dot { transition: color var(--speed-ui) ease, background-color var(--speed-ui) ease; }
+/* Stilla ("Motion can be switched off in the app"): the app's own setting, following the system until the motion
+   switch is first clicked. Nothing moves: every rule below and the scripts' still() take the motion out. */
+.app.still :is(.controls, .figures, .popup, .tab, .prow, .swatch, .menu-toggle, .cp-now, .entries li, .entries .more, .start .label, .status,
+  .profile-btn .dot, .theme-btn .dot, .motion-btn .dot, .motion-icon line, .undo-btn .dot, .plastic, .undo-btn) { transition: none; }
+
+
+/* A soft, matte light follows the pointer over the control side. One light for all buttons: each active button face
+   paints its own slice of the same gradient, fixed to the window, so the light lies only on button surfaces and flows
+   across them. The discs keep their own light (they sit on top of the face); disabled buttons catch none.
+   --glow-a fades the light in and out with the pointer, over --speed-ui. */
+@property --glow-a { syntax: "<number>"; inherits: true; initial-value: 0; }
+.controls { --mx: -999px; --my: -999px; transition: --glow-a var(--speed-ui) ease, background-color var(--speed-ui) ease, color var(--speed-ui) ease; }
+.controls.lit { --glow-a: 1; }
+/* The light lies only on what can be clicked: while a popup is open, nothing behind it can, so it lies nowhere */
+.app:has(.scrim:not([hidden]), .allpop:not([hidden]), .edpop:not([hidden])) .controls.lit { --glow-a: 0; }
+.controls .plastic:not(:disabled):not([aria-disabled="true"]) {
+  background-image: radial-gradient(circle var(--glow-r) at var(--mx) var(--my),
+    color-mix(in srgb, var(--glow-c) calc(var(--glow-a) * 100%), transparent), transparent);
+  background-attachment: fixed;
+}
+/* Pressed: the press shade on top of the light */
+.controls .plastic:not(:disabled):not([aria-disabled="true"]):active {
+  background-image: linear-gradient(180deg, var(--press-shade), transparent 70%),
+    radial-gradient(circle var(--glow-r) at var(--mx) var(--my), color-mix(in srgb, var(--glow-c) calc(var(--glow-a) * 100%), transparent), transparent);
+  background-attachment: scroll, fixed;
+}
+.app.still .controls .plastic { background-image: none !important; }
+
+/* With .glow-discs on the app, the discs of active buttons catch the pointer light too, on top of their own sheen. */
+.app.glow-discs .profile-btn:not([aria-disabled="true"]) .dot,
+.app.glow-discs .undo-btn:not(:disabled) .dot,
+.app.glow-discs .theme-btn .dot {
+  background-image: radial-gradient(circle var(--glow-r) at var(--mx) var(--my),
+      color-mix(in srgb, var(--glow-c) calc(var(--glow-a) * var(--disc-glow, 1) * 100%), transparent), transparent),
+    var(--dot-bg);
+  background-attachment: fixed, scroll;
+}
+/* In Stilla the discs lose the light with the faces. */
+.app.still.glow-discs .profile-btn .dot, .app.still.glow-discs .undo-btn .dot, .app.still.glow-discs .theme-btn .dot { background-image: var(--dot-bg); background-attachment: scroll; }
+.app.still.glow-discs .undo-btn:not(:disabled)::after { content: none; }
+/* Only the profile disc catches the light more weakly, which keeps the profile button a little apart. */
+.app.glow-discs .profile-btn .dot { --disc-glow: var(--glow-disc); }
+/* The undo disc's afterglow would hide the light, so while the afterglow is there the light is laid on top of it too, under
+   the arrow. */
+.app.glow-discs .undo-btn:not(:disabled)::after {
+  content: ""; position: absolute; inset: 5px; border-radius: 50%; z-index: 2; pointer-events: none;
+  background-image: radial-gradient(circle var(--glow-r) at var(--mx) var(--my),
+    color-mix(in srgb, var(--glow-c) calc(var(--glow-a) * 100%), transparent), transparent);
+  background-attachment: fixed;
+}
+
+/* With the menu open, the light leaves the buttons under the frost (it would seem to shine through the glass); it
+   still lies on what is in the menu. It fades out and back in over --speed-ui. */
+.controls > :not(.menu) { transition: --glow-a var(--speed-ui) ease; }
+.controls.menu-open > :not(.menu) { --glow-a: 0; }
+
+/* The recent entries are clickable: a step lighter on hover, a hand pointer; the picked one is marked in the popup. */
+.entries li[role="button"] { cursor: pointer; transition: background-color var(--speed-ui) ease; }
+.entries li[role="button"]:hover, .entries li[role="button"]:focus-visible { background: color-mix(in srgb, var(--f-row), var(--f-fg) 10%); outline: none; }
+.entries li.picked { box-shadow: inset 0 0 0 1px var(--f-muted); }

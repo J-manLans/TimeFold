@@ -1,0 +1,25 @@
+/* The divider and the dashboard. */
+
+/* Divider */
+.figures { position: relative; }
+/* The panel's colour without its ease: on a theme switch the colours worked out against the panel (the wheel's unused
+   part, the faded colours) take the new theme at once, as everything else does, not after the panel's ease. */
+.panel-probe { background: var(--f-bg); transition: none; }
+.divider { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--f-line); z-index: 1; pointer-events: none; }
+
+/* Figures side: dark in every theme */
+.figures { background: var(--f-bg); color: var(--f-fg); font-family: var(--mono); font-stretch: normal; font-weight: 400; text-transform: none; letter-spacing: normal; padding: 22px 26px 18px 30px; display: grid; gap: 18px; align-content: start; overflow-y: auto; }
+.flabel { font-size: var(--size-label); letter-spacing: var(--heading-tracking); text-transform: uppercase; color: var(--f-muted); }
+.balance { display: grid; gap: 6px; }
+.balance .num { font-family: var(--display); font-stretch: var(--display-stretch); font-size: var(--size-balance); font-weight: var(--display-weight); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; text-align: center; line-height: 1; }
+.balance svg { width: 100%; height: 48px; display: block; overflow: visible; }
+.zero { transform-box: fill-box; transform-origin: center; animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.6); } }
+.wheelbox { display: grid; justify-items: center; gap: 6px; }
+.wheelbox svg { width: 200px; height: 200px; display: block; }
+/* The estimate and the ceiling's trend side by side, both quiet, with no labels */
+.pay-row { display: flex; justify-content: center; align-items: baseline; gap: var(--trend-gap); }
+.pay { font-size: var(--size-ui); color: var(--f-muted); font-variant-numeric: tabular-nums; }
+.allpop { position: absolute; inset: 0; background: var(--c-scrim); display: grid; place-items: center; z-index: 8; }
+.allpop .card, .edpop .card { width: min(560px, 92%); max-height: 80%; overflow: auto; background: var(--f-bg); color: var(--f-fg); font-family: var(--mono); font-stretch: normal; font-weight: 400; text-transform: none; letter-spacing: normal; border: 1px solid var(--f-line); border-radius: var(--r-panel); padding: 16px 18px; display: grid; gap: 10px; }
+.allpop .card header { display: flex; justify-content: space-between; align-items: center; }

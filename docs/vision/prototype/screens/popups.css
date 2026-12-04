@@ -1,0 +1,35 @@
+/* The profile popup and the import popup. */
+
+/* Profile popup: centred on the control side */
+.scrim { position: absolute; inset: 0; background: var(--c-scrim); display: grid; place-items: center; z-index: 6; }
+.popup { --c-fg: var(--popup-fg); --c-muted: color-mix(in srgb, var(--popup-fg) 70%, transparent); background: var(--popup-bg); color: var(--c-fg); border: 1px solid var(--c-btn-line); border-radius: var(--r-panel); padding: 10px; min-width: 220px; display: grid; gap: 4px; }
+.late { --c-fg: var(--popup-fg); --c-muted: color-mix(in srgb, var(--popup-fg) 70%, transparent); --ob-choice-scale: var(--late-choice-scale); background: var(--popup-bg); color: var(--c-fg); border: 1px solid var(--c-btn-line); border-radius: var(--r-panel); padding: 16px; display: grid; gap: var(--late-gap); justify-items: center; text-align: center; }
+/* Its two choices outlined, as every button in a popup is: no fill, no shadow, the edge lit under the pointer */
+.controls .late .plastic, .controls .late .plastic:not(:disabled):not([aria-disabled="true"]):is(:hover, :active) { --c-btn: transparent; --c-hover: transparent; box-shadow: none; background-image: none; border: 1px solid var(--c-muted); }
+.controls .late .plastic:not(:disabled):not([aria-disabled="true"]):hover { border-color: var(--c-fg); }
+
+.late h3 { margin: 0; font-size: var(--size-label); text-transform: uppercase; letter-spacing: var(--heading-tracking); color: var(--c-muted); }
+.late p { margin: 0; max-width: var(--late-width); text-wrap: balance; }
+.late .late-line { font-size: var(--late-line); }
+.late .late-note { font-size: var(--size-note); color: var(--c-muted); }
+.late .late-buttons { display: flex; gap: var(--block-gap); }
+/* The import's popup: the late popup's frame, wider, its lists starting at the left */
+.imp { width: min(var(--imp-width), 92%); box-sizing: border-box; }
+.imp p { max-width: none; }
+.imp-lists { justify-self: stretch; display: grid; gap: 6px; text-align: left; }
+.imp-head { display: flex; align-items: center; gap: 8px; width: 100%; font: inherit; font-size: var(--late-line); text-align: left; padding: 4px 0; background: none; border: 0; color: var(--c-fg); cursor: pointer; }
+.imp-head .chev { color: var(--c-muted); transition: transform var(--speed-fade) ease; }
+.imp-list.open .imp-head .chev { transform: rotate(90deg); }
+.imp-list.open > .prow-wrap { grid-template-rows: 1fr; }
+.imp-list.open > .prow-wrap > .prow-clip { opacity: 1; }
+.imp-list.warn .imp-head { color: var(--imp-warn); }   /* what only this machine has, and the clashes: a loss left at the defaults */
+.imp-rows { list-style: none; margin: 0; padding: 2px 0 4px 22px; display: grid; gap: var(--imp-row-gap); max-height: var(--imp-list-max); overflow-y: auto; font-size: var(--size-note); }
+.imp-rows .pg-check { align-items: start; }   /* a row's words wrap beside their box, its box on their first line */
+.imp-rows .pg-check input { margin-top: calc((1lh - 16px) / 2); }
+/* A clash: what it is, then its two versions one under the other, one picked */
+.imp-clash { display: grid; gap: 3px; }
+.imp-picks { display: grid; gap: 2px; justify-items: start; padding-left: 12px; }
+.imp-refused { color: var(--imp-warn); }
+.popup h3 { margin: 4px 8px 6px; font-size: var(--size-label); text-transform: uppercase; letter-spacing: var(--heading-tracking); color: var(--c-muted); }
+.popup button { display: flex; gap: 10px; align-items: center; font: inherit; text-align: left; padding: 8px; border: 0; border-radius: var(--r-small); background: transparent; color: var(--c-fg); cursor: pointer; }
+.popup button:hover, .popup button[aria-current="true"] { background: var(--popup-pick); }

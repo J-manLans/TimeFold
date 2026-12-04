@@ -1,0 +1,58 @@
+/* The report: its A4 pages, the overview and the full lists. */
+
+/* The report: A4 pages over the sketch, under a bar of its own sketch controls. Printed, only the pages are left. */
+.report { position: fixed; inset: 0; z-index: 100; overflow: auto; background: #69717c; color-scheme: light; letter-spacing: normal; }
+.rp-bar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 16px; background: #e9ecf0; color: #333c4b; font-family: var(--ui); font-size: 13px; }
+.rp-page { box-sizing: border-box; width: 210mm; height: 297mm; margin: 20px auto; padding: var(--rp-margin); background: #fff; color: var(--rp-ink); font-size: var(--rp-text); font-variant-numeric: tabular-nums; --f-fg: var(--rp-ink); --f-zero: var(--rp-ink); --f-ink: var(--rp-muted); --f-tick: var(--rp-line); }
+.report.grey .rp-page { filter: grayscale(1); }
+.rp-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--rp-gap); margin-bottom: var(--rp-space); }
+.rp-top h1 { margin: 0; font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--rp-title); line-height: 1.1; }
+.rp-top .rp-kind { font-family: var(--text-font); font-stretch: var(--text-stretch); }
+/* "Detaljerad sammanställning", on the month's line after a dot, so it takes no height from the lists */
+.rp-sub { font-family: var(--text-font); font-stretch: var(--text-stretch); font-size: var(--rp-head); font-weight: 600; }
+.rp-sub::before { content: "·"; margin: 0 1ch; }
+.rp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--rp-gap); }
+.rp-col h2 { margin: 0; padding-bottom: 1mm; border-bottom: 1px solid var(--rp-ink); font-size: var(--rp-head); font-weight: 700; line-height: 1.3; }
+.rp-col h3 { margin: var(--rp-space) 0 1mm; font-size: var(--rp-small); font-weight: 600; color: var(--rp-muted); line-height: 1.3; }
+.rp-kind { margin-left: 1ch; font-size: var(--rp-small); font-weight: 500; color: var(--rp-muted); }
+.rp-figure { display: grid; align-content: center; justify-items: center; gap: 3mm; height: var(--rp-figure); margin-bottom: 2mm; }
+.rp-figure .rp-num { font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--rp-number); line-height: 1; }
+.rp-figure .rp-flex { width: 100%; overflow: visible; }
+.rp-figure .rp-wheel { width: var(--rp-wheel); height: var(--rp-wheel); }
+.rp-row { display: flex; align-items: center; gap: 1.5ch; height: var(--rp-row); white-space: nowrap; }
+.rp-row > :last-child { margin-left: auto; }
+.rp-row > .rp-date { flex: none; width: 6ch; margin-left: 0; }   /* at the left edge, alone on its line too */
+.rp-tag { padding: 0 1ch; border: 1px solid var(--rp-muted); border-radius: var(--r-tag); font-size: var(--rp-small); line-height: 3.4mm; }
+.rp-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.rp-sum { margin-top: 1mm; padding-top: 1mm; border-top: 1px solid var(--rp-line); }
+.rp-total { margin-top: 1mm; padding-top: 1mm; border-top: 1px solid var(--rp-line); font-weight: 700; }
+/* The full lists: the overview's columns, each day a block that is never split between pages */
+.rp-heads { margin-top: 1mm; font-size: var(--rp-small); font-weight: 600; color: var(--rp-muted); }
+.rp-block { padding-bottom: var(--rp-day-gap); }
+.rp-full > .rp-value { flex: none; width: var(--rp-value); margin-left: 0; text-align: right; }
+.rp-full > .rp-first { margin-left: auto; }
+.rp-work { padding-left: 2ch; }
+.rp-work > .rp-value { width: auto; }   /* a single value: the name has all the room its hours leave */
+/* The reasons start under what their row starts with, the date or the profile's name, and wrap only at the column's
+   edge. The name's indent is measured in the rows' own text size. */
+.rp-notes.rp-of-work { margin-left: 2ch; }
+/* A day with a reason is on light grey, which holds it together. It reaches a little outside the column, so its text
+   still lines up with the other days', and two in a row have white between them. */
+.rp-noted { margin: 0 -1.5mm var(--rp-day-gap); padding: var(--rp-day-gap) 1.5mm; border-radius: 1mm; background: var(--rp-shade); }
+.rp-note { padding-bottom: 0.5mm; font-size: var(--rp-small); line-height: var(--rp-note); color: var(--rp-muted); overflow-wrap: anywhere; }
+/* --rp-margin in two parts, 14mm outside the printed page and 2mm inside it: what reaches a little outside a column,
+   as the grey does, is cut where the page's own margin starts */
+@page { size: A4 portrait; margin: 14mm; }
+@media print {
+  body { background: #fff; }
+  .toolbar, .rp-bar, .app > :not(.report) { display: none !important; }
+  .page, .app, .app.narrow { display: block; width: auto; max-width: none; height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible; background: #fff; }
+  .report { position: static; overflow: visible; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .rp-page { width: auto; height: auto; margin: 0; padding: 2mm 2mm 0; }
+  .rp-page + .rp-page { break-before: page; }
+}
+.entries .dur { text-align: right; }
+.entries .dur.short { color: var(--f-remove); }   /* SHORT_MINS or less: likely a slip, to check */
+.entries .more { justify-self: start; font: inherit; font-size: var(--size-small); color: var(--f-fg); background: none; border: 1px solid var(--f-line); border-radius: var(--r-small); padding: var(--pad-small); cursor: pointer; }
+
+button:focus-visible, input:focus-visible { outline: 2px solid #4b8bff; outline-offset: 2px; }

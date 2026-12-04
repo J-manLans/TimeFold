@@ -1,0 +1,73 @@
+/* The locked panel: the onboarding, the recovery screen and the copy label. */
+
+/* The onboarding: the open panel with no way out and none of the menu, one prompt centred in it at a time. It is
+   solid while the prompts show, so nothing behind it is blurred again at every blink of the caret; after the name it
+   turns to frost, and then shrinks. */
+.menu.open.ob-solid { background-color: var(--ob-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* The blur switches on at once, unseen behind the still solid panel; only the tint fades to see-through, so the buttons
+   emerge already blurred. */
+.menu.ob-frosting { transition: background-color var(--ob-frost-in) ease; }
+.menu.onboarding .body { display: none; }
+.menu.onboarding .menu-toggle { opacity: 0; pointer-events: none; }
+.onboard { position: absolute; inset: 0; display: grid; place-items: center; }
+.ob-step { grid-area: 1 / 1; display: grid; justify-items: center; gap: var(--ob-gap); width: min(320px, 80%); opacity: 0; pointer-events: none; transition: opacity var(--ob-step-fade) ease; }
+/* The step shown waits for the one leaving to be gone, then fades in: no cross-fade */
+.ob-step.on { opacity: 1; pointer-events: auto; transition-delay: var(--ob-step-fade); }
+/* The two buttons leave at once, with no fade (the app's window on Linux leaves a fading focus ring on screen) */
+.ob-step[data-step="choice"]:not(.on) { transition: none; }
+.ob-step[data-step="choice"] { grid-template-columns: max-content max-content; justify-content: center; gap: var(--block-gap); width: auto; }
+/* The two choices: Starta jobb's height and font, each as wide as its words. */
+.ob-choice { height: calc(var(--start-h) * var(--ob-choice-scale)); width: max-content; padding: 0 calc(var(--ob-choice-pad) * var(--ob-choice-scale)); display: grid; place-content: center; justify-items: center; }
+.ob-choice .label { text-transform: uppercase; font-family: var(--display); font-stretch: var(--display-stretch);  font-size: calc(var(--size-start) * var(--ob-choice-scale)); font-weight: var(--display-weight); letter-spacing: 0.03em; line-height: 1; text-box: trim-both cap alphabetic; }
+/* Importera, greyed out until Handover, still takes the pointer and the focus, so its tip ("från fil") can show. */
+.ob-choice[aria-disabled="true"] { opacity: var(--disabled-o); cursor: default; }
+/* The zoom's keys, under the two choices and as wide as they are together, as a line that explains */
+.ob-keys { grid-column: 1 / -1; width: 0; min-width: 100%; margin: 0; font-size: var(--size-note); color: var(--c-muted); text-align: center; text-wrap: balance; }
+.ob-prompt { font-size: var(--ob-prompt); font-weight: 600; color: var(--c-fg); }
+/* The motion note, under the two choices and as wide as they are together; the switch centred on the words' height. */
+.ob-motion { grid-column: 1 / -1; width: 0; min-width: 100%; margin-top: calc(var(--ob-note-space) - var(--block-gap)); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--ob-note-gap); }
+.ob-motion p { grid-area: 1 / 2; margin: 0; font-size: var(--size-note); line-height: 1.5; color: var(--c-muted); text-align: left; text-wrap: pretty; }
+/* Once its switch is clicked, the sentence gives way to the label, as in the menu; the sentence keeps its room, so
+   nothing above moves */
+.ob-motion .motion-label { grid-area: 1 / 2; justify-self: start; visibility: hidden; }
+.ob-motion.clicked p { visibility: hidden; }
+.ob-motion.clicked .motion-label { visibility: visible; }
+.ob-motion:not(.clicked) .motion-label > span { visibility: hidden; }
+/* No field: only the caret shows. Written strongly enough to win over the menu's own fields and the focus ring. */
+.app .menu .onboard input.ob-lone { width: 100%; border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; text-align: center; color: inherit; text-transform: none; letter-spacing: normal; }
+.app .menu .onboard input.ob-lone:focus, .app .menu .onboard input.ob-lone:focus-visible { outline: none; }
+.app .menu .onboard input.ob-bal { font-family: var(--display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--size-balance); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.app .menu .onboard input.ob-name { font-family: var(--mono); font-size: var(--ob-name); }
+.ob-reading { min-height: 1.3em; font-size: var(--size-small); color: var(--c-muted); }
+/* "Ditt namn?" and the line that says what it is for, close together, in the look of the quiet lines */
+.ob-ask { display: grid; justify-items: center; gap: var(--ob-ask-gap); }
+.ob-why { font-size: var(--size-note); color: var(--c-muted); }
+/* A record that cannot be read: the words, then the choices, then a quiet note, centred in the locked panel. */
+.recover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--rc-gap); padding: 0 24px; text-align: center; transition: opacity var(--speed-ui) ease; }
+.recover.fading { opacity: 0; }
+.rc-words { display: grid; gap: 8px; justify-items: center; }
+.rc-words .ob-prompt { margin: 0; }
+.rc-line { margin: 0; max-width: var(--rc-width); font-size: var(--rc-line); line-height: 1.45; color: var(--c-fg); text-wrap: balance; }
+.rc-actions { display: flex; gap: var(--block-gap); justify-content: center; }
+.rc-note { margin: 0; max-width: var(--rc-width); font-size: var(--size-note); line-height: 1.45; color: var(--c-muted); text-wrap: balance; }
+/* The copy's label at the top of the dashboard, lit once as the screen appears. */
+.copy-label { justify-self: center; }
+.copy-label.pulse { animation: copy-pulse var(--rc-pulse) ease-in-out infinite; }
+/* It breathes between the label's quiet colour and the colour of where the profile on screen stands in the copy: its
+   neon in plus, its base at 0 or below, as the letter and the focus rings. */
+@keyframes copy-pulse { 0%, 100% { color: var(--f-muted); } 50% { color: var(--state, var(--f-fg)); } }
+/* While the letter waits to arrive, nothing on the screen can be pressed. */
+.app.locked { pointer-events: none; }
+.profile-btn .dot.waiting { color: transparent !important; }
+.profile-btn .dot.arriving { transition-duration: var(--ob-letter-fade); }
+.menu-toggle { position: absolute; top: 12px; left: 12px; width: 40px; height: 40px; border: 0; padding: 0; background: transparent; cursor: pointer; z-index: 2; border-radius: var(--r-small); }
+.menu-toggle span { position: absolute; left: 10px; width: 20px; height: 2px; border-radius: 1px; background: var(--c-btn-fg); transition: transform var(--speed-menu) ease, opacity var(--speed-menu) ease; }
+.menu-toggle span:nth-child(1) { top: 13px; }
+.menu-toggle span:nth-child(2) { top: 19px; }
+.menu-toggle span:nth-child(3) { top: 25px; }
+.menu.open .menu-toggle span { background: var(--c-fg); }
+.menu.open .menu-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu.open .menu-toggle span:nth-child(2) { opacity: 0; }
+.menu.open .menu-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.menu h2 { margin: 0; font-size: var(--size-heading); font-weight: 600; line-height: 32px; }
+.menu-head { display: flex; align-items: center; gap: 10px; margin: 0 0 4px 52px; min-height: 40px; }
