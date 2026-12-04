@@ -83,9 +83,9 @@ Scaled to the task:
 
 1. Always: this file, `docs/dev/roadmap.md` and `docs/dev/levels.md`. **Next** in the roadmap says what comes next, not
    the branch name.
-2. Before a design opinion: `docs/vision/vision.md` (and for a look, `docs/vision/prototype.html`),
+2. Before a design opinion: `docs/vision/vision.md` (and for a look, `docs/vision/prototype/`),
    `docs/dev/design-decisions/README.md` and the area files the opinion touches, and `docs/dev/open-questions.md`.
-3. Before building or tuning the prototype, in any design pass: `docs/dev/procedures/prototype.md`.
+3. Before tuning the prototype or trying a change in it, in any design pass: `docs/dev/procedures/prototype.md`.
 4. As a mode starts: its part of `docs/dev/procedures/modes.md`.
 5. In debug mode: `docs/dev/procedures/debugging.md`.
 6. Before a release: `docs/dev/procedures/release.md`.

@@ -1,0 +1,265 @@
+<!-- Prototype: the app's screens as tuned, the north star for the app's look beside vision.md, and the place to try a
+     change before it is built. Opens with a double-click: plain stylesheets and scripts, no modules. The knobs are in
+     knobs.css, and each screen is a pair in screens/; the toolbar above the app is for the prototype only. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeFold Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Tektur:wdth,wght@75..100,400..900&family=Chakra+Petch:wght@600;700&family=Oxanium:wght@600;700&family=Rajdhani:wght@600;700&family=Antonio:wght@600;700&family=League+Gothic&family=Share+Tech&family=Outfit:wght@500..900&family=Archivo+Black&family=Archivo:wdth,wght@62..125,500..900&family=Syne:wght@600..800&family=Unbounded:wght@500..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="knobs.css">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="screens/controls.css">
+<link rel="stylesheet" href="screens/menu.css">
+<link rel="stylesheet" href="screens/onboarding.css">
+<link rel="stylesheet" href="screens/popups.css">
+<link rel="stylesheet" href="screens/dashboard.css">
+<link rel="stylesheet" href="screens/edit.css">
+<link rel="stylesheet" href="screens/report.css">
+<link rel="stylesheet" href="states.css">
+
+<div class="page">
+  <div class="toolbar" aria-label="Sketch controls">
+    <label for="simBal">Balance <input type="range" id="simBal" min="-1000" max="1000" step="1" value="356" list="simBalZero"><datalist id="simBalZero"><option value="0"></option></datalist><span class="val" id="simBalVal"></span></label>
+    <label for="simToday">Worked today <input type="range" id="simToday" min="0" max="900" step="10" value="232"><span class="val" id="simTodayVal"></span></label>
+    <label for="simUsed">Ceiling hours used <input type="range" id="simUsed" min="0" max="3600" step="30" value="2280"><span class="val" id="simUsedVal"></span></label>
+    <label for="simNarrow"><input type="checkbox" id="simNarrow"> Narrow window</label>
+    <button type="button" id="simOnboard">Replay onboarding</button>
+    <button type="button" id="simBroken">Broken record</button>
+    <button type="button" id="simBrokenBare">Broken, no copy</button>
+    <button type="button" id="simNewer">Newer record</button>
+    <button type="button" id="simUpdate">Update offered</button>
+    <label for="simUpdateEnd">Install <select id="simUpdateEnd"><option value="works" selected>works</option><option value="fails">fails</option></select></label>
+    <button type="button" id="simLate">Running since yesterday</button>
+    <label for="simImport">Import file <select id="simImport"><option value="calm">Only new here</option><option value="warn" selected>Both sides changed</option><option value="bad">Not a record</option><option value="newer">Newer version</option></select></label>
+    <label for="simShort"><input type="checkbox" id="simShort"> Short entries</label>
+    <label for="simExport"><input type="checkbox" id="simExport"> Export fails</label>
+    <label for="simReduce"><input type="checkbox" id="simReduce"> System: reduced motion</label>
+  </div>
+
+  <div class="app glow-discs" id="app" data-app-theme="system">
+    <div class="controls">
+      <div class="top"></div>
+      <div class="center">
+        <div class="block">
+          <button class="start plastic" id="startBtn" type="button" aria-describedby="tip"><span class="label" id="startLabel">Starta jobb</span></button>
+          <div class="pair"><button class="plastic" type="button" id="exportBtn">Exportera</button><button class="plastic" type="button" id="importBtn">Importera</button></div>
+          <button class="profile-btn plastic" id="profileBtn" type="button" aria-label="Byt profil"><span class="dot" id="profileDot">V</span></button>
+        </div>
+        <div class="status-row"><div class="status" id="status"></div><svg class="today-pie" id="todayPie" viewBox="0 0 100 100" aria-label="Idag"></svg></div>
+        <div class="pause-area">
+          <button class="pause plastic" id="pauseBtn" type="button" disabled autocomplete="off">Lägg till paus</button>
+          <form class="pause-field" id="pauseField" hidden>
+            <input id="pauseInput" type="text" inputmode="numeric" placeholder="00:00" aria-label="Pausens längd, Enter lägger till, Esc avbryter" autocomplete="off">
+            <span class="reading" id="pauseReading"></span>
+          </form>
+          <button class="undo-btn" id="undoBtn" type="button" disabled autocomplete="off" aria-label="Ångra senaste klicket">
+            <span class="dot"><svg class="undo-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span>
+          </button>
+        </div>
+        <div class="toast" id="toast"></div>
+      </div>
+      <div class="prune" id="prune" hidden>
+        <span>Du har över tre års historik. Rensa de äldsta 2 månaderna?</span><span class="spacer"></span>
+        <button type="button" id="pruneYes">Rensa<span class="q">?</span></button><button type="button" id="pruneNo">Inte nu</button>
+      </div>
+
+      <!-- The menu is its own button, folded: open, it grows from the top-left corner into a frosted panel. -->
+      <div class="menu" id="menu">
+        <button class="menu-toggle" id="menuBtn" type="button" aria-label="Öppna menyn" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="body" id="menuBody" inert>
+          <div class="menu-head">
+            <h2>Meny</h2>
+            <button class="theme-btn" id="themeBtn" type="button" aria-label="Tema"><span class="dot"><svg id="themeIcon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"></svg></span></button>
+            <span class="theme-label state-label" id="themeLabel"><span data-v="light">Ljust</span><span data-v="dark">Mörkt</span></span>
+            <button class="motion-btn" type="button"><span class="dot"><svg class="motion-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><line class="l1" x1="7" y1="12" x2="17" y2="12"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="9" y1="12" x2="20" y2="12"/></svg></span></button>
+            <span class="motion-label state-label"><span data-v="on">Animerat</span><span data-v="off">Stilla</span></span>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Menyns delar">
+            <button class="tab" role="tab" type="button" data-tab="profiler" aria-selected="true">Profiler</button>
+            <button class="tab" role="tab" type="button" data-tab="arbetstid" aria-selected="false">Tid</button>
+            <button class="tab" role="tab" type="button" data-tab="rapport" aria-selected="false">Rapport</button>
+            <button class="tab" role="tab" type="button" data-tab="om" aria-selected="false">Om</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" data-panel="profiler">
+            <div class="pay-global" id="payGlobal"></div>
+            <ul class="prows" id="plist"></ul>
+            <div class="line" id="newLine"><button class="small" id="addProfile" type="button">Ny profil</button><span class="new-field"><input type="text" id="newName" aria-label="Namn på ny profil" hidden><span class="new-warn" id="newWarn" hidden></span></span><span class="keys" id="newKeys" hidden>Enter lägger till · Esc avbryter</span></div>
+            <div class="arch" id="archBox" hidden>
+              <button class="arch-head" id="archHead" type="button" aria-expanded="false">Arkiverade <span id="archCount"></span><span class="chev">›</span></button>
+              <div class="prow-wrap" id="archWrap" inert><div class="prow-clip"><ul class="prows" id="alist"></ul></div></div>
+            </div>
+          </div>
+          <div class="tabpanel" role="tabpanel" data-panel="arbetstid" hidden>
+            <div class="tid-global"><div class="pg-row"><span class="lv-label">Historik</span><label class="pg-check"><input type="checkbox" id="autoPrune" checked> Rensa äldre än tre år automatiskt</label></div></div>
+            <div id="workTime"></div>
+            <section>
+              <span class="lv-label">Flexledig</span>
+              <div class="cal-wrap">
+                <div class="cal-body" id="flexCal"></div>
+                <div class="cal-ahead" id="flexAhead"></div>
+              </div>
+            </section>
+          </div>
+          <div class="tabpanel" data-panel="rapport" hidden>
+            <div class="rep-make">
+              <div class="pg-row"><span class="lv-label">Månad</span><div class="rep-month" id="repMonth"></div></div>
+              <button class="small main" id="repMake" type="button">Skapa rapport</button>
+            </div>
+            <div id="repName"></div>
+          </div>
+          <div class="tabpanel" role="tabpanel" data-panel="om" hidden>
+            <div class="om">
+              <p class="om-version" id="omVersion">TimeFold 0.5.0</p>
+              <p class="om-line">Klicka in, klicka ut. Resten räknar TimeFold.</p>
+              <p class="om-line">Ctrl + och Ctrl − ändrar storleken, Ctrl 0 återställer.</p>
+            </div>
+          </div>
+        </div>
+        <!-- The onboarding: the panel locked open at the first start, one centred prompt at a time. -->
+        <div class="onboard" id="onboard" hidden>
+          <div class="ob-step" data-step="choice">
+            <button class="plastic ob-choice" id="obFresh" type="button"><span class="label">Starta nytt</span></button>
+            <button class="plastic ob-choice" id="obImport" type="button" aria-disabled="true"><span class="label">Importera</span></button>
+            <p class="ob-keys">Ctrl + och Ctrl − ändrar storleken, Ctrl 0 återställer.</p>
+            <div class="ob-motion" id="obMotion" hidden>
+              <button class="motion-btn" type="button"><span class="dot"><svg class="motion-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><line class="l1" x1="7" y1="12" x2="17" y2="12"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="9" y1="12" x2="20" y2="12"/></svg></span></button>
+              <p>Appen är i stilla läge och fungerar precis som den ska. Vill du ha lite mer flair, slå på knappen.</p>
+              <span class="motion-label state-label"><span data-v="on">Animerat</span><span data-v="off">Stilla</span></span>
+            </div>
+          </div>
+          <div class="ob-step" data-step="balance">
+            <label class="ob-prompt" for="obBal">Nuvarande flextimmar?</label>
+            <input class="ob-lone ob-bal" id="obBal" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+            <span class="ob-reading" id="obBalRead"></span>
+          </div>
+          <div class="ob-step" data-step="owner">
+            <div class="ob-ask">
+              <label class="ob-prompt" for="obOwner">Ditt namn?</label>
+              <span class="ob-why">Används för PDF-rapporter</span>
+            </div>
+            <input class="ob-lone ob-name" id="obOwner" type="text" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="ob-step" data-step="name">
+            <label class="ob-prompt" for="obName">Profilnamn?</label>
+            <input class="ob-lone ob-name" id="obName" type="text" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <!-- A record that cannot be read: the same locked panel, offering the newest copy, which the dashboard shows. -->
+        <div class="recover" id="recover" hidden>
+          <div class="rc-words">
+            <h3 class="ob-prompt" id="rcTitle"></h3>
+            <p class="rc-line" id="rcLine"></p>
+          </div>
+          <div class="rc-actions">
+            <button class="plastic ob-choice" id="rcMain" type="button"><span class="label" id="rcMainLabel"></span></button>
+            <button class="plastic ob-choice" id="rcImport" type="button" aria-disabled="true"><span class="label">Importera</span></button>
+            <button class="plastic ob-choice" id="rcLater" type="button" hidden><span class="label">Senare</span></button>
+          </div>
+          <p class="rc-note" id="rcNote"></p>
+        </div>
+      </div>
+
+      <div class="scrim" id="lateScrim" hidden>
+        <div class="late" role="dialog" aria-label="Pågår sedan igår">
+          <h3>Startad igår</h3>
+          <p class="late-line" id="lateLine"></p>
+          <p class="late-note">Glömde du stoppa? Tryck Stoppa och rätta posten i listan.</p>
+          <div class="late-buttons">
+            <button class="plastic ob-choice" id="lateStop" type="button"><span class="label">Stoppa</span></button>
+            <button class="plastic ob-choice" id="lateGo" type="button"><span class="label">Fortfarande igång</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scrim" id="impScrim" hidden>
+        <div class="late imp" role="dialog" aria-label="Importera">
+          <h3 id="impHead">Importera</h3>
+          <p class="late-line" id="impLine"></p>
+          <p class="late-note" id="impMade"></p>
+          <div class="imp-lists" id="impLists"></div>
+          <div class="late-buttons">
+            <button class="plastic ob-choice" id="impYes" type="button"><span class="label">Ersätt</span></button>
+            <button class="plastic ob-choice" id="impNo" type="button"><span class="label">Avbryt</span></button>
+          </div>
+          <p class="late-note" id="impNote" hidden></p>
+        </div>
+      </div>
+
+      <div class="scrim" id="scrim" hidden>
+        <div class="popup" role="dialog" aria-label="Välj profil">
+          <h3>Profil</h3>
+          <div id="popupList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip" id="tip" role="tooltip"></div>
+    <div class="figures" id="figures">
+      <span class="panel-probe" id="panelProbe" hidden></span>
+      <div class="divider"></div>
+      <span class="flabel copy-label" id="copyLabel" hidden></span>
+      <div class="balance">
+        <div class="num" id="balNum"></div>
+        <svg id="balSvg" viewBox="0 0 400 48" role="img" aria-label="Saldostapel"></svg>
+      </div>
+      <div class="wheelbox">
+        <svg id="wheelSvg" viewBox="0 0 200 200" role="img" aria-label="Takhjul"></svg>
+        <div class="pay-row"><div class="pay" id="payNum"></div><div class="pay" id="trendNum"></div></div>
+      </div>
+      <div class="entries">
+        <span class="flabel">Senaste</span>
+        <ol id="entryList"></ol>
+        <button class="more" id="moreBtn" type="button">Visa alla</button>
+      </div>
+    </div>
+
+    <div class="report" id="report" hidden>
+      <div class="rp-bar">
+        <span>Sketch controls</span>
+        <label>Month <select id="rpKind"><option value="plain">Ordinary</option><option value="full">Every day listed</option><option value="minus">Minus balance</option><option value="zero">Balance at 0</option><option value="over">Over the tidsram</option><option value="none">No other work</option></select></label>
+        <label>Reasons <select id="rpNotes"><option value="none">None</option><option value="few" selected>A few</option><option value="many">Many, long</option></select></label>
+        <label><input type="checkbox" id="rpGrey"> Black and white</label>
+        <button type="button" id="rpPrint">Print</button>
+        <button type="button" id="rpClose">Close</button>
+      </div>
+      <div id="rpPages"></div>
+    </div>
+
+    <div class="allpop" id="allPop" hidden>
+      <div class="card" role="dialog" aria-label="Alla poster">
+        <header><span class="flabel">Alla poster</span></header>
+        <p class="ed-hint" id="edHint">Klicka på en post för att ändra den på sin linje.</p>
+        <div class="entries"><ol id="allList"></ol></div>
+      </div>
+    </div>
+
+    <div class="edpop" id="edPop" hidden>
+      <div class="card" role="dialog" aria-label="Ändra posten">
+        <div class="edit" id="edit">
+          <div class="ed-head"><span id="edDay"></span><span class="spacer"></span><div class="dd ed-prof float" id="edProfDd"><button class="dd-pick chosen" id="edProf" type="button" aria-label="Profil"></button><div class="dd-wrap"><div class="dd-clip"><div class="dd-list" id="edProfList"></div></div></div></div></div>
+          <div class="ed-times" id="edTimes"></div>
+          <div class="ed-lane" id="edLane"><div class="ed-line" id="edLine"></div></div>
+          <div class="dd ed-reason">
+            <button class="dd-pick ed-pick" id="edPick" type="button">Välj orsak</button>
+            <div class="dd-wrap"><div class="dd-clip"><div class="dd-list ed-list" id="edList"></div></div></div>
+          </div>
+          <div class="ed-actions">
+            <button type="button" id="edDel">Ta bort<span class="q">?</span></button><span class="spacer"></span>
+            <button type="button" id="edCancel">Avbryt</button><button type="button" id="edSave" disabled>Spara</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="screens/dashboard.js"></script>
+<script src="screens/controls.js"></script>
+<script src="screens/popups.js"></script>
+<script src="screens/edit.js"></script>
+<script src="screens/onboarding.js"></script>
+<script src="screens/menu.js"></script>
+<script src="screens/report.js"></script>
+<script src="start.js"></script>

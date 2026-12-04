@@ -1,0 +1,175 @@
+/* The edit popup and its line, the dropdowns and reasons, and "Visa alla" with its gaps. */
+
+/* The edit popup: over the screen from "Senaste", over the list from "Alla poster". With the pointer resting on the list
+   behind, the popup fades to --ed-peek and the extra dimming lifts, so the list reads through. */
+.edpop { position: absolute; inset: 0; background: var(--c-scrim); display: grid; place-items: center; z-index: 9; transition: background-color var(--speed-ui) ease; }
+.edpop.stacked.peek { background: transparent; }
+.edpop .card { width: min(var(--ed-width), 88%); transition: opacity var(--speed-ui) ease; }
+.edpop.peek .card { opacity: var(--ed-peek); }
+.app.still .edpop, .app.still .edpop .card { transition: none; }
+.edit { display: grid; gap: 10px; }
+.ed-head { display: flex; align-items: baseline; gap: 10px; font-size: var(--size-body); }
+.ed-head .spacer { flex: 1; }
+/* The profile picker: the dropdown at the head's size, always showing a profile; its list floats */
+.ed-prof .dd-pick { font-size: inherit; }
+.ed-times { font-size: var(--size-small); color: var(--f-muted); min-height: 1.3em; }
+.ed-times b { color: var(--f-fg); font-weight: 400; }
+/* The break after the time: the list's "paus" tag, here also its control, one per part; "Lägg till paus" with none,
+   drawn as the "paus" tag, "+ paus" where the longer words would wrap. Red while a handle sits where its part can no longer hold it. */
+.ed-times .tag, .ed-times .brk-in { margin-left: var(--ed-tag-gap); }
+.ed-times .tag { font: inherit; font-size: var(--size-label); color: var(--f-fg); background: none; border: 1px solid var(--f-line); border-radius: var(--r-tag); padding: var(--pad-tag); cursor: pointer; }
+.ed-times .tag:not(.still):not(.warn):hover { border-color: var(--f-fg); }   /* every tag that can be clicked, as the menu's percentage tag */
+.ed-times .tag.warn { color: var(--f-remove); border-color: var(--f-remove); }
+.ed-times .tag.still { color: var(--f-muted); cursor: default; }
+.ed-times .nb { color: var(--f-muted); }   /* the parts left around a new entry: grey, as neighbours */
+/* The open field wears the tag's own border, so it is the tag being typed in, and Enter only fills the box; it opens at
+   the width of the tag it replaces and keeps it (the script sets it) */
+.ed-times .brk-in { font: inherit; font-size: var(--size-label); box-sizing: border-box; background: none; color: var(--f-fg); border: 1px solid var(--f-line); border-radius: var(--r-tag); padding: var(--pad-tag); outline: none; }
+.ed-times .brk-in.warn { color: var(--f-remove); }
+/* The line's lane: out to the card's edges (past its side padding), clipping sideways only, so nothing on the line
+   makes the popup scroll sideways while it may still grow in height */
+.ed-lane { margin: 0 -18px; padding: 0 18px; overflow-x: clip; }
+.ed-line { position: relative; height: var(--el-h); margin: 18px 6px 18px; touch-action: none; }
+/* The hairline, as the entries, runs on past the view's ends out to the card's edges, where the lane cuts it */
+.ed-line::before { content: ""; position: absolute; left: -100vw; right: -100vw; top: 50%; height: 1px; background: var(--f-line); }
+.ed-tick { position: absolute; bottom: -16px; transform: translateX(-50%); font-size: var(--size-label); color: var(--f-muted); pointer-events: none; }
+.ed-tick::before { content: ""; position: absolute; left: 50%; top: -5px; width: 1px; height: 4px; background: var(--f-line); }
+.ed-other, .ed-seg { position: absolute; top: 50%; height: var(--el-bar); transform: translateY(-50%); border-radius: 3px; }
+/* A bar that ends at now is cut straight by the now line */
+.ed-other.at-now, .ed-seg.at-now { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.ed-other { background: repeating-linear-gradient(45deg, var(--f-line) 0 3px, transparent 3px 6px); pointer-events: none; }
+.ed-other.same { background: color-mix(in srgb, var(--p) 30%, transparent); }
+.ed-other.dock, .ed-seg.dock { outline: 1px solid var(--el-add); outline-offset: 1px; }
+/* A gap about to close, or a part about to go: the part not dragged outlined as a docked neighbour is, in the colour of
+   the stretch reaching it, here the entry's own */
+.ed-close { position: absolute; top: 50%; height: var(--el-bar); transform: translateY(-50%); border-radius: 3px; outline: 1px solid var(--p); outline-offset: 1px; pointer-events: none; }
+.ed-seg.keep { background: var(--p); cursor: grab; }
+.ed-seg.add { background: var(--el-add); pointer-events: none; }
+.ed-seg.cut { background: repeating-linear-gradient(45deg, var(--f-remove) 0 3px, color-mix(in srgb, var(--f-remove) 30%, transparent) 3px 6px); pointer-events: none; }
+/* Both handles inward: a click on the middle switches shortening and a gap, the pointer saying it can be clicked. With
+   a gap given another profile, the middle wears that profile and the ends turn grey, as any neighbour on the line. */
+.ed-seg.pick { pointer-events: auto; cursor: pointer; }
+.ed-seg.grey { background: repeating-linear-gradient(45deg, var(--f-line) 0 3px, transparent 3px 6px); pointer-events: none; }
+.ed-seg.mid { background: var(--pm); }
+.ed-join { position: absolute; top: 50%; height: var(--el-bar); width: 1px; transform: translate(-50%, -50%); background: var(--f-bg); pointer-events: none; z-index: 1; }
+.ed-now { position: absolute; top: 2px; bottom: 2px; width: 1px; background: var(--f-muted); pointer-events: none; }
+.ed-handle { position: absolute; top: 50%; width: var(--el-handle); height: var(--el-handle); box-sizing: border-box; transform: translate(-50%, -50%); background: var(--f-fg); border-radius: 50%; box-shadow: var(--knob-shadow); cursor: ew-resize; touch-action: none; z-index: 1; }
+.ed-handle::after { content: ""; position: absolute; inset: -4px -8px; }
+/* A clicked handle: a pill with − and + at its ends, grown from the circle and shrunk back to it */
+.ed-handle { transition: width var(--el-pill-time) var(--el-pill-ease); }
+/* Its − and + fade in once it has mostly grown */
+.ed-handle.fresh .pm { animation: pmIn var(--el-pill-time) ease both; }
+.ed-handle.fresh { animation: pillBreath var(--el-pill-time) ease-out; }
+@keyframes pillBreath { 0%, 100% { height: var(--el-handle); } 40% { height: calc(var(--el-handle) * var(--el-pill-breath)); } }
+.app.still .ed-handle.fresh { animation: none; }
+@keyframes pmIn { 0%, 40% { opacity: 0; } 100% { opacity: 1; } }
+.app.still .ed-handle .pm { animation: none; }
+.ed-handle.pill { width: var(--el-pill); border-radius: 999px; display: flex; align-items: center; justify-content: space-between; cursor: grab; z-index: 2; }
+.ed-handle.pill.shut, .ed-handle.shut { width: var(--el-handle); }
+.ed-handle .pm { position: relative; z-index: 1; width: calc(var(--knob) * 0.7); height: 100%; display: grid; place-items: center; font-size: var(--size-ui); font-weight: 700; line-height: 1; color: var(--pm-ink, var(--f-bg)); cursor: pointer; user-select: none; }
+.app.still .ed-handle { transition: none; }
+.ed-hlabel.lean-l { transform: translateX(calc(-100% + 2px)); }
+.ed-hlabel.lean-r { transform: translateX(-2px); }
+.ed-hlabel { position: absolute; top: -17px; transform: translateX(-50%); font-size: var(--size-label); color: var(--f-fg); white-space: nowrap; pointer-events: none; }
+/* A dropdown, shared: the closed field, then its list. Unfolding (.dd), the list grows open in place and pushes what is
+   under it down; floating (.dd.float), it lies over what is under it, on a surface of its own, right under the field.
+   The lines are plain text, the hovered one filled, the chosen one greyed. Extras, such as the reason picker's pen
+   and "Annan orsak", are its own and sit on top. */
+.dd { position: relative; display: grid; justify-items: start; }
+.dd-pick { position: relative; font: inherit; font-size: var(--size-small); letter-spacing: normal; text-align: center; background: transparent; color: var(--f-muted); border: 1px solid var(--f-line); border-radius: var(--r-small); padding: 3px calc(16px + var(--ed-chevron)) 3px 8px; cursor: pointer; }
+.dd-pick::after { content: ""; position: absolute; right: 8px; top: 50%; width: var(--ed-chevron); height: var(--ed-chevron); border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-75%) rotate(45deg); transition: transform var(--speed-ui) ease; }
+.dd.open .dd-pick::after { transform: translateY(-25%) rotate(-135deg); }
+.dd-pick.chosen { color: var(--f-fg); }
+/* The closed field is as wide as its widest choice, never wider than its room: every choice stacked unseen in one cell,
+   the shown text over them, cut with "…" where it is longer, as a typed reason can be */
+.dd-pick { box-sizing: border-box; max-width: 100%; }
+.dd-sizes { display: grid; grid-template-columns: minmax(0, max-content); }
+.dd-sizes > span { grid-area: 1 / 1; white-space: nowrap; overflow: hidden; visibility: hidden; }
+.dd-sizes > .dd-shown { visibility: visible; width: 0; min-width: 100%; text-overflow: ellipsis; }
+/* The list grows open at --speed-ui, then its reasons fade in after the same time; closing, they fade out first, then
+   it shrinks. Closed, nothing in it can be reached. */
+.dd-wrap { justify-self: stretch; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; transition: grid-template-rows var(--speed-ui) cubic-bezier(.2, .7, .2, 1) var(--speed-ui); }
+.dd.open .dd-wrap { grid-template-rows: 1fr; transition-delay: 0s; }
+.dd-clip { min-height: 0; min-width: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity var(--speed-ui) ease, visibility 0s linear var(--speed-ui); }
+.dd.open .dd-clip { opacity: 1; visibility: visible; transition: opacity var(--speed-ui) ease var(--speed-ui), visibility 0s; }
+.app.still .dd-wrap, .app.still .dd-clip { transition: none; }
+/* Floating: the list's own surface, a stand-in until the popups' frame is settled; it takes no room in the flow */
+.dd.float .dd-wrap { position: absolute; top: calc(100% + 4px); right: 0; z-index: 2; width: max-content; min-width: 100%; }
+.dd.float .dd-clip { background: var(--f-row); border: 1px solid var(--f-line); border-radius: var(--r-small); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); padding: 0 4px 4px; }
+/* "Annan orsak" is a field that looks like the other reasons: their text, and a faint underline saying it takes typing.
+   The script sizes it to the text it shows: "Annan orsak" while empty, else the text, growing and shrinking as it is
+   typed in, up to the popup's padding. At rest a longer text stops at the longest reason with "…", as the picker does;
+   clicked, it opens to the whole text again. The text sits where the other reasons' text does. */
+.ed-list .other { font: inherit; font-size: var(--size-small); text-overflow: ellipsis; max-width: calc(100% - 8px); box-sizing: content-box; margin: 3px 0 3px 8px; background: none; color: var(--f-fg); border: 0; border-bottom: 1px solid var(--f-line); border-radius: 0; padding: 0; cursor: text; }
+.ed-list .other::placeholder { color: var(--f-fg); opacity: 1; }
+.ed-list .other:focus { outline: none; border-bottom-color: var(--f-fg); }
+.ed-list .other:focus::placeholder { color: var(--f-muted); }
+/* One column no wider than the popup, so a long "Annan orsak" scrolls inside itself and never pushes the list aside */
+.dd-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; justify-items: start; padding-top: 6px; }
+/* A line never wraps: past its room it is cut with "…", its text from the left as every line's */
+.dd-list button { font: inherit; font-size: var(--size-small); background: none; border: 0; color: var(--f-fg); padding: var(--pad-small); border-radius: var(--r-tag); cursor: pointer; min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: start; }
+/* The chosen reason stays in its place, greyed, and a click on it does nothing; a typed one greyed the same, but
+   clicked, it turns white to be edited */
+.dd-list button:disabled { opacity: var(--disabled-o); cursor: default; }
+.ed-list .other.current:not(:focus) { opacity: var(--disabled-o); }
+.dd-list button:hover:not(:disabled) { background: var(--f-bg); }
+.dd-list { overflow-y: auto; }   /* its greatest height is set by the script, from --ed-list-rows */
+/* A reason's line: the reason, and the pen that edits it, shown while the pointer is on the line */
+.ed-rrow { display: flex; align-items: center; gap: 2px; max-width: 100%; }
+.ed-list .ed-pen { display: grid; place-items: center; padding: 3px; color: var(--f-muted); opacity: 0; }
+.ed-list .ed-pen svg { width: var(--ed-pen); height: var(--ed-pen); }
+.ed-rrow:hover .ed-pen, .ed-list .ed-pen:focus-visible { opacity: 1; }
+.ed-list .ed-pen:hover { background: none; color: var(--f-fg); }
+/* A reason being edited: the line turned into a field drawn as "Annan orsak"; emptied and Enter, it asks "Ta bort?" in
+   the removal red; a name already in the list is refused with a note under it, in the same red */
+.ed-list .other.ask::placeholder { color: var(--f-remove); }
+.ed-list .other.ask { border-bottom-color: var(--f-remove); }
+.ed-rwarn { margin: 0 0 3px 8px; font-size: var(--size-note); color: var(--f-remove); }
+.ed-actions { display: flex; gap: 8px; align-items: center; }
+.ed-actions .spacer { flex: 1; }
+.ed-actions button { font: inherit; font-size: var(--size-small); border: 1px solid var(--f-line); background: none; color: var(--f-fg); border-radius: var(--r-small); padding: var(--pad-small); cursor: pointer; }
+#edSave { background: var(--f-fg); color: var(--f-bg); border-color: var(--f-fg); }
+#edSave:disabled { opacity: var(--disabled-o); cursor: default; }
+#edDel { color: var(--f-remove); border-color: transparent; }
+/* Every small button lights its edge under the pointer, as a tag does; the red ones keep theirs */
+.menu .small:hover:enabled, .prune button:not(#pruneYes):hover, .ed-actions button:not(#edDel):hover:enabled, .entries .more:hover:enabled { border-color: currentColor; }
+#edDel.ask { color: var(--f-remove); border-color: var(--f-remove); }
+.ed-hint { font-size: var(--size-small); color: var(--f-muted); margin: 0; }
+.entries li .reason { grid-column: 1 / -1; font-size: var(--size-label); color: var(--f-muted); margin-top: -4px; }
+.allpop .note { font-size: var(--size-small); color: var(--f-muted); border: 1px dashed var(--f-line); border-radius: var(--r-small); padding: 8px 10px; }
+.entries { display: grid; gap: 6px; }
+.entries ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.entries li { display: grid; grid-template-columns: 7ch var(--entry-time-w) 2ch minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: var(--size-body); padding: 5px 8px; border-radius: 6px; background: var(--f-row); font-variant-numeric: tabular-nums; }
+.entries li.new { animation: flash 1.2s ease-out; }
+/* In "Visa alla", a quiet line where the list crosses into a month; the rows under it are as in the recent list. */
+.entries li.month { display: block; background: none; padding: var(--entry-month-gap) 8px 2px; font-size: var(--size-label); font-weight: 700; color: var(--f-muted); }
+.entries li.month:first-child { padding-top: 0; }
+/* "Visa alla": every gap between rows the same, --ins-gap tall, and the gap where a forgotten entry is written: a centred
+   "+" with a line growing out of it to both sides. The top one's "+" always shows and its line grows at once on hover;
+   the others show both after --peek-delay. In Stilla they just appear. */
+.entries li.ins { display: flex; align-items: center; gap: 6px; height: var(--ins-hit); margin: calc((var(--ins-gap) - var(--ins-hit)) / 2) 0; padding: 0 8px; background: none; border-radius: 0; cursor: pointer; }
+.entries li.ins .rule { flex: 1; height: 1px; background: var(--f-muted); transform: scaleX(0); transition: transform var(--speed-ui) ease; }
+.entries li.ins .rule.l { transform-origin: right; }
+.entries li.ins .rule.r { transform-origin: left; }
+.entries li.ins .plus { font-size: var(--size-small); line-height: 1; color: var(--f-muted); opacity: 0; transition: opacity var(--speed-ui) ease; }
+.entries li.ins:hover .rule { transform: scaleX(1); transition-delay: var(--peek-delay); }
+.entries li.ins:hover .plus { opacity: 1; transition-delay: var(--peek-delay); }
+/* The always-shown "+" sits in a gap always open, so nothing moves around it; hovered, its lines grow and it lights */
+.entries li.ins.top { height: calc(var(--ins-gap) + var(--ins-open)); margin: 0; }
+.entries li.ins.top .plus { opacity: 1; transition: opacity var(--speed-ui) ease, color var(--speed-ui) ease; }
+.entries li.ins.top:hover .plus { color: var(--f-fg); }
+.entries li.ins.top:hover .rule, .entries li.ins.top:hover .plus { transition-delay: 0s; }
+.entries li.ins.spacer { cursor: default; }
+.entries li.ins.spacer > * { visibility: hidden; }
+.app.still .entries li.ins .rule, .app.still .entries li.ins .plus { transition: none; }
+/* Hovered, a gap opens evenly around the pointer: the rows above shift up by half of --ins-open and the rows below down
+   by half, as a shift of their look only, so the list's height and everything farther off stay put */
+#allList > li { transition: transform var(--speed-ui) ease, background-color var(--speed-ui) ease; }
+/* The always-open top gap takes no part in it, so hovering it touches nothing but its own line and "+" */
+#allList > li:has(~ li.ins:not(.spacer):not(.top):hover) { transform: translateY(calc(var(--ins-open) / -2)); transition-delay: var(--peek-delay); }
+#allList > li.ins:not(.spacer):not(.top):hover ~ li { transform: translateY(calc(var(--ins-open) / 2)); transition-delay: var(--peek-delay); }
+.app.still #allList > li { transition: none; }
+.entries .later { font-size: var(--entry-later); vertical-align: super; line-height: 0; margin-left: 2px; color: var(--f-muted); }
+@keyframes flash { from { background: color-mix(in srgb, var(--wheel-base, #d78951) 35%, var(--f-row)); } to { background: var(--f-row); } }
+.entries .tags { display: flex; gap: 4px; justify-self: start; }
+.entries .tag { font-size: var(--size-label); color: var(--f-fg); border: 1px solid var(--f-line); border-radius: var(--r-tag); padding: var(--pad-tag); }

@@ -1,0 +1,214 @@
+/* The menu: its panel, head, tabs, locked values, calendars, profile rows and colour picker. */
+
+/* Menu: slides in from the left and stops at the divider */
+/* In the menu, quiet text is darker in the light theme, so it holds up on the frost. */
+.menu { --c-muted: var(--menu-muted); --c-fg: var(--menu-fg); --c-line: var(--menu-line); --c-btn-line: var(--menu-btn-line); }
+/* Menu: folded, it is the button in the top-left corner; open, it grows into a frosted panel up to the divider. */
+.menu {
+  position: absolute; inset: 0; z-index: 5;
+  background-color: var(--c-btn);
+  clip-path: inset(12px calc(100% - 52px) calc(100% - 52px) 12px round var(--r-small));
+  transition: background-color var(--speed-menu) ease;
+}
+/* The clip glides only while the menu opens or closes, so a window crossing the narrow width snaps the button to its
+   corner */
+.menu.moving { transition: clip-path var(--speed-menu) cubic-bezier(.2, .7, .2, 1), background-color var(--speed-menu) ease; }
+.menu.open {
+  clip-path: inset(0 0 0 0 round 0);
+  background-color: var(--menu-frost);
+  -webkit-backdrop-filter: blur(var(--menu-blur)); backdrop-filter: blur(var(--menu-blur));
+}
+/* The theme button: drawn like the profile button's disc in its dent, smaller */
+.theme-btn, .motion-btn { --dot-size: 26px; --dent: 4px; --dot-face: var(--theme-face); flex: none; width: 40px; height: 40px; border: 0; padding: 0; background: none; display: grid; place-items: center; cursor: pointer; isolation: isolate; border-radius: 50%; color: var(--theme-ink); }
+.theme-label, .motion-label { font-size: var(--size-note); color: var(--c-muted); }
+/* A label holds both its words stacked, only the one in force showing, so it is always as wide as the longer one and
+   the button after it never moves. The word swaps at once. */
+.state-label { display: inline-grid; }
+.state-label > span { grid-area: 1 / 1; visibility: hidden; }
+.state-label > span.on { visibility: visible; }
+/* The motion switch: speed lines for Animerat, which fold into one flat line for Stilla. Folding is instant; opening
+   eases over --speed-ui, since Stilla turns off the transitions in the same moment and Animerat turns them on. */
+.motion-icon line { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; transition: transform var(--speed-ui) ease; }
+.app.still .motion-icon line { transform: none !important; }
+.motion-icon .l1 { transform: translate(-1px, -4.5px); }
+.motion-icon .l3 { transform: translate(2px, 4.5px); }
+/* Its disc always catches the pointer light, in Stilla too: a hint of what Animerat brings. */
+.motion-btn .dot {
+  background-image: radial-gradient(circle var(--glow-r) at var(--mx) var(--my),
+      color-mix(in srgb, var(--glow-c) calc(var(--glow-a) * 100%), transparent), transparent),
+    var(--dot-bg);
+  background-attachment: fixed, scroll;
+}
+/* The head (the ×, "Meny", theme and motion) and the tabs stay put; only the tab's content scrolls, below the tabs'
+   line, so nothing passes under the ×. The head sits close on the tabs; the content starts its own room under the
+   tabs' line and scrolls up to it. The panel's side padding gives focus rings room inside its clipped edge. */
+.menu .body { position: absolute; inset: 0; overflow: hidden; padding: 16px 18px 24px; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 0; opacity: 0; transition: opacity var(--speed-ui) ease; }
+.menu .tabpanel { min-height: 0; overflow-y: auto; padding: 20px 4px 4px; margin: 0 -4px -4px; }
+.menu.open .body { opacity: 1; transition: opacity var(--speed-ui) ease calc(var(--speed-ui) / 2); }
+.menu section { display: grid; gap: 10px; }
+.menu h3 { margin: 0; font-size: var(--size-label); text-transform: uppercase; letter-spacing: var(--heading-tracking); color: var(--c-muted); font-weight: 600; }
+.menu .line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.menu .line > span:first-child { min-width: 86px; }
+.menu input[type="color"] { width: 40px; height: 30px; border: 1px solid var(--c-btn-line); border-radius: var(--r-small); padding: 2px; background: var(--c-btn); cursor: pointer; }
+.menu .small { font: inherit; font-size: var(--size-small); background: none; border: 1px solid var(--c-btn-line); color: var(--c-fg); border-radius: var(--r-small); padding: var(--pad-small); cursor: pointer; }
+.menu input[type="text"] { font: inherit; text-transform: none; letter-spacing: normal; padding: var(--pad-small); border: 1px solid var(--c-btn-line); border-radius: var(--r-small); background: transparent; color: var(--c-fg); width: var(--field-w); box-sizing: content-box; }
+/* "Ändra" and "Ny profil" are the size of the field each turns into, so the swap moves nothing */
+.lv-change, #addProfile { width: var(--field-w); box-sizing: content-box; }
+.plist-unused { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.plist li { display: flex; align-items: center; gap: 10px; }
+.mini-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--c-fg); display: grid; place-items: center; font-size: var(--size-label); font-weight: 600; text-box: trim-both cap alphabetic; }
+
+/* Menu tabs */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--c-line); }
+.tab { font: inherit; font-size: var(--size-ui); padding: 7px 10px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--c-muted); cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--c-fg); border-bottom-color: var(--accent, var(--c-fg)); }
+.tabpanel { display: grid; gap: 14px; align-content: start; animation: tabfade var(--speed-tab) ease; }
+.om { display: grid; gap: var(--om-gap); }
+.om p { margin: 0; }
+.om-version { font-size: var(--size-ui); }
+.om-line { font-size: var(--size-note); color: var(--c-muted); }
+@keyframes tabfade { from { opacity: 0; } to { opacity: 1; } }
+/* A counting value: locked as text until "Ändra"; Enter confirms, Esc aborts, then "Gäller från" */
+.lv { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px dashed var(--c-line); }
+.lv-row { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+.lv-label { flex: none; width: var(--lv-label); color: var(--c-muted); }
+.lv-val { font-variant-numeric: tabular-nums; }
+.lv-note { margin-left: var(--lv-note-gap); color: var(--c-muted); }   /* Heltid's weekday after its week */
+/* Everything under a value lines up with the value, past the label: the slider, "Ändra" and its field, the history */
+.lv > :not(.lv-row) { margin-left: calc(var(--lv-label) + 10px); }
+.lv-act { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 30px; }
+.lv-pend { font-variant-numeric: tabular-nums; }
+.lv-pair { display: flex; gap: 10px; }   /* "Spara" and "Avbryt": where the row wraps, they move together */
+/* A slider's date and buttons: folded shut until its first move, then grown open, as a profile row opens. The negative
+   margin takes back the group's gap while shut, so no space is left under the slider. */
+.lv-grow { display: grid; grid-template-rows: 0fr; margin-top: -6px; transition: grid-template-rows var(--speed-row) cubic-bezier(.2, .7, .2, 1); }
+.lv.asking .lv-grow { grid-template-rows: 1fr; }
+.lv-grow-clip { min-height: 0; overflow: hidden; opacity: 0; transition: opacity var(--speed-row) ease; }
+.lv.asking .lv-grow-clip { opacity: 1; }
+.lv-grow-clip > .lv-act { padding-top: 6px; }
+.app.still .lv-grow, .app.still .lv-grow-clip { transition: none; }
+.lv input[type="text"] { font: inherit; text-transform: none; letter-spacing: normal; width: var(--field-w); box-sizing: content-box; padding: var(--pad-small); border: 1px solid var(--c-btn-line); border-radius: var(--r-small); background: transparent; color: var(--c-fg); }
+/* The date a value counts from: a small button with the date and a calendar icon, which opens the calendar */
+.lv-date { display: inline-flex; align-items: center; gap: var(--date-gap); font-variant-numeric: tabular-nums; }
+.lv-date span { min-width: var(--date-w); text-align: left; }
+.lv-date svg { flex: none; width: var(--date-icon); height: var(--date-icon); color: var(--c-muted); }
+.lv-date:hover svg, .lv-date.open svg { color: var(--c-fg); }
+.menu .lv-date.open { border-color: currentColor; }
+.lv .keys, .menu .line .keys { font-size: var(--size-label); color: var(--c-muted); }
+.lv .keys.warn { color: var(--f-remove); }   /* a refused value's warning, such as a week not in quarter hours */
+.lv-hist-btn { justify-self: start; font: inherit; font-size: var(--size-label); background: none; border: 0; padding: 0; color: var(--c-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.lv-hist { list-style: none; margin: 0; padding: 0 0 0 2px; display: grid; gap: 3px; font-size: var(--size-small); color: var(--c-muted); }
+.split { display: grid; gap: 6px; }
+.split input[type="range"] { width: 100%; accent-color: var(--accent, var(--c-fg)); }
+/* The flex-day calendar in Tid: outlined days; marked ones in the balance profile's base colour; weekends greyed out.
+   The calendar on the left, as wide as its seven days; the marked days ahead on its right, a line per month, the days
+   wrapping under the first day, each a link; a year gets its own line where the list crosses into it. In a narrow menu the list
+   drops under the calendar. */
+.cal-wrap { display: flex; flex-wrap: wrap; align-items: start; gap: 16px var(--cal-side-gap); }
+.cal-body { display: grid; gap: var(--cal-head-gap); width: calc(7 * var(--cal-cell) + 6 * var(--cal-gap)); }
+.cal-head { display: flex; align-items: center; gap: 6px; height: var(--cal-head-h); }
+.cal-title { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: var(--size-body); }
+.cal-lock { display: grid; place-items: center; width: calc(var(--cal-lock) + 8px); height: calc(var(--cal-lock) + 8px); padding: 0; background: none; border: 0; border-radius: var(--r-small); color: var(--c-muted); cursor: pointer; }
+.cal-lock:hover, .cal-lock.open { color: var(--c-fg); }
+/* The month's name away from today's month: plain until hovered, then underlined, as "Tidigare värden" is */
+.cal-home { font: inherit; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; text-underline-offset: 3px; }
+.cal-home:hover { text-decoration: underline; }
+.cal-lock svg { width: var(--cal-lock); height: var(--cal-lock); }
+.cal-nav { font: inherit; font-size: var(--size-body); line-height: 1; width: var(--cal-head-h); height: var(--cal-head-h); padding: 0; background: none; border: 0; border-radius: var(--r-small); color: var(--c-muted); cursor: pointer; }
+.cal-nav:hover:enabled { color: var(--c-fg); }
+.cal-nav:disabled { opacity: var(--disabled-o); cursor: default; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, var(--cal-cell)); gap: var(--cal-gap); justify-content: start; }
+.cal-wd { font-size: var(--size-label); height: var(--cal-wd-h); line-height: var(--cal-wd-h); color: var(--c-muted); text-align: center; }
+.cal-day { font: inherit; font-size: var(--size-small); width: var(--cal-cell); height: var(--cal-cell); padding: 0; border: 1px solid var(--c-line); border-radius: var(--r-small); background: none; color: var(--c-fg); cursor: pointer; font-variant-numeric: tabular-nums; }
+.cal-day:disabled { opacity: var(--disabled-o); cursor: default; }
+.cal-day.today { font-weight: 700; }
+.cal-day.marked { background: var(--flex-base); border-color: var(--flex-base); color: var(--cal-ink); }
+/* The date button's day: filled in the text colour, since the base colour means a flex day */
+.cal-day.picked { background: var(--c-fg); border-color: var(--c-fg); color: var(--sheet-bg); }
+/* The date button's calendar always has room for six weeks, so paging never changes its height */
+.datecal .cal-grid { grid-template-rows: var(--cal-wd-h) repeat(6, var(--cal-cell)); }
+/* Each line of the list, a wrapped one too, is a day's height with the days' gap, so it sits level with a week. */
+.cal-ahead { flex: 1; min-width: 110px; display: grid; gap: var(--cal-gap); align-content: start; line-height: var(--cal-cell); padding-top: calc(var(--cal-head-h) + var(--cal-head-gap) + var(--cal-wd-h) + var(--cal-gap)); font-size: var(--size-small); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+/* In the narrow window the list sits under the calendar, its lines straight after the last week, a head gap apart. */
+.app.narrow .cal-wrap { flex-direction: column; gap: var(--cal-head-gap); }
+.app.narrow .cal-ahead { padding-top: 0; }
+.cal-month { display: grid; grid-template-columns: 3.5ch 1fr; gap: 8px; }
+.cal-nums { display: flex; flex-wrap: wrap; gap: var(--cal-gap) 8px; }
+.cal-year { font-size: var(--size-label); font-weight: 700; }
+.cal-link { font: inherit; background: none; border: 0; padding: 0; color: var(--c-fg); cursor: pointer; }
+/* Profile rows: open in place */
+.prows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.prow { border: 1px solid var(--c-line); border-radius: var(--r-small); }
+.prow-head { width: 100%; display: flex; align-items: center; gap: 10px; font: inherit; text-align: left; padding: 8px 10px; background: none; border: 0; color: var(--c-fg); cursor: pointer; }
+.prow-head .mark { font-size: var(--size-label); color: var(--c-muted); border: 1px solid var(--c-line); border-radius: var(--r-tag); padding: var(--pad-tag); }
+.prow-head .chev { margin-left: auto; color: var(--c-muted); transition: transform var(--speed-fade) ease; }
+.prow.open .chev { transform: rotate(90deg); }
+.prow.archived .prow-head { opacity: 0.55; }
+/* "Arkivera" on a profile that runs: refused, the note under the button in the removal red, as a refused name's */
+.arch-warn-row { display: flex; gap: 10px; }
+.arch-warn-row > span:first-child { flex: none; width: var(--lv-label); }
+.arch-warn { font-size: var(--size-note); color: var(--f-remove); }
+/* "Arkivera" and "Ta bort" ask once: the word gets its "?" and a border; "Ta bort" in removal red throughout */
+.menu .small .q { visibility: hidden; }
+.menu .small.ask .q { visibility: visible; }
+.menu .small.ask { border-color: var(--c-fg); }
+.menu .small.remove { color: var(--f-remove); border-color: transparent; }
+.menu .small.remove.ask { border-color: var(--f-remove); }
+/* "Ny profil"'s taken-name note: centred under the field, wider than it if it must, without moving it; the keys
+   beside the field stay level with it */
+#newLine { align-items: baseline; }
+.new-field { display: inline-grid; row-gap: var(--name-warn-gap); }
+.new-warn { justify-self: center; width: 0; display: flex; justify-content: center; white-space: nowrap; font-size: var(--name-warn-size); color: var(--f-remove); }
+/* "Arkiverade": folded shut under the profiles, opening as a profile row does; gone while nothing is archived */
+.arch { margin-top: var(--arch-gap); }
+.arch-head { display: flex; align-items: center; gap: 8px; width: 100%; font: inherit; font-size: var(--size-label); text-transform: uppercase; letter-spacing: var(--heading-tracking); text-align: left; padding: 4px 0; background: none; border: 0; color: var(--c-muted); cursor: pointer; }
+.arch-head .chev { transition: transform var(--speed-fade) ease; }
+.arch.open .arch-head .chev { transform: rotate(90deg); }
+.arch.open > .prow-wrap { grid-template-rows: 1fr; }
+.arch.open > .prow-wrap > .prow-clip { opacity: 1; }
+.arch .prows { padding-top: 6px; }
+/* A row unfolds and folds: its body's height animates from 0 to its own size, and fades. */
+.prow-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--speed-row) cubic-bezier(.2, .7, .2, 1); }
+.prow.open .prow-wrap { grid-template-rows: 1fr; }
+.prow-clip { min-height: 0; overflow: hidden; opacity: 0; transition: opacity var(--speed-row) ease; }
+.prow.open .prow-clip { opacity: 1; }
+.prow-body { padding: 2px 12px 12px; display: grid; gap: 2px; }
+.app.still .prow-wrap, .app.still .prow-clip { transition: none; }
+.prow-body .field { display: flex; align-items: center; gap: 10px; min-height: 34px; }
+.prow-body .field > span:first-child { flex: none; width: var(--lv-label); color: var(--c-muted); }
+.app.still .tabpanel { animation: none; }
+
+/* The app's own colour picker */
+/* Profiler's global settings, above the profiles, set apart from them by the line under them */
+/* What a tab has on top, set apart by a line: Profiler's pay, Tid's pruning, Rapport's month and button */
+.pay-global, .tid-global, .rep-make { border-bottom: 1px dashed var(--c-line); padding: 10px 0; }
+.pg-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 30px; }
+.pg-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.pg-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent, var(--c-fg)); }
+/* Rapport: the month and the button line up past the labels, as "Ändra" does. The month has a fixed width, so the
+   arrows stay put, and starts half an arrow's spare room further left, so the ‹ itself lines up with the button */
+.rep-make { display: grid; justify-items: start; gap: var(--rep-gap); }
+.rep-make > :not(.pg-row) { margin-left: calc(var(--lv-label) + 10px); }
+.rep-month { font-size: var(--size-body); margin-left: calc((1ch - var(--cal-head-h)) / 2); }
+.rep-month .cal-title { flex: none; width: var(--rep-month-w); white-space: nowrap; }
+.menu .small.main { background: var(--c-fg); border-color: var(--c-fg); color: var(--sheet-bg); }
+.pg-label { margin-left: var(--lv-note-gap); color: var(--c-muted); }
+/* The percentage as a tag, and its field in the same border, drawn as the edit's "paus" tag */
+.pg-tag, .menu input.pg-in[type="text"] { font: inherit; font-size: var(--size-label); color: var(--c-fg); background: none; border: 1px solid var(--c-line); border-radius: var(--r-tag); padding: var(--pad-tag); }
+.pg-tag { cursor: pointer; font-variant-numeric: tabular-nums; }
+.pg-tag:hover { border-color: var(--c-fg); }
+/* The field opens at the width of the tag it replaces and keeps it while typed in (the script sets it) */
+.menu input.pg-in[type="text"] { box-sizing: border-box; text-transform: none; letter-spacing: normal; }
+.menu input.pg-in.warn[type="text"] { color: var(--f-remove); border-color: var(--f-remove); }
+.swatch-pair { display: inline-flex; gap: 4px; }
+.swatch-pair span { width: var(--pair-swatch); height: var(--pair-swatch); border-radius: var(--r-tag); border: 1px solid var(--c-btn-line); }
+/* What floats in the menu: the colour picker and the date button's calendar */
+.cpick, .datecal { position: absolute; z-index: 20; width: min-content; padding: var(--float-pad); display: grid; gap: 10px; background: var(--sheet-bg); color: var(--c-fg); border: 1px solid var(--c-btn-line); border-radius: var(--r-small); }
+.datecal { gap: var(--cal-head-gap); }
+.cpick .hue { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; height: var(--cp-strip-h); margin: 0; border-radius: calc(var(--cp-strip-h) / 2); background: var(--cp-strip); }
+.cpick .hue::-webkit-slider-thumb { -webkit-appearance: none; width: var(--cp-thumb); height: var(--cp-thumb); border-radius: 50%; background: var(--cp-neon, #fff); border: 0; box-shadow: var(--knob-shadow); }
+.cpick .hue::-moz-range-thumb { width: var(--cp-thumb); height: var(--cp-thumb); box-sizing: border-box; border-radius: 50%; background: var(--cp-neon, #fff); border: 0; box-shadow: var(--knob-shadow); }
+.cpick .cp-pair { display: grid; gap: 6px; }
+.cpick .cp-row { display: flex; align-items: center; gap: 8px; }
+.cpick .cp-now { width: var(--cp-swatch); height: var(--cp-swatch); border-radius: var(--r-tag); border: 1px solid var(--c-btn-line); flex: none; }
+.cpick .cp-hex { font: inherit; text-transform: none; letter-spacing: normal; width: 9ch; padding: var(--pad-small); border: 1px solid var(--c-btn-line); border-radius: var(--r-small); background: transparent; color: var(--c-fg); cursor: text; }
