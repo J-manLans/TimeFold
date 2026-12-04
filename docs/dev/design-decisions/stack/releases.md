@@ -5,8 +5,6 @@ its signing key and its panel. The steps of a release are in `procedures/release
 
 ## The app reaches each machine as an installer from a GitHub release (2026-12-02)
 
-**Built by:** Reports, for the updater.
-
 **Decision:** the owner builds only on Linux. A release is made by pushing a version tag, such as `v0.2.0`; GitHub then
 builds the installers with Tauri's action, for Windows and for Linux, and puts them on a draft release on the repo's
 releases page. The owner reads the draft, tries its installer on one machine, then publishes it; every release is
