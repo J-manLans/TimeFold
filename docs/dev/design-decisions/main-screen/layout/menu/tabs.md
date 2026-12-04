@@ -92,8 +92,9 @@ right; the colour ring ties every profile to its figures instead.
 ## The Om tab shows the version (2026-11-28)
 
 **Decision:** the menu's last tab, **Om**, holds the app's version, "TimeFold 0.5.0", read from the app itself so it is
-never typed by hand, and under it one line: "Klicka in, klicka ut. Resten räknar TimeFold." Nothing else: no about or
-help pages. It is built as the other tabs are, with their fade and their sizes.
+never typed by hand, and under it one line: "Klicka in, klicka ut. Resten räknar TimeFold.", then the zoom's keys in the
+same look ("The app is zoomed as a whole"). Nothing else: no about or help pages. It is built as the other tabs are,
+with their fade and their sizes.
 
 **Why:** the version is wanted now and then, as after an update or when a fault is reported; a tab is built from what
 the menu already has, with no new button or popup, and is where the updater ("Reports") can say a new version is out.

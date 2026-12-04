@@ -11,7 +11,7 @@ the prompts show, the panel is solid, in the frost's tint made opaque. The dashb
 first. One centred prompt shows at a time, and each step fades out before the next fades in, 0.1 s each, so the two
 never show together; the two buttons leave at once, with no fade. First, two buttons in "Starta jobb"'s style, its
 height and font, each as wide as its words: **"Starta nytt"**, and **"Importera"**, showing its tip, "från fil", on
-hover and keyboard focus.
+hover and keyboard focus; under them, the zoom's keys ("The app is zoomed as a whole").
 
 **Starta nytt** makes the first profile at once, the one with the balance (janitor work), in its default colours ("Each
 profile carries its colours"), and then asks three things, with no fields: a lone blinking caret, the browser's own,
