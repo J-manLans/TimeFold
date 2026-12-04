@@ -19,8 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 7: Carry-over: its **Settle first**, which parts carry over, where the folder lives and what their general names
-are.
+Phase 7: Carry-over: the folder's setup with the flex bar as its first part, in vibe mode; then the next part the owner
+names.
 
 ## The phases
 
@@ -34,23 +34,24 @@ starts its code from the owner's cases ("Tests come first, from the owner's rule
 
 ### Phase 7: Carry-over
 
-**Produces:** a folder of TimeFold's general shapes, made for no project yet, that the owner's next project starts from.
-The first one in view is the owner's monthly budget, now an Excel sheet, but the folder is not shaped for it.
+**Produces:** `carry-over/`, a parts bin of TimeFold parts lifted out whole, each with its tests, its ties to TimeFold
+cut and marked, and a note, shown working in one gallery page; and the prompt for the owner's next project, the monthly
+budget first ("Parts are carried over whole, as a parts bin").
 
-**Settle first:** which parts carry over; where the folder lives (in this repo or a repository of its own, agreed before
-it is made); what the general names are once TimeFold's are gone. Candidates, not yet chosen: the flex bar as a plain
-over-and-under bar, settings that change from a date, the record with its safe save and daily copies, the design tokens
-and the look, the menu with its locked values, and the field for entering a length.
+**Settle first:** which parts, chosen one at a time by the owner. Candidates: the flex bar, settings that change from a
+date, the record with its safe save and daily copies, the design tokens and the look, the menu with its locked values,
+and the field for entering a length.
 
-1. Each chosen part lifted into the folder with its tests, its TimeFold names and rules taken out.
+1. `[written]` `[tests]` The folder's setup: its README, the gallery page and the test setup, with the flex bar as the
+   first part.
 2. A prompt in the same folder, written with the owner, describing the next project for the agent that starts it. It
    stays with the folder. For the budget, what the owner has said so far: income and expenses per month, with recurring
    items; the stock and fund portfolio, kept as holdings and their counts, valued by an "Uppdatera kurser" button that
    fetches prices with no login, saved as a dated snapshot per month, a failed price typed by hand; and a savings goal
    showing the monthly target and what was actually saved.
 
-**Done when:** the folder's tests pass on their own, nothing in its code names TimeFold's work, profiles or hours, the
-owner has read it through and knows what each part is for, and the prompt reads as the owner means it.
+**Done when:** every part the owner chose is in the folder, its tests passing and shown in the gallery; the owner has
+read each note and knows what the part is for; and the prompt reads as the owner means it.
 
 ### Phase 8: Wrap-up
 

@@ -8,6 +8,7 @@
     "start": "tauri dev --config src-tauri/tauri.dev.conf.json",
     "build": "vite build",
     "preview": "vite preview",
+    "gallery": "vite --config carry-over/vite.config.ts",
     "tauri": "tauri",
     "test": "vitest run --passWithNoTests && cargo test --manifest-path src-tauri/Cargo.toml",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",

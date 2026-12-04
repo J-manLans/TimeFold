@@ -83,6 +83,10 @@ title.
 - Tests come first, from the owner's rules
 - Code style
 
+**[Carry-over](code/carry-over.md)**
+
+- Parts are carried over whole, as a parts bin
+
 **The look (`code/look/`)**
 
 - [The scales](code/look/scales.md): The look is a few scales, picked in each part
