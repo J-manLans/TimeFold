@@ -19,8 +19,8 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 6: Reports: `v0.5.3` is released, and installed at home by the updater. Next at work: `v0.5.2` installed by hand,
-then the update to `v0.5.3` taken from the offer, the import seen and the report printed on Windows.
+Phase 6: Reports: `v0.5.3` is installed on both machines by the updater, and the record's new version imported on both.
+Next: the zoom; and at work, the report printed on Windows.
 
 ## The phases
 
@@ -38,27 +38,20 @@ starts its code from the owner's cases ("Tests come first, from the owner's rule
 
 **Settle first:** nothing is left.
 
-1. `[written]` `[tests]` `[seen: linux]` Clicks saved as the minute on the clock, first, so as few months as possible
-   have seconds in them. Once `v0.5.3` is installed at work, the owner sets to ":00" the seconds clicked before the
-   update, in an exported file imported on both.
-2. `[written]` `[tests]` The record's next version, both its additions at once, so both machines are updated once: the
-   owner's name, asked at the onboarding ("Ditt namn?") and a row or a clash at import; and the month the ceiling's
-   trend started in, kept by a prune ("Old history is pruned past three years"). Its onboarding is seen; the import is
-   not.
-3. `[written]` `[tests]` `[seen: linux]` The report's overview, its two columns, words and colours as drawn in the
+1. `[written]` `[tests]` `[seen: linux]` The report's overview, its two columns, words and colours as drawn in the
    prototype: name and month, the flex bar with its carried balance, the ceiling wheel and the ceiling's trend, hours
    per profile, with the pay kind in each account's heading; the days the balance moved, with flex days, the "rättad"
    tag and the "Små avvikelser" line. Printed on Windows too.
-4. `[written]` `[tests]` `[seen: linux]` The report's full lists, on pages of their own: janitor work and "Särskilda
+2. `[written]` `[tests]` `[seen: linux]` The report's full lists, on pages of their own: janitor work and "Särskilda
    uppdrag", a row per profile and day, with "rättad", the reasons and the totals, laid out and paged as in the
    prototype. Printed on Windows too.
-5. `[written]` `[tests]` `[seen: linux]` The updater, built in learning mode, then vibe mode: the signing key and its
-   secrets, the plugin, the build's signed installers and `latest.json`, and the offer on the menu's panel at start,
-   also from the refused newer record. Seen on Linux: `v0.5.3` offered to `v0.5.2` and installed through the password
-   box. On Windows too, and not yet seen anywhere: "Senare", a failed install and the newer record's "Installera".
-6. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
+3. `[written]` `[tests]` `[seen: linux]` `[seen: windows]` The updater, built in learning mode, then vibe mode: the
+   signing key and its secrets, the plugin, the build's signed installers and `latest.json`, and the offer on the menu's
+   panel at start, also from the refused newer record. Seen on both: `v0.5.3` offered to `v0.5.2` and installed. Not yet
+   seen anywhere: "Senare", a failed install and the newer record's "Installera".
+4. The zoom: the app zoomed as a whole, with Ctrl+/−, before the narrow window, since it moves when the sides stack and
    the window's least size.
-7. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
+5. The narrow window fine-tuned, every screen: until then it is only kept working. Seen so far, in the prototype: full
    time's calendar covers its date button.
 
 **Done when:** the owner sends a real month's report and it reads without explanation. Then the Excel backup goes, and

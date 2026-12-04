@@ -81,9 +81,6 @@ paper; or 8 pt reasons prove too small to read (9 pt was the next size to try).
 
 **Cases:**
 
-- A month whose lists each fit on one page: the overview, then both lists on page 2, each total as in the overview.
-- The totals do not fit under the last day: the last day and the totals are on the next page, under the headings.
-- A day with two profiles at the foot of a page, the second not fitting: the whole day is on the next page.
 - Janitor work ends on page 2 and "Särskilda uppdrag" on page 3: page 3's left column is empty, with no heading.
 - Organisationsutveckling, "rättad" and its hours on one row: the name is not cut.
 - A day with only an explanation: on grey, with no "rättad". A day with no reason: not on grey.

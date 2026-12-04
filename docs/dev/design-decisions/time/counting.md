@@ -32,8 +32,6 @@ calendar, and a period's edge would take hours from the wrong side.
 
 ## A click is saved as the minute on the clock (2026-12-01)
 
-**Built by:** Reports.
-
 **Decision:** a click saves the minute the clock shows, its seconds dropped: 15:40:50 is saved as 15:40:00. This holds
 for a start, a stop and both halves of a switch, and it is how a time set by the minute is saved ("A clicked handle
 steps by the minute"). The edit line's now is that minute too, so an entry dragged to now, or written against it, has no

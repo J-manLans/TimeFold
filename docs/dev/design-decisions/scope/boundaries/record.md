@@ -5,8 +5,7 @@ and is cited by its title.
 
 ## Handover between machines (2026-12-01)
 
-**Built by:** Reports, for the owner's name; and for the updater, which "Installera" starts for a file of a newer
-version.
+**Built by:** Reports, for the updater, which "Installera" starts for a file of a newer version.
 
 **Decision:** the record moves between the two machines by handover, a file the owner carries (for example by email to
 themselves). "Exportera" opens the system's save dialog, suggesting `TimeFold 2026-12-07 16.42.json` in Downloads, the
@@ -76,8 +75,6 @@ older than the local data: asking every time is simpler and always checked.
 **Revisit if:** the owner often ends up picking rows on both sides for the same day.
 
 ## Old history is pruned past three years (2026-12-01)
-
-**Built by:** Reports, for the month the trend started in.
 
 **Decision:** the record keeps a rolling window of three years, pruned automatically by default. "Historik" with "Rensa
 äldre än tre år automatiskt", a checkbox at the top of the menu's **Tid** tab ("The menu has tabs, with every value
