@@ -4,24 +4,6 @@ What is not decided, grouped under the phase that needs the answer, so a phase's
 entry: what is known, the options, the date raised, and **See:** the decisions it touches. An answered question leaves;
 its answer goes to `design-decisions/`. A question half answered stays with what is left of it.
 
-## Phase 8: Wrap-up
-
-### Where the starters' repository lives (2026-12-02)
-
-The starters leave `starters/` for a repository of their own. Open: where it lives and what it is called, and whether it
-is a plain repository, whose `starters/` a new project copies in, or a GitHub template holding what a set-up project
-begins with. A template's files land in the new project's first commit, where the starters must never be, and later
-changes to it reach no project already made.
-
-**See:** the starters, in `starters/`.
-
-### Which procedures served only the building (2026-12-02)
-
-The compaction drops what served only the building. Open: which files in `docs/dev/procedures/` a finished app still
-needs, and which go, with `git log` keeping them.
-
-**See:** the procedures, in `docs/dev/procedures/`.
-
 ## Later, phase not chosen
 
 ### A second profile with a balance (2026-11-26)

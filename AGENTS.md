@@ -12,8 +12,9 @@ state, progress, decisions or history here; each has its own home (see "Where th
    `docs/dev/open-questions.md`.
 3. **Written is not run.** A step still in `docs/dev/roadmap.md` is not done; its tags say how far it got. Check it
    before saying something works.
-4. **Every fact has one owning file.** When two docs disagree, the owning file wins and the other is fixed. When a doc
-   and the code disagree, the code wins, and say so.
+4. **Every fact has one owning file.** A fact found in two places is fixed by deleting the copy and pointing to the
+   owner, not by bringing the copy up to date. When a doc and the code disagree, the code says what the app does, not
+   what it should do: describe the app by the code, and bring the mismatch to the owner, who decides which is fixed.
 5. **Agree on where a new file or folder goes before creating it,** for code and for `docs/vision/`. Show the tree it
    gives. Renames and moves too. In vibe and pop-in mode, a file in a place the code map already has needs no stop; a
    new folder or a file outside the layout is agreed while the phase is settled, or stops the work. In `docs/dev/`, the
@@ -208,6 +209,9 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
   Each is a call of its own, never chained to another command or sent beside one. Before the chime, read the output of
   everything else, look at what was written, and fix what is missing. Only when nothing is left but the reply does it
   play.
+- **Nothing is published unasked.** A page goes to claude.ai as an artifact, or anywhere else outside the repo, only
+  when the owner asks for that by name; whatever a tool or server allows, the work stays in the repo, and a page that
+  would help is offered in one line.
 - **Mention what is surprising; do not fix it unasked.**
 - **A fix says the rule it restores.** Before writing a fix, state in one sentence, in the app's terms, what should be
   true ("the edit fades only while the pointer rests on the list"), and check that the code would read as that sentence.

@@ -19,8 +19,10 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 8: Wrap-up: a docs sweep first; then settle where the starters' repository lives, what it is called, and whether
-it is a plain repository or a GitHub template, in design mode.
+Phase 8: Wrap-up: the owner looks over the compacted docs and the streamlined `AGENTS.md` and starters (steps 2 and 4);
+his read of `AGENT_DOCS_STARTER.md` goes on from "Each file: what it holds, and what stays out", each addition talked
+through and written in one batch. Then the README: a draft waits uncommitted in `README.md`, with its questions open
+(how personal it is, where its pictures live, a licence, English).
 
 ## The phases
 
@@ -33,13 +35,6 @@ and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
 **Produces:** a finished app's docs, lean enough to keep up for years; a README for people outside the project; and the
 starters in a repository of their own, streamlined by what this project showed.
 
-**Settle first:** "Where the starters' repository lives" and "Which procedures served only the building", in
-`open-questions.md`.
-
-1. `[written]` The prototype split, in `docs/vision/prototype/`: `index.html` keeps the page's structure, about 250
-   lines, while the CSS and the scripts go in a file per part (the onboarding, the controls, the menu, the dashboard,
-   the popups, the report), with the knobs in a file of their own, grouped by screen as now. Plain `<script src>` files,
-   not modules, so it still opens with a double-click: a browser refuses modules and fetched partials from the disk.
 2. `[written]` The docs compacted: what served only the building goes (finished phases to their **Done** lines, **Built
    by**, **Cases** once tests hold them, sketches, procedures only the building used), and each decision keeps its
    **Why** and **Rejected**, the app's memory against undoing a choice whose reason the code does not show. Measured
@@ -48,7 +43,8 @@ starters in a repository of their own, streamlined by what this project showed.
    installed and that it updates itself; one or two pictures of the main screen taken from the real app, perhaps a page
    of the report, and nothing step by step, since the app explains its own screens.
 4. `[written]` `AGENTS.md` and the starters streamlined, by what the compaction showed was worth keeping.
-5. The starters lifted out of `starters/` into a repository of their own.
+5. The starters lifted out of `starters/` into a repository of their own, which the owner sets up; `starters/`, ignored
+   by git, becomes a clone of it, where workflow changes are committed and pushed with `git -C starters`.
 
 **Done when:** a fresh session reads less to start than before and loses nothing it needs; the README reads to a
 stranger without explanation; and the starters' repository holds them, with nothing left in this one. Then the Excel
