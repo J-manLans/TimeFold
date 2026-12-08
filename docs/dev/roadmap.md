@@ -19,10 +19,9 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 8: Wrap-up: the owner looks over the compacted docs and the streamlined `AGENTS.md` and starters (steps 2 and 4);
-his read of `AGENT_DOCS_STARTER.md` goes on from "Each file: what it holds, and what stays out", each addition talked
-through and written in one batch. Then the README: a draft waits uncommitted in `README.md`, with its questions open
-(how personal it is, where its pictures live, a licence, English).
+Phase 8: Wrap-up: the owner has read `AGENT_DOCS_STARTER.md` through; next the README (step 3): a draft waits
+uncommitted in `README.md`, with its questions open (how personal it is, where its pictures live, a licence, English).
+Then the starters' own repository (step 5).
 
 ## The phases
 
@@ -44,7 +43,14 @@ starters in a repository of their own, streamlined by what this project showed.
    of the report, and nothing step by step, since the app explains its own screens.
 4. `[written]` `AGENTS.md` and the starters streamlined, by what the compaction showed was worth keeping.
 5. The starters lifted out of `starters/` into a repository of their own, which the owner sets up; `starters/`, ignored
-   by git, becomes a clone of it, where workflow changes are committed and pushed with `git -C starters`.
+   by git, becomes a clone of it, where workflow changes are committed and pushed with `git -C starters`. `AGENTS.md`'s
+   "Starting a session" then gains the starters' pull: `git -C starters pull --ff-only`, the new commits named to the
+   owner, who decides what the project takes.
+6. A coverage and mutation sweep before `1.0.0`, over the whole codebase: `@vitest/coverage-v8` for lines and branches
+   reached, StrykerJS with its Vitest runner and `cargo-mutants` for whether breaking the code turns a test red. What
+   survives becomes tests or fixes. Both stay afterwards as scripts outside `tidy` and `test`: `npm run coverage`, and
+   `npm run mutants` limited to the core (the record and its save, the counting behind the balance, the edit line), run
+   before a refactor; where that rule lives once the step is done is settled when it is built.
 
 **Done when:** a fresh session reads less to start than before and loses nothing it needs; the README reads to a
 stranger without explanation; and the starters' repository holds them, with nothing left in this one. Then the Excel

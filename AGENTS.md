@@ -6,19 +6,20 @@ state, progress, decisions or history here; each has its own home (see "Where th
 ## Hard rules
 
 1. **Code is never committed before the owner says so.** A go to write it is not a go to commit it, except in vibe and
-   pop-in mode, which are that say-so; asking for the next change is that say-so for the code waiting from before. See
-   "Commits".
+   pop-in mode, which are that say-so; asking for the next change is that say-so for the code written earlier and still
+   uncommitted. See "Commits".
 2. **An open question is not a decision.** Something is decided when the owner says so. See
    `docs/dev/open-questions.md`.
-3. **Written is not run.** A step still in `docs/dev/roadmap.md` is not done; its tags say how far it got. Check it
-   before saying something works.
+3. **Written is not run.** A step still in `docs/dev/roadmap.md` is not done; its tags say how far it got (their meaning
+   heads the roadmap). Check it before saying something works.
 4. **Every fact has one owning file.** A fact found in two places is fixed by deleting the copy and pointing to the
    owner, not by bringing the copy up to date. When a doc and the code disagree, the code says what the app does, not
-   what it should do: describe the app by the code, and bring the mismatch to the owner, who decides which is fixed.
+   what it should do: describe the app by the code, and bring the mismatch to the owner, who decides which is fixed. How
+   it is kept: "Verify before asserting".
 5. **Agree on where a new file or folder goes before creating it,** for code and for `docs/vision/`. Show the tree it
    gives. Renames and moves too. In vibe and pop-in mode, a file in a place the code map already has needs no stop; a
    new folder or a file outside the layout is agreed while the phase is settled, or stops the work. In `docs/dev/`, the
-   agent's workspace, the agent places, moves and renames files itself, by "Where things go" and "How docs grow", and
+   agent's workspace, the agent places, moves and renames files itself, by "Where things go" and "How a doc grows", and
    reports the tree it gives.
 
 ## Doc map
@@ -59,12 +60,12 @@ map once it exists:
   again, and reaching the conclusion cost something. Each entry says what it was, why it ended, and what would change
   the verdict. Otherwise delete it and let `git log` keep it.
 
-## How docs grow
+## How a doc grows
 
 1. **One file.** Every collection (decisions, terms, ideas, the roadmap) starts as a single file.
 2. **A folder with a `README.md` index,** when a file is read every session and has grown past what a session should pay
    for. The README keeps what every session needs and says who reads what; the bodies move into files beside it.
-3. **A part splits again** when it passes its limit: into a folder with its name, holding the pieces cut by topic. The
+3. **A body splits again** when it passes its limit: into a folder with its name, holding the pieces cut by topic. The
    folder has no index of its own; the collection's README groups the pieces under the folder's name and still lists
    every title. The agent makes the cut as soon as it notices a file past its limit, at a docs sweep or in passing,
    without asking, and reports the new files and their sizes. A file near its limit is not mentioned. It is a structural
@@ -83,8 +84,8 @@ only the index.
 
 Scaled to the task:
 
-1. Always: this file, `docs/dev/roadmap.md` and `docs/dev/levels.md`. **Next** in the roadmap says what comes next, not
-   the branch name.
+1. Always: this file, `docs/dev/roadmap.md`, `docs/dev/levels.md` and `docs/dev/noticed-away.md`, whose items, if any,
+   are named to the owner before the task. **Next** in the roadmap says what comes next, not the branch name.
 2. Before a design opinion: `docs/vision/vision.md` (and for a look, `docs/vision/prototype/`),
    `docs/dev/design-decisions/README.md` and the area files the opinion touches, and `docs/dev/open-questions.md`.
 3. Before tuning the prototype or trying a change in it, in any design pass: `docs/dev/procedures/prototype.md`.
@@ -120,9 +121,9 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
 
 ## Commits
 
-- **Before a new change, the code waiting from before is committed,** or amended into its batch's commit, so each review
-  shows only what is new. The owner asking for the next change is his say-so; a question about the code waiting is not,
-  and "done" or "commit" is, with nothing new asked.
+- **Before a new change, the code written earlier and still uncommitted is committed,** or amended into its batch's
+  commit, so each review shows only what is new. The owner asking for the next change is his say-so; a question about
+  that code is not, and "done" or "commit" is, with nothing new asked.
 - **Docs are the agent's to commit; code waits for the owner,** except in vibe and pop-in mode (below). Docs not about
   code under review are committed when done, naming the files (`git commit -- <files>`), into the session's docs commit.
   Docs about code under review are staged and go in one commit with the code when the owner says commit. Work that is
@@ -150,8 +151,8 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
 ## How to work with the owner
 
 - **Five modes, switched by name.** The owner decides; the mode lasts until the owner names another ("learning mode for
-  Phase 3", "back to design mode"), and when it is unclear which applies, ask. The docs are the agent's to write in
-  every mode.
+  Phase 3", "back to design mode"), or until the job it was started for is done: the bug fixed, the phase built. When it
+  is unclear which applies, ask. The docs are the agent's to write in every mode.
   - **Design mode:** questions, decisions, the vision and the prototype; no code.
   - **Learning mode:** side by side, one step at a time, for a part the owner wants to understand; nothing committed
     unasked.
@@ -170,7 +171,8 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
   how deep: learning mode in a Noob area goes slower and deeper than in a Tinkerer one. In vibe mode the level shapes
   each batch's summary of what was built and why, and never stops the work. When a piece spans areas, the level of the
   area being explained applies, not the lowest. The list that makes the work reviewable is the same at every level. The
-  levels live in `docs/dev/levels.md`, gitignored, since they belong to a person, not the project.
+  levels live in `docs/dev/levels.md`, gitignored, since they belong to a person, not the project. Why: otherwise the
+  agent's picture of the owner is a silent guess; saying it makes it something both can see and correct.
   - _Setting:_ with no `docs/dev/levels.md`, copy `docs/dev/levels.example.md` to it and ask the owner to place himself
     per area, as a multiple-choice question per area with the three levels to tick (the question tool, where the agent
     has one), never as open text. A technology added later is asked once a decision settles it; one swapped out loses
@@ -187,16 +189,16 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
   is not a decision.
 - **An idea that comes back opens with a verdict:** bad, okay or good, as it stands, before anything else, so the owner
   knows whether to rethink it or only read what is added. The owner's own ideas too.
-- **Argue for the owner's hunch** before defending the proposal.
+- **Argue for the owner's hunch** before defending the proposal. Why: fluent reasoning is not experience.
 - **Make the work reviewable.** List each file touched and what changed, what was run and what was only read, and
   anything written against code that does not exist yet.
 - **Number what the owner must answer.** Once a topic is talked through, the concrete questions, borderline calls and
   choices left are a numbered list, never bullets, so the owner can reply "1. yes, 2. no". Numbering restarts with each
-  message. In a doc, a list whose numbers must last, such as the owner's faults, writes each number in bold on a bullet:
-  the formatter renumbers a numbered list when an item leaves.
+  message.
 - **Write on the owner's go.** While a topic is talked through, nothing is written: no code, no prototype, no docs. The
   agreed changes are held, and on the owner's go they are written in one batch, each file listed. The one exception:
-  before context runs short, write what is agreed so nothing said is lost, and say so.
+  before context runs short, write what is agreed so nothing said is lost, and say so. Why: an update per answer buries
+  the conversation in file lists and churns the same lines.
 - **While tuning, just change the code.** When the owner fine-tunes how something looks or feels, on a sketch, the
   prototype or in the app, the code holds the values meanwhile and the conversation the reasons, so no decision edits or
   commits between tweaks. Write the batch when the owner settles it ("that feels good", "keep it"), before switching
@@ -211,20 +213,24 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
   play.
 - **Nothing is published unasked.** A page goes to claude.ai as an artifact, or anywhere else outside the repo, only
   when the owner asks for that by name; whatever a tool or server allows, the work stays in the repo, and a page that
-  would help is offered in one line.
+  would help is offered in one line. Why: a page put up unasked is found later with no one able to say who made it or
+  why, and it drifts from the repo's copy.
 - **Mention what is surprising; do not fix it unasked.**
 - **A fix says the rule it restores.** Before writing a fix, state in one sentence, in the app's terms, what should be
   true ("the edit fades only while the pointer rests on the list"), and check that the code would read as that sentence.
   Then search for every other place the sentence must hold, such as each copy of the same look or each element of the
   same kind, and fix the rule there too, or write it once where they all share it. If the fix needs an "except when…",
   or it is the second fix for the same problem, stop: undo the last attempt, ask what the behaviour is for, and look for
-  a sentence with no exceptions. The owner's words describe what he saw, not the fix.
+  a sentence with no exceptions. The owner's words describe what he saw, not the fix. Why: taken literally, each report
+  of a symptom adds a special case; the robust fix comes from asking what the behaviour is for.
 - **Think from the user's side.** Before proposing something, go through it as each person it affects, second-hand users
   too, such as someone who only reads what it produces. They know only what they can see, not the docs or how it was
   built. Say briefly in the proposal what they would understand and do. If it does not make sense to them, rethink it;
-  don't patch it with more rules or pass the problem to the owner as a question.
+  don't patch it with more rules or pass the problem to the owner as a question. Why: a proposal can fit every rule and
+  still make no sense to the person who meets it.
 - **Build with what is already there.** Before building a part, look for how the app already does the same kind of
-  thing, and for the platform's own element for it (a `<dialog>` for a popup), and use that.
+  thing, and for the platform's own element for it (a `<dialog>` for a popup), and use that. Why: built one part at a
+  time, each session solves a job afresh, and the same job done two ways costs a later rewrite.
 - **Docstrings say what a thing is and does,** and read correctly when the work is finished: no "for now", no "until
   phase N". Work still to do goes in a searchable `# TODO` or `# NOTE`.
 - **The docs sweep:** when the owner signals the session is ending ("see you tomorrow", "I need to think about this", a
@@ -233,12 +239,13 @@ Cite a decision by its title, "in `design-decisions/`", not by line or file.
 
 ## Commands, and what each kind of change runs
 
-| Change                                         | Run                                         |
-| ---------------------------------------------- | ------------------------------------------- |
-| Docs only                                      | `npx prettier --write` on the changed files |
-| The interface (`src/`, `tests/`, their config) | `npm run tidy`, then `npm test`             |
-| The Rust half (`src-tauri/`)                   | `npm run tidy`                              |
-| Before a commit with code                      | `npm run tidy` and `npm test`, both passing |
+| Change                                         | Run                                                                 |
+| ---------------------------------------------- | ------------------------------------------------------------------- |
+| Docs only                                      | `npx prettier --write` on the changed files                         |
+| The starters (`starters/`, ignored by git)     | `npx prettier --ignore-path /dev/null --write` on the changed files |
+| The interface (`src/`, `tests/`, their config) | `npm run tidy`, then `npm test`                                     |
+| The Rust half (`src-tauri/`)                   | `npm run tidy`                                                      |
+| Before a commit with code                      | `npm run tidy` and `npm test`, both passing                         |
 
 `tidy` is safe to run at any time: it formats, applies only fixes that cannot change behaviour, and fails on anything
 left. Save open files first.

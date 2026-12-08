@@ -11,7 +11,7 @@ What a docs sweep checks and how it reports. Read when the owner says yes to one
 3. New terms.
 4. Anything in the wrong file by "Where things go" in `AGENTS.md`, `AGENTS.md` itself included: the steps of a job, a
    mode or a routine belong in `procedures/`.
-5. Sizes, by "How docs grow" in `AGENTS.md`.
+5. Sizes, by "How a doc grows" in `AGENTS.md`.
 6. The ideas: built ones move to decisions, dropped ones go.
 7. The friction, as counts by kind with a fix for each.
 
