@@ -7,11 +7,13 @@ say over them, is in `AGENTS.md`; how commits are made in them is under "Commits
 ## Design mode
 
 Questions, decisions, the vision, building and tuning the prototype; no code. A rethink of the design runs in it, and so
-does the design pass for a screen the prototype does not show. Spitball before verdicts, and before lists: one topic at
-a time as a conversation; say what you are thinking and ask one open question. A phase's design pass opens with what is
-left of its **Settle first** as a numbered list of headings, the quickest decision first, so the owner can pick by their
-energy. Each new part's design pass also asks, before it is decided, whether the part could stand alone in a setup and
-how hard that would be ("The app for the whole school", in `codebase-ideas.md`).
+does every design pass. A **design pass** is a short stretch of design mode once the build has started, for one thing:
+settling a phase before it is built, or drawing and tuning a screen the prototype does not show. Talk a topic through
+before verdicts and before lists: one topic at a time as a conversation; say what you are thinking and ask one open
+question. A phase's design pass opens with what is left of its **Settle first** as a numbered list of headings, the
+quickest decision first, so the owner can pick by their energy. Each new part's design pass also asks, before it is
+decided, whether the part could stand alone in a setup and how hard that would be ("The app for the whole school", in
+`codebase-ideas.md`).
 
 ## Learning mode
 
@@ -37,8 +39,8 @@ not invent a look.
 
 Each batch with a screen ends with a short list of what to check by eye in the running app. Afterwards the owner goes by
 look and feel, and tunes a part's steps in its component or a scale in `design-tokens.css`, or asks the agent for
-anything bigger. Vibe mode ends when the phase or step it was started for is built; the review that follows is learning
-mode, tuning included ("While tuning, just change the code", in `AGENTS.md`), until the owner names another mode.
+anything bigger. Vibe mode ends when the phase or step it was started for is built. The owner reviews it when they
+choose, and what the review turns up decides what comes next.
 
 ## Pop-in mode
 
