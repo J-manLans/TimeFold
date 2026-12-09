@@ -47,10 +47,11 @@ Linux").
 - **Phase 6: Reports.** The monthly report to the boss as a PDF, its overview and full lists; the updater that brings
   each version to both machines; clicks saved as the minute; the owner's name in the record; the app zoomed as a whole.
   Done when the owner read November's report through and it needed no explanation. Released as `v0.5.4`.
-- **Phase 7: Carry-over.** `carry-over/`, a parts bin of TimeFold parts lifted out whole for the owner's next projects:
-  the flex bar, the record's file work, the ceiling wheel, settings from a date, the fields, the calendar and the locked
-  value, each with its tests, its `PLUG:` marks and a note, shown working in one gallery; and the budget's opening
-  prompt. The owner's read of the notes and the prompt comes when the budget starts. No release: the app did not change.
+- **Phase 7: Carry-over.** A parts bin, now in the `modules` repository's `tauri-svelte/timefold-carry-over/`, of
+  TimeFold parts lifted out whole for the owner's next projects: the flex bar, the record's file work, the ceiling
+  wheel, settings from a date, the fields, the calendar and the locked value, each with its tests, its `PLUG:` marks and
+  a note, shown working in one gallery; and the budget's opening prompt. The owner's read of the notes and the prompt
+  comes when the budget starts. No release: the app did not change.
 - **Phase 8: Wrap-up.** The docs compacted and `AGENTS.md` streamlined; a README and the MIT licence; the starters in
   their own repository, `agent-docs-starter`; the coverage and mutation tools, `npm run coverage` and `npm run mutants`,
   with the tests the sweep found missing and when a test earns its place. Released as `v1.0.0`.

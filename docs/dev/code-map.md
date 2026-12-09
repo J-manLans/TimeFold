@@ -55,13 +55,6 @@ several test files share, such as a sound record and `RUNS`, how many cases ever
   `capabilities/`: what the interface may ask of the Rust half and its plugins.
 - `icons/`: made from `icons/icon.svg`, the only one drawn by hand, with `npx tauri icon src-tauri/icons/icon.svg`.
 
-## The carry-over: `carry-over/`
-
-TimeFold parts copied out whole for a next project ("Parts are carried over whole, as a parts bin", in
-`design-decisions/`): a folder per part, with its tests and a `NOTE.md` naming its `PLUG:` marks; `gallery/`, the page
-`npm run gallery` opens on port 5174 with `carry-over/vite.config.ts`, showing each part working. Its tests run in
-`npm test`, the record's Rust ones from `carry-over/record/rust/`; the app's build never reads it.
-
 ## Configuration at the root
 
 `package.json` (the scripts), Prettier's and ESLint's config, `vite.config.ts` (the dev server, the aliases `$lib` and

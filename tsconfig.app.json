@@ -19,12 +19,5 @@
     /* $lib is src/lib and $tests is tests, as in vite.config.ts */
     "paths": { "$lib/*": ["./src/lib/*"], "$tests/*": ["./tests/*"] }
   },
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.js",
-    "src/**/*.svelte",
-    "tests/**/*.ts",
-    "carry-over/**/*.ts",
-    "carry-over/**/*.svelte"
-  ]
+  "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte", "tests/**/*.ts"]
 }

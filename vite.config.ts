@@ -18,8 +18,8 @@ export default defineConfig({
   build: {
     cssTarget: ['chrome123', 'safari17.5'],
   },
-  // npm run coverage: which lines and branches of the app's logic the tests reach. Components are checked by hand, and
-  // the carry-over's parts are copies of the app's, so neither is counted
+  // npm run coverage: which lines and branches of the app's logic the tests reach. Components are checked by hand, so
+  // they are not counted
   test: {
     coverage: {
       provider: 'v8',

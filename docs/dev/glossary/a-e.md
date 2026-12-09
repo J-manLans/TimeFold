@@ -22,9 +22,9 @@ never picked; only the hue is.
 **Case.** A concrete example agreed with the owner, given this, expect that, waiting under its decision until it becomes
 a test.
 
-**Carry-over.** The parts bin in `carry-over/`: TimeFold parts copied out whole for the owner's next projects, each with
-its tests, a `NOTE.md`, and a `PLUG:` mark at each place it was tied to TimeFold, saying what it expects there ("Parts
-are carried over whole, as a parts bin", in `design-decisions/`).
+**Carry-over.** The parts bin in the `modules` repository's `tauri-svelte/timefold-carry-over/`: TimeFold parts copied
+out whole for the owner's next projects, each with its tests, a `NOTE.md`, and a `PLUG:` mark at each place it was tied
+to TimeFold, saying what it expects there ("Parts are carried over whole, as a parts bin", in `design-decisions/`).
 
 **Ceiling.** The hours all profiles without expected hours may add up to together, over a month: full time minus
 janitor's expected hours, for each weekday of the month. Each month counts only its own hours; nothing carries. Never

@@ -7,8 +7,8 @@ the owner's rules", in `design-decisions/`.
 ## When to run what
 
 - **`npm run coverage`** after a part is built: which lines and branches of `src/lib`'s TypeScript no test reaches.
-  Components are not counted, since they are checked by hand, nor the carry-over, whose parts are copies. The summary
-  prints in the terminal; the file-by-file report is `coverage/index.html`.
+  Components are not counted, since they are checked by hand. The summary prints in the terminal; the file-by-file
+  report is `coverage/index.html`.
 - **`npm run mutants`** before a refactor of the core and again after it, so a refactor never quietly loses what the
   tests held. The core is the record and its save, the counting behind the balance, and the edit line, named in
   `stryker.config.json`, then the Rust file work, `disk.rs`, named in the script. StrykerJS takes about 10 minutes and
