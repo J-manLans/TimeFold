@@ -96,6 +96,7 @@ Scaled to the task:
 6. Before a release: `docs/dev/procedures/release.md`.
 7. At a docs sweep: `docs/dev/procedures/docs-sweep.md`.
 8. Before reading code: the code map.
+9. Before a refactor of the core, or checking a built part's tests: `docs/dev/procedures/testing.md`.
 
 ## Where things go
 
