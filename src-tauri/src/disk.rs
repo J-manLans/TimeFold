@@ -189,6 +189,26 @@ mod tests {
     }
 
     #[test]
+    fn a_record_that_is_there_but_cannot_be_read_is_an_error_not_an_empty_record() {
+        let folder = tempdir().unwrap();
+        // A folder where the record should be: it exists, and reading it fails
+        let record = folder.path().join("record.json");
+        fs::create_dir(&record).unwrap();
+
+        assert!(read_text(&record).is_err());
+    }
+
+    #[test]
+    fn a_copies_folder_that_cannot_be_listed_is_an_error_not_an_empty_list() {
+        let folder = tempdir().unwrap();
+        // A file where the copies folder should be: it exists, and listing it fails
+        let copies = folder.path().join("copies");
+        fs::write(&copies, OLD).unwrap();
+
+        assert!(list_copies(&copies).is_err());
+    }
+
+    #[test]
     fn reading_a_file_gives_its_text() {
         let folder = tempdir().unwrap();
         let record = folder.path().join("record.json");

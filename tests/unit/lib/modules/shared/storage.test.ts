@@ -161,4 +161,12 @@ describe('the copy before an import is named by the local day and time', () => {
 
     expect(rust).toHaveBeenCalledWith('copy_record_now', { stamp: '2026-12-07_1642' })
   })
+
+  it('writes the hour and minute with two digits each, so the names sort by time: 09:05 is _0905', async () => {
+    rust.mockResolvedValue(undefined)
+
+    await copyRecordNow(new Date(2026, 11, 7, 9, 5))
+
+    expect(rust).toHaveBeenCalledWith('copy_record_now', { stamp: '2026-12-07_0905' })
+  })
 })
