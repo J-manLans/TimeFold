@@ -474,6 +474,173 @@ describe("a clicked handle's pill steps by the minute", () => {
   })
 })
 
+describe('a step meets the same walls as a drag, and does nothing where there is no handle', () => {
+  it('does nothing before a forgotten entry is placed, nor on the end of a running one', () => {
+    const unplaced = openGap({ from: t('11:40'), to: t('13:05') }, [], 'p1', t('17:00'))
+    const running = openLine(live('20:00', '20:30'), [], t('20:30'), true)
+
+    expect(stepHandle(unplaced, 'start', 1)).toBe(unplaced)
+    expect(stepHandle(running, 'end', -1)).toBe(running)
+  })
+
+  it('stops each handle a minute short of the other: 10:00–10:02 steps to 10:01 and no further', () => {
+    const line = openLine(span('10:00', '10:02'), [], t('17:00'))
+    const start = stepHandle(stepHandle(line, 'start', 1), 'start', 1)
+    const end = stepHandle(stepHandle(line, 'end', -1), 'end', -1)
+
+    expect([start.start, end.end]).toEqual([t('10:01'), t('10:01')])
+  })
+
+  it('refuses a step into the break, the tag red, and the next step that fits clears it', () => {
+    const line = drag(openLine(span('10:00', '11:00', { breakMinutes: 30 }), [], t('17:00')), 'start', t('10:30'))
+    const refused = stepHandle(line, 'start', 1)
+    const back = stepHandle(refused, 'start', -1)
+
+    expect([refused.start, refused.refused]).toEqual([t('10:30'), true])
+    expect([back.start, back.refused]).toEqual([t('10:29'), false])
+  })
+
+  it("keeps the first part a minute when the last is under one: 10:00–11:00:30, the gap's start stepped back stops at 10:01", () => {
+    const line = openLine(span('10:00', '11:00:30'), [], t('17:00'))
+    let gap = clickMiddle(drag(drag(line, 'start', t('10:05')), 'end', t('10:55')))
+    for (let i = 0; i < 5; i++) gap = stepHandle(gap, 'end', 1)
+    for (let i = 0; i < 6; i++) gap = stepHandle(gap, 'start', -1)
+
+    expect([gap.mode, times([{ from: gap.start, to: gap.end }])]).toEqual(['gap', ['10:01–11:00']])
+  })
+
+  it("keeps the last part a minute when the first is under one: 09:59:30–11:00, the gap's end stepped on stops at 10:59", () => {
+    const line = openLine(span('09:59:30', '11:00'), [], t('17:00'))
+    let gap = clickMiddle(drag(drag(line, 'start', t('10:05')), 'end', t('10:55')))
+    for (let i = 0; i < 5; i++) gap = stepHandle(gap, 'start', -1)
+    for (let i = 0; i < 6; i++) gap = stepHandle(gap, 'end', 1)
+
+    expect([gap.mode, times([{ from: gap.start, to: gap.end }])]).toEqual(['gap', ['10:00–10:59']])
+  })
+})
+
+describe('a drag meets the walls the decisions name, the original and the entry’s own ends among them', () => {
+  /** A drag held, not let go */
+  function held(state: LineState, grip: Grip, to: number): LineState {
+    const grabbed = grab(state, grip)
+    return grabbed ? dragTo(state, grabbed, to) : state
+  }
+
+  it("stops an entry moved clear of 08:00–10:00 at the original's end, as at a neighbour: dragged to 09:00, its start holds at 10:00", () => {
+    const moved = drag(drag(openLine(span('08:00', '10:00'), [], t('17:00')), 'end', t('13:00')), 'start', t('11:00'))
+
+    expect(held(moved, 'start', t('09:00')).start).toBe(t('10:00'))
+  })
+
+  it("stops one moved clear the other way at the original's start: dragged to 09:00, its end holds at 08:00", () => {
+    const moved = drag(drag(openLine(span('08:00', '10:00'), [], t('17:00')), 'start', t('05:00')), 'end', t('06:00'))
+
+    expect(held(moved, 'end', t('09:00')).end).toBe(t('08:00'))
+  })
+
+  it("keeps the first part a mark long when the last is under a minute: 10:00–11:00:30, the gap's start dragged to 09:00 stops at 10:05", () => {
+    const line = openLine(span('10:00', '11:00:30'), [], t('17:00'))
+    const gap = drag(clickMiddle(drag(drag(line, 'start', t('10:20')), 'end', t('10:55'))), 'end', t('11:00'))
+
+    expect(held(gap, 'start', t('09:00')).start).toBe(t('10:05'))
+  })
+
+  it("keeps the last part a mark long when the first is under a minute: 09:59:30–11:00, the gap's end dragged to 12:00 stops at 10:55", () => {
+    const line = openLine(span('09:59:30', '11:00'), [], t('17:00'))
+    const gap = drag(clickMiddle(drag(drag(line, 'start', t('10:05')), 'end', t('10:40'))), 'start', t('10:00'))
+
+    expect(held(gap, 'end', t('12:00')).end).toBe(t('10:55'))
+  })
+
+  it("snaps a gap's edge onto the entry's own odd start: 10:02–11:00, dragged to 10:02:30, lands on 10:02", () => {
+    const line = openLine(span('10:02', '11:00'), [], t('17:00'))
+    const gap = clickMiddle(drag(drag(line, 'start', t('10:20')), 'end', t('10:40')))
+
+    expect(held(gap, 'start', t('10:02:30')).start).toBe(t('10:02'))
+  })
+
+  it('clears the red tag on a drag that fits', () => {
+    const line = drag(openLine(span('10:00', '11:00', { breakMinutes: 30 }), [], t('17:00')), 'start', t('10:30'))
+    const refused = stepHandle(line, 'start', 1)
+
+    expect([refused.refused, held(refused, 'start', t('10:20')).refused]).toEqual([true, false])
+  })
+})
+
+describe('a forgotten entry opens on its gap and is placed only on free time up to now', () => {
+  /** The free time 11:40–13:05 between two entries of another profile, now at `now` */
+  const between = (now = '17:00', to = '13:05'): LineState =>
+    openGap(
+      { from: t('11:40'), to: t(to) },
+      [span('08:00', '11:40', { profile: 'p2' }), span(to, '16:00', { profile: 'p2' })],
+      'p1',
+      t(now),
+    )
+
+  it('opens on the gap centred and filling 65% of the line, unplaced, nothing red', () => {
+    const line = between()
+    const width = (t('13:05') - t('11:40')) / 0.65
+    const centre = (t('11:40') + t('13:05')) / 2
+
+    expect(line).toMatchObject({ placing: true, isNew: true, mode: 'shorten', refused: false })
+    expect(line.entry).toMatchObject({ id: '', start: t('11:40'), stop: t('11:40') })
+    expect(line.view.from).toBeCloseTo(centre - width / 2)
+    expect(line.view.to).toBeCloseTo(centre + width / 2)
+  })
+
+  it('places at now, not after it', () => {
+    expect([place(between('12:30'), t('12:30')).placing, place(between('12:30'), t('12:31')).placing]).toEqual([
+      false,
+      true,
+    ])
+  })
+
+  it("places on a neighbour's very end or start, which is free time", () => {
+    expect([place(between(), t('11:40')).placing, place(between(), t('13:05')).end]).toEqual([false, t('13:05')])
+  })
+
+  it('places nothing in free time under 5 minutes, and something in 5', () => {
+    expect([
+      place(between('17:00', '11:44'), t('11:42')).placing,
+      place(between('17:00', '11:45'), t('11:42')).placing,
+    ]).toEqual([true, false])
+  })
+})
+
+describe("the line's colours show what is kept, added and cut, a joined neighbour's own time included", () => {
+  it("shows a forgotten entry docked onto the next of its profile as added, the neighbour's time kept", () => {
+    const gap = openGap(
+      { from: t('11:40'), to: t('13:05') },
+      [span('08:00', '11:40'), span('13:05', '16:00')],
+      'p1',
+      t('17:00'),
+    )
+
+    expect(colours(place(gap, t('12:55')))).toEqual(['add 12:35–13:05', 'keep 13:05–16:00'])
+  })
+
+  it('shows a joined neighbour trimmed from its start in red: 08:00–09:00 taken in, the start dragged to 08:30', () => {
+    const joined = drag(
+      drag(openLine(span('10:00', '11:00'), [span('08:00', '09:00')], t('17:00')), 'start', t('09:00')),
+      'start',
+      t('08:30'),
+    )
+
+    expect(colours(joined)).toEqual(['cut 08:00–08:30', 'keep 08:30–09:00', 'add 09:00–10:00', 'keep 10:00–11:00'])
+  })
+
+  it("shows a filled gap's edge dragged past the entry as added, the gap filled and the rest grey", () => {
+    const line = openLine(span('08:00', '12:00'), [], t('17:00'))
+    const filled = pickProfile(clickMiddle(drag(drag(line, 'start', t('09:50')), 'end', t('10:00'))), 'p2')
+
+    expect(colours(drag(filled, 'start', t('07:45')))).toEqual([
+      'add 07:45–08:00',
+      'fill 08:00–10:00',
+      'grey 10:00–12:00',
+    ])
+  })
+})
+
 describe("the line's view fits what is being edited", () => {
   it('gives a 2 h entry a view of about 3 h', () => {
     const view = openLine(span('08:00', '10:00'), [], t('17:00')).view
