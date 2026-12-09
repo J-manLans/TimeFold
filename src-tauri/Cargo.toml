@@ -2,6 +2,7 @@
 name = "timefold"
 version = "0.5.4"
 description = "TimeFold: flex time and hours per kind of work"
+license = "MIT"
 edition = "2024"
 rust-version = "1.90"
 
