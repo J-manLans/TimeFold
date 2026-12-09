@@ -12,6 +12,8 @@ Dimmed colour, Docking, Dropdown, Entry, Entry line, Errand, Expected hours.
 Handover, Hue (a profile's), Light sweep, Lit, Locked panel, Month, Month line, Month nav, Motion (Animerat, Stilla),
 Neon, Onboarding, Opening figures, Overview.
 
-**[P–Z](p-z.md):** Padlock, Pay estimate, Pay kind, Peek, Pointer light, Profile, Prototype, Prune, Reason (an edit's),
-Recovery screen, Release, Report, Scale (and step), Settings file, Shared look, Sketch, Small deviations, Spill (a
-break's), Stacked, Standing (a profile's), Surface, Tidsram, Tip, Today's pie, Type set, Walk (an entry).
+**[P–R](p-r.md):** Padlock, Pay estimate, Pay kind, Peek, Pointer light, Profile, Prototype, Prune, Reason (an edit's),
+Recovery screen, Release, Report.
+
+**[S–Z](s-z.md):** Scale (and step), Settings file, Shared look, Sketch, Small deviations, Spill (a break's), Stacked,
+Standing (a profile's), Surface, Survivor, Tidsram, Tip, Today's pie, Type set, Walk (an entry).

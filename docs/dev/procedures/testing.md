@@ -34,7 +34,7 @@ version is raised.
 
 ## Reading a survivor
 
-A survivor is a small change to the code that no test noticed. Each is one of three:
+Each **Survivor** (in the glossary) is one of three:
 
 1. **A missing test.** A decision, or the docstring of the code it changed, states what the code should do, no test
    checks it, and the test earns its place ("Tests come first, from the owner's rules"): write it from that rule, named

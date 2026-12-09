@@ -36,13 +36,6 @@ app starting at login into the tray only, through Tauri's autostart plugin (the 
 `~/.config/autostart/` on Linux). On GNOME, tray icons need an extension. Mainly a way for the owner to learn the
 process; the app gains little ("A plain window app", in `design-decisions/`).
 
-## Winding the wheel back by dragging
-
-**Returns when:** the peek on the ceiling wheel proves unclear in use ("The ceiling wheel", in `design-decisions/`).
-
-Grab the wheel and drag backwards: the ring unwinds as far as the drag goes, down to an empty wheel, and springs back to
-full on release. It would replace the hover peek on the same wheel, and adds the month building up as it winds.
-
 ## An English translation
 
 **Returns when:** someone who does not read Swedish wants to use the app ("The app is in Swedish", in
@@ -50,30 +43,6 @@ full on release. It would replace the hover peek on the same wheel, and adds the
 
 The interface and the report in English beside Swedish, chosen per machine like the theme. The name, TimeFold, is
 English already.
-
-## A second line beside the focus rings
-
-**Returns when:** a profile's colour is hard to see as a focus ring, as a pale hue on the light controls side may be.
-
-The focus rings wear where the profile on screen stands ("Each profile carries its colours"), and some colours barely
-show on some surfaces. Measured over 36 hues, the share of bases and neons under 3:1: on the light controls side 28 and
-23 of 36 (worst 1.38 and 1.00), on the light dashboard 6 and 12, on the dark controls 0 and 4, on the dark dashboard 0
-and 3. No light background helps: the palest bases would need one brighter than white. What works is a thin second line
-beside the coloured ring, and it must follow the surface, not the theme: dark on the light controls side, where the pale
-colours fail, and light on the three dark surfaces, where the dark ones do; the other theme's controls background gives
-the two colours. It cannot be a box-shadow, which would replace the start button's running ring while it has focus, and
-an element has only one outline.
-
-## A copy when the day changes while the app runs
-
-**Returns when:** the app is left running across days, so the daily copies thin out.
-
-The day's copy is made at start, from a file that has just passed the check ("The record is one JSON file"). An app left
-running past midnight makes no copy for the new day until it is started again. The fix needs no question to the owner,
-since a copy costs nothing and an identical one is dropped: at the first save after the date changes, the app hands Rust
-its own record from memory, valid by construction, to write as the day's copy. Not built: the owner closes the app every
-evening, and it would be a second way of making copies for a case that barely happens. Rejected for it: an offer on the
-prune line ("no copy today, make one?"), a question whose only answer is yes.
 
 ## The app for the whole school
 

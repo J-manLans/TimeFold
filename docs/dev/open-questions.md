@@ -12,8 +12,10 @@ Janitor is the only profile with expected hours, and so the only balance ("The o
 owner's record shows Utveckling steadily near 60% of the ceiling, so it could have expected hours of its own and flex as
 janitor does, rather than be counted against the ceiling. It would undo "janitor is the only balance": the ceiling would
 be what is left after both, the report would carry a second balance, and the screen a second bar, or one bar following
-the profile on screen as the wheel does. Not in Phase 4, which is built on one balance. Open: whether it is wanted, and
-in which phase.
+the profile on screen as the wheel does. Not in Phase 4, which is built on one balance. The owner waits to see whether
+the case comes: the development work may instead merge into janitor's, with more expected hours and a higher salary,
+which the app already takes as new values from a date and needs no second balance. Open: whether it is wanted, and in
+which phase.
 
 **See:** The other profiles share a ceiling; Profiles label the hours; The flex bar; A report covers one month.
 
@@ -59,6 +61,7 @@ full time; and whether there is a roster with longer days, or the law's 8 h appl
 A bug that shows once, on a real day, leaves no trail unless the app writes one as it runs. Options: a small permanent
 log of key events (opening the record, each save, each error) in the app's data folder, kept short like the daily
 copies; or no permanent log, only temporary logging added during a hunt (`procedures/debugging.md`). Lean, the agent's:
-the small permanent log, since a time tracker's worst bugs, such as a lost entry, are the rare ones.
+the small permanent log, since a time tracker's worst bugs, such as a lost entry, are the rare ones. The owner leans the
+same way, as a decision and a phase of its own later, not now.
 
 **See:** Rust touches the disk; TypeScript knows the record; The record is one JSON file.

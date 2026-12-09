@@ -19,14 +19,14 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-The `v1.0.0` release, by `procedures/release.md`, the phase's branch merged first; then the Excel backup goes. No phase
-follows on this roadmap.
+Nothing planned: the app is finished at `v1.0.0`, and the owner's Excel backup is gone, kept beside it until the two
+agreed to the minute. New work opens a phase of its own, from `codebase-ideas.md` or `open-questions.md`.
 
 ## The phases
 
-Every phase is done; work after `1.0.0` opens a phase of its own. The owner keeps the Excel file as a backup until
-`1.0.0`. Every phase starts its code from the owner's cases ("Tests come first, from the owner's rules"), and tests
-animation on Linux early ("Tauri, desktop on Windows and Linux").
+Every phase is done; work after `1.0.0` opens a phase of its own. Every phase starts its code from the owner's cases
+("Tests come first, from the owner's rules"), and tests animation on Linux early ("Tauri, desktop on Windows and
+Linux").
 
 ## Done
 
@@ -53,7 +53,7 @@ animation on Linux early ("Tauri, desktop on Windows and Linux").
   prompt. The owner's read of the notes and the prompt comes when the budget starts. No release: the app did not change.
 - **Phase 8: Wrap-up.** The docs compacted and `AGENTS.md` streamlined; a README and the MIT licence; the starters in
   their own repository, `agent-docs-starter`; the coverage and mutation tools, `npm run coverage` and `npm run mutants`,
-  with the tests the sweep found missing and when a test earns its place. Its release, `v1.0.0`, is **Next**.
+  with the tests the sweep found missing and when a test earns its place. Released as `v1.0.0`.
 
 ## Not on this roadmap
 
