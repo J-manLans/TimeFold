@@ -11,6 +11,7 @@ import {
   dragTo,
   fittedView,
   grab,
+  isChanged,
   keptMinutes as keptMinutesOf,
   leaving,
   letGo,
@@ -357,6 +358,13 @@ describe('the break is a wall, and divided it goes to the larger part first', ()
   it('gives 08:00–12:00 with 30 min, a gap at 10:00–10:40, all 30 on 08:00–10:00', () => {
     const line = openLine(span('08:00', '12:00', { breakMinutes: 30 }), [], t('17:00'))
     const gap = clickMiddle(drag(drag(line, 'start', t('10:00')), 'end', t('10:40')))
+
+    expect(breakShares(gap)).toEqual([30, 0])
+  })
+
+  it('gives the break to the earlier part when the two are as long: 08:00–12:00 with 30 min, a gap at 09:30–10:30', () => {
+    const line = openLine(span('08:00', '12:00', { breakMinutes: 30 }), [], t('17:00'))
+    const gap = clickMiddle(drag(drag(line, 'start', t('09:30')), 'end', t('10:30')))
 
     expect(breakShares(gap)).toEqual([30, 0])
   })
@@ -746,6 +754,54 @@ describe('the break tag is red only at its limit', () => {
     const gap = clickMiddle(drag(drag(line, 'start', t('08:40')), 'end', t('09:40')))
 
     expect(breakShares(drag(gap, 'start', t('08:30')))).toEqual([30, 20])
+  })
+})
+
+describe('what the line shows while a move is under way, and what counts as a change', () => {
+  /** A drag held, not let go */
+  function held(state: LineState, grip: Grip, to: number): LineState {
+    const grabbed = grab(state, grip)
+    return grabbed ? dragTo(state, grabbed, to) : state
+  }
+
+  it('counts a break set to the length it had as no change, and another length as one', () => {
+    const line = openLine(span('10:00', '11:00', { breakMinutes: 20 }), [], t('17:00'))
+
+    expect([isChanged(setBreak(line, 20) ?? line), isChanged(setBreak(line, 25) ?? line)]).toEqual([false, true])
+  })
+
+  it('fits the original too while the entry overlaps it: 08:00–10:00 moved to 07:00–09:00 fits 07:00–10:00', () => {
+    const moved = drag(drag(openLine(span('08:00', '10:00'), [], t('17:00')), 'start', t('07:00')), 'end', t('09:00'))
+    const width = (t('10:00') - t('07:00')) / 0.65
+    const centre = (t('07:00') + t('10:00')) / 2
+
+    expect(moved.view.from).toBeCloseTo(centre - width / 2)
+    expect(moved.view.to).toBeCloseTo(centre + width / 2)
+  })
+
+  it("keeps a filled gap's edges a mark apart, as any entry's, and empties it when the entry's own profile is picked", () => {
+    const line = openLine(span('08:00', '12:00'), [], t('17:00'))
+    const filled = pickProfile(clickMiddle(drag(drag(line, 'start', t('09:50')), 'end', t('10:00'))), 'p2')
+    const pushed = drag(filled, 'end', t('09:50'))
+    const emptied = pickProfile(filled, 'p1')
+
+    expect([pushed.end, pushed.fill]).toEqual([t('09:55'), 'p2'])
+    expect([emptied.fill, colours(emptied)]).toEqual([
+      null,
+      ['keep 08:00–09:50', 'cut 09:50–10:00', 'keep 10:00–12:00'],
+    ])
+  })
+
+  it("outlines the part a let go would leave: the first, with the gap's end at the entry's end", () => {
+    const pulled = held(made(), 'end', t('13:00'))
+
+    expect(times([leaving(pulled, 'end') ?? { from: 0, to: 0 }])).toEqual(['08:00–09:50'])
+  })
+
+  it('outlines the part not dragged when the edges meet: the last, with the start dragged onto the end', () => {
+    const meeting = held(made(), 'start', t('10:00'))
+
+    expect(times([leaving(meeting, 'start') ?? { from: 0, to: 0 }])).toEqual(['10:00–12:00'])
   })
 })
 

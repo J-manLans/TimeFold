@@ -15,16 +15,17 @@ drawn as the tag. A break set there comes off as any added break does: the entry
 before ("Time away is a gap or an added break"). The break is a wall too: a handle stops where the time kept could no
 longer hold the break, and while a handle sits at that limit the tag that holds it is red, text and border. An entry
 divided in two ("A gap divides an entry"), at the click that makes the gap, carries its break whole on the larger part
-if it fits there; if not, the break fills the larger part and the rest goes to the other. Each part owns its own break,
-as each is saved as an entry of its own: its tag shows and sets that part's break alone, never the sum, and a part with
-none offers its own "Lägg till paus". While neither tag has been set, the split is the app's: a drag leaves the break
-where it is while it fits, and only what no longer fits spills to the other part, following the handle through its snaps
-and steps, so a part may hold nothing but break and read 0:00; the wall is then the two parts together. A length kept in
-either tag, by Enter, sets both parts' breaks where they stand, even a length unchanged; Esc sets nothing. From then on
-neither spills, and the wall holds per part. With the gap filled by another profile, the parts' tags show grey and
-cannot be clicked, since the parts are no longer what is in colour, and the new entry has no break until it is saved and
-opened again; breaks not yet set still spill as its edges are dragged. When the gap is left, the break is the parts' sum
-and no longer set, so a new gap splits it afresh. Joined with a neighbour, the tag shows the breaks' sum.
+(on the earlier one, left of the gap, when the two are as long) if it fits there; if not, the break fills the larger
+part and the rest goes to the other. Each part owns its own break, as each is saved as an entry of its own: its tag
+shows and sets that part's break alone, never the sum, and a part with none offers its own "Lägg till paus". While
+neither tag has been set, the split is the app's: a drag leaves the break where it is while it fits, and only what no
+longer fits spills to the other part, following the handle through its snaps and steps, so a part may hold nothing but
+break and read 0:00; the wall is then the two parts together. A length kept in either tag, by Enter, sets both parts'
+breaks where they stand, even a length unchanged; Esc sets nothing. From then on neither spills, and the wall holds per
+part. With the gap filled by another profile, the parts' tags show grey and cannot be clicked, since the parts are no
+longer what is in colour, and the new entry has no break until it is saved and opened again; breaks not yet set still
+spill as its edges are dragged. When the gap is left, the break is the parts' sum and no longer set, so a new gap splits
+it afresh. Joined with a neighbour, the tag shows the breaks' sum.
 
 **Why:** a break found after stop is set where the entry is fixed, seeing the whole entry. Each part owning its break
 matches what a save makes, an entry per part with its own break, and the number clicked is the number in the field. The
