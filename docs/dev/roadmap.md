@@ -19,28 +19,14 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 8: Wrap-up: its **Done when** to check with the owner; then the Excel backup goes, and the app is `1.0.0`.
+The `v1.0.0` release, by `procedures/release.md`, the phase's branch merged first; then the Excel backup goes. No phase
+follows on this roadmap.
 
 ## The phases
 
-Phase 8 is the last on the roadmap; work after `1.0.0` opens a phase of its own. The owner keeps the Excel file as a
-backup until `1.0.0`. Every phase starts its code from the owner's cases ("Tests come first, from the owner's rules"),
-and tests animation on Linux early ("Tauri, desktop on Windows and Linux").
-
-### Phase 8: Wrap-up
-
-**Produces:** a finished app's docs, lean enough to keep up for years; a README for people outside the project; and the
-starters in a repository of their own, streamlined by what this project showed.
-
-2. `[written]` The docs compacted: what served only the building goes (finished phases to their **Done** lines, **Built
-   by**, **Cases** once tests hold them, sketches, procedures only the building used), and each decision keeps its
-   **Why** and **Rejected**, the app's memory against undoing a choice whose reason the code does not show. Measured
-   before the decisions themselves are trimmed.
-3. `[written]` `AGENTS.md` and the starters streamlined, by what the compaction showed was worth keeping.
-
-**Done when:** a fresh session reads less to start than before and loses nothing it needs; the README reads to a
-stranger without explanation; and the starters' repository holds them, with nothing left in this one. Then the Excel
-backup goes, and the app is `1.0.0`.
+Every phase is done; work after `1.0.0` opens a phase of its own. The owner keeps the Excel file as a backup until
+`1.0.0`. Every phase starts its code from the owner's cases ("Tests come first, from the owner's rules"), and tests
+animation on Linux early ("Tauri, desktop on Windows and Linux").
 
 ## Done
 
@@ -65,6 +51,9 @@ backup goes, and the app is `1.0.0`.
   the flex bar, the record's file work, the ceiling wheel, settings from a date, the fields, the calendar and the locked
   value, each with its tests, its `PLUG:` marks and a note, shown working in one gallery; and the budget's opening
   prompt. The owner's read of the notes and the prompt comes when the budget starts. No release: the app did not change.
+- **Phase 8: Wrap-up.** The docs compacted and `AGENTS.md` streamlined; a README and the MIT licence; the starters in
+  their own repository, `agent-docs-starter`; the coverage and mutation tools, `npm run coverage` and `npm run mutants`,
+  with the tests the sweep found missing and when a test earns its place. Its release, `v1.0.0`, is **Next**.
 
 ## Not on this roadmap
 
