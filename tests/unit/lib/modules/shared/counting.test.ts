@@ -16,6 +16,8 @@ import {
   shownMinutes,
   shownSeconds,
   timeOfDay,
+  trendSince,
+  trendStart,
 } from '$lib/modules/shared/counting'
 import {
   FIRST_REASONS,
@@ -623,4 +625,175 @@ describe("the ceiling's trend moves only when a month ends, by that month's hour
     },
     Math.max(5000, RUNS),
   )
+})
+
+/** The janitor beside development and support work, from 16 November, with only the janitor's opening. Used by the tests below */
+function shared(entries: Entry[]): TimeRecord {
+  return { ...record(entries), profiles: [{ ...JANITOR, flexDays: [] }, DEV, SUPPORT] }
+}
+
+describe('expected hours are those of the latest setting in force, on weekdays only', () => {
+  it('owes nothing on a Sunday', () => {
+    expect(expectedSecondsOn('2026-11-22', JANITOR)).toBe(0)
+  })
+
+  it('takes the latest setting, whatever order the settings are listed in', () => {
+    const listed: Profile = {
+      ...JANITOR,
+      expectedMinutes: [
+        { from: '2026-09-01', minutes: 300 },
+        { from: '2026-01-01', minutes: 360 },
+      ],
+    }
+
+    expect([expectedSecondsOn('2026-08-31', listed), expectedSecondsOn('2026-11-16', listed)]).toEqual([
+      6 * HOUR,
+      5 * HOUR,
+    ])
+  })
+})
+
+describe('a balance counts only its own profile, from its first opening on', () => {
+  it('refuses a profile the record does not have', () => {
+    expect(() => balance(record([]), 'p9', '2026-11-16')).toThrow('No profile p9')
+  })
+
+  it("counts each profile's own openings and work, and expects hours only of the profile that has them", () => {
+    const r = shared([work('2026-11-16', 7, 'p1'), work('2026-11-16', 2, 'p2')])
+    r.openings.push({ profile: 'p2', day: '2026-11-16', balanceMinutes: 100 })
+
+    expect([balance(r, 'p1', '2026-11-16'), balance(r, 'p2', '2026-11-16')]).toEqual([1 * HOUR, 100 * 60 + 2 * HOUR])
+  })
+
+  it('counts nothing before the earliest opening, whatever order the openings are listed in', () => {
+    const r = record([work('2026-11-13', 7, 'p1'), work('2026-11-16', 7, 'p1')])
+    r.openings = [
+      { profile: 'p1', day: '2026-11-18', balanceMinutes: 0 },
+      { profile: 'p1', day: '2026-11-16', balanceMinutes: 60 },
+      { profile: 'p1', day: '2026-11-17', balanceMinutes: 0 },
+    ]
+
+    expect(balance(r, 'p1', '2026-11-20')).toBe(2 * HOUR)
+  })
+
+  it('counts all the work of a profile with no opening', () => {
+    expect(balance(shared([work('2026-11-16', 2, 'p2')]), 'p2', '2026-11-16')).toBe(2 * HOUR)
+  })
+
+  it('adds an opening’s seconds, and leaves out an opening dated after the last day counted', () => {
+    const r = record([], 10)
+    r.openings[0].seconds = 30
+    r.openings.push({ profile: 'p1', day: '2026-11-20', balanceMinutes: 60 })
+
+    expect(balance(r, 'p1', '2026-11-17')).toBe(10 * 60 + 30)
+  })
+
+  it("counts ahead only to the profile's own flex days on screen, not another's", () => {
+    const r = shared([work('2026-12-01', 2, 'p2')])
+    r.profiles[0].flexDays = ['2026-12-11']
+
+    expect(balanceOnScreen(r, 'p2', '2026-11-17')).toBe(0)
+  })
+})
+
+describe('the ceiling belongs to the janitor, the profile with expected hours, wherever it is listed', () => {
+  it('counts the other work against 2 h a weekday, with the janitor listed after it', () => {
+    const r = shared([work('2026-11-16', 2, 'p2')])
+    r.profiles.reverse()
+
+    expect([ceilingMonth(r, '2026-11-16'), ceilingTrend(r, '2026-12-05'), trendStart(r, '2026-12-05')]).toEqual([
+      { ceiling: 42 * HOUR, pieces: [{ profile: 'p2', seconds: 2 * HOUR }], used: 2 * HOUR },
+      2 * HOUR - 42 * HOUR,
+      '2026-11-01',
+    ])
+  })
+
+  it('has no ceiling and no trend without a janitor, and still lists the work', () => {
+    const r = shared([work('2026-11-16', 2, 'p2')])
+    r.profiles = [DEV]
+
+    expect([ceilingMonth(r, '2026-11-16'), ceilingTrend(r, '2026-12-05'), trendStart(r, '2026-12-05')]).toEqual([
+      { ceiling: 0, pieces: [{ profile: 'p2', seconds: 2 * HOUR }], used: 2 * HOUR },
+      0,
+      null,
+    ])
+    expect(trendSince(r, '2026-12-05')).toBeNull()
+  })
+
+  it('has no trend before anything is opened or worked', () => {
+    const r = record([])
+    r.openings = []
+
+    expect([ceilingTrend(r, '2026-12-05'), trendStart(r, '2026-12-05')]).toEqual([0, null])
+  })
+
+  it('takes a day before every full time setting at the earliest one, whatever order they are listed in', () => {
+    const r = record([])
+    r.fullTime = [
+      { from: '2026-12-01', minutes: 480 },
+      { from: '2026-11-20', minutes: 420 },
+    ]
+
+    expect(ceilingMonth(r, '2026-11-16').ceiling).toBe(21 * HOUR)
+  })
+})
+
+describe("the ceiling's hours lie in the order worked, whatever order the entries are listed in", () => {
+  it("puts Monday's support hour before Wednesday's development hour, and leaves the janitor's out", () => {
+    const r = shared([work('2026-11-18', 1, 'p2'), work('2026-11-16', 1, 'p3'), work('2026-11-16', 6, 'p1')])
+
+    expect(ceilingMonth(r, '2026-11-16').pieces).toEqual([
+      { profile: 'p3', seconds: 1 * HOUR },
+      { profile: 'p2', seconds: 1 * HOUR },
+    ])
+  })
+
+  it('joins hours of one profile, one after another, into one piece', () => {
+    const r = shared([work('2026-11-16', 1, 'p2'), work('2026-11-17', 2, 'p2')])
+
+    expect(ceilingMonth(r, '2026-11-16').pieces).toEqual([{ profile: 'p2', seconds: 3 * HOUR }])
+  })
+})
+
+describe("the trend starts in the month of the record's first day", () => {
+  it('is the earliest opening, whatever order the openings are listed in', () => {
+    const r = record([])
+    r.openings = [
+      { profile: 'p1', day: '2026-12-03', balanceMinutes: 0 },
+      { profile: 'p1', day: '2026-11-16', balanceMinutes: 0 },
+    ]
+
+    expect(trendStart(r, '2027-01-10')).toBe('2026-11-01')
+  })
+
+  it('is the first other work when there is no opening, whatever order the entries are listed in', () => {
+    const r = shared([work('2026-12-02', 1, 'p2'), work('2026-11-17', 1, 'p2')])
+    r.openings = []
+
+    expect(trendStart(r, '2027-01-10')).toBe('2026-11-01')
+  })
+
+  it("carries a frozen trend only from the first day's opening", () => {
+    const r = record([])
+    r.openings = [
+      { profile: 'p1', day: '2026-12-01', balanceMinutes: 0, trendSeconds: HOUR },
+      { profile: 'p1', day: '2026-11-16', balanceMinutes: 0 },
+    ]
+
+    expect(ceilingTrend(r, '2026-12-05')).toBe(-42 * HOUR)
+  })
+})
+
+describe('the pay estimate counts hours at their rate on every day of the month, and on none outside it', () => {
+  it('gives 2 × 24 € for an hour on 1 and on 30 November, not those on 31 October or 1 December', () => {
+    const r = shared([
+      work('2026-10-31', 1, 'p2'),
+      work('2026-11-01', 1, 'p2'),
+      work('2026-11-30', 1, 'p2'),
+      work('2026-12-01', 1, 'p2'),
+    ])
+    r.profiles[1] = { ...DEV, pay: [{ from: '2026-01-01', kind: 'rate', amount: 24 }] }
+
+    expect(payEstimate(r, '2026-11-16')).toBe(48)
+  })
 })
