@@ -12,16 +12,21 @@ built wait in the **Cases** line of the decision they mainly check. Tests are na
 cites its decision by title only when its name cannot carry the reason. Where rules meet in orders no case plans for, as
 on the entry line, a property test states the rules that must always hold and fast-check tries random sequences of moves
 against them, each failure it shrinks kept as a unit test; `FC_RUNS` raises its runs for a deeper hunt. What cannot be
-tested automatically, such as how something looks, is checked by hand under the phase's **Done when**.
+tested automatically, such as how something looks, is checked by hand under the phase's **Done when**. A test earns its
+place when a plausible mistake would break a rule that someone running the app would mind, and would not show at once on
+screen. A mutant that survives is a place to look, not a test owed.
 
 **Why:** the rules come from the owner's working day, and a red test proves the rule is understood before the code
-exists. Keeping cases under their decision means they change with it, and nothing agreed in talk is lost before its
+exists. Kept to the tests that earn their place, the suite stays one a refactor can lean on without paying for checks of
+what no one would break or everyone would see; the app is public, so someone in another time zone counts as much as the
+owner. Keeping cases under their decision means they change with it, and nothing agreed in talk is lost before its
 phase.
 
 **Rejected:** tests written after the code: they tend to check what the code does, not what the owner meant. A separate
 file of cases grouped by module: the modules do not exist yet, and the cases would drift from their rules. A sign-off
 checklist for cases: the workflow must not become a bottleneck. Every test citing its decision: a well-named test
-already says its rule.
+already says its rule. A test for every surviving mutant a decision covers: the mutation score became the aim, and the
+suite grew checks of what no plausible mistake would break.
 
 **Revisit if:** writing the cases first slows the work more than it saves.
 
