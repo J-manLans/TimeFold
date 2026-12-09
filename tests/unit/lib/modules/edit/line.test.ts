@@ -641,6 +641,114 @@ describe("the line's colours show what is kept, added and cut, a joined neighbou
   })
 })
 
+describe('a neighbour let go is a wall again, and a join moves the wall to the next entry out', () => {
+  /** A drag held, not let go */
+  function held(state: LineState, grip: Grip, to: number): LineState {
+    const grabbed = grab(state, grip)
+    return grabbed ? dragTo(state, grabbed, to) : state
+  }
+
+  it("stops at the next entry out once a neighbour is taken in: 08:00–09:00 joined, the start holds at 07:00's end", () => {
+    const line = openLine(
+      span('10:00', '11:00'),
+      [span('06:00', '07:00', { profile: 'p2' }), span('08:00', '09:00')],
+      t('17:00'),
+    )
+    const joined = drag(line, 'start', t('09:00'))
+
+    expect(held(joined, 'start', t('06:30')).start).toBe(t('07:00'))
+  })
+
+  it('stops at the next entry out after, the same way', () => {
+    const line = openLine(
+      span('10:00', '11:00'),
+      [span('12:00', '13:00'), span('14:00', '15:00', { profile: 'p2' })],
+      t('17:00'),
+    )
+    const joined = drag(line, 'end', t('12:00'))
+
+    expect(held(joined, 'end', t('15:30')).end).toBe(t('14:00'))
+  })
+
+  it('lets a neighbour after go when the handle is dragged back past it, and it is a wall again', () => {
+    const joined = drag(openLine(span('10:00', '11:00'), [span('12:00', '13:00')], t('17:00')), 'end', t('12:00'))
+    const released = drag(joined, 'end', t('11:30'))
+
+    expect([joined.end, released.end, released.joinsAfter]).toEqual([t('13:00'), t('11:30'), []])
+    expect(held(released, 'end', t('12:30')).end).toBe(t('12:00'))
+  })
+
+  it('lets a neighbour after go whole when the start walks past it, and it is a wall behind', () => {
+    const docked = drag(openLine(span('10:00', '11:00'), [span('11:30', '12:00')], t('17:00')), 'end', t('11:30'))
+    const walked = drag(drag(docked, 'end', t('13:00')), 'start', t('12:30'))
+
+    expect([walked.start, walked.joinsAfter]).toEqual([t('12:30'), []])
+    expect(held(walked, 'start', t('11:45')).start).toBe(t('12:00'))
+  })
+
+  it('lets a neighbour before go whole when the end walks past it, and it is a wall ahead', () => {
+    const docked = drag(openLine(span('10:00', '11:00'), [span('09:00', '09:30')], t('17:00')), 'start', t('09:30'))
+    const walked = drag(drag(docked, 'start', t('08:00')), 'end', t('08:30'))
+
+    expect([walked.end, walked.joinsBefore]).toEqual([t('08:30'), []])
+    expect(held(walked, 'end', t('09:15')).end).toBe(t('09:00'))
+  })
+
+  it('takes its original back when moved clear to the left and let go on its start: 05:00–06:00 back to 08:00 is 05:00–10:00', () => {
+    const moved = drag(drag(openLine(span('08:00', '10:00'), [], t('17:00')), 'start', t('05:00')), 'end', t('06:00'))
+
+    expect(times(resultParts(drag(moved, 'end', t('08:00'))))).toEqual(['05:00–10:00'])
+  })
+})
+
+describe('the break tag is red only at its limit', () => {
+  it('is not red with room to spare: 10:00–11:00 with 30 min', () => {
+    expect(atLimit(openLine(span('10:00', '11:00', { breakMinutes: 30 }), [], t('17:00')))).toBe(false)
+  })
+
+  it('is not red on an entry of 0 minutes with no break', () => {
+    expect(atLimit(openLine(span('10:00', '10:00'), [], t('17:00')))).toBe(false)
+  })
+
+  it('is red when both parts together hold nothing but break: 08:00–10:00 with 50 min, parts of 40 and 10', () => {
+    const line = openLine(span('08:00', '10:00', { breakMinutes: 50 }), [], t('17:00'))
+    const gap = drag(clickMiddle(drag(drag(line, 'start', t('08:40')), 'end', t('09:40'))), 'end', t('09:50'))
+
+    expect([gap.mode, breakShares(gap), atLimit(gap, 0), atLimit(gap, 1)]).toEqual(['gap', [40, 10], true, true])
+  })
+
+  it('takes a length as long as the time kept, and refuses a minute more', () => {
+    const line = openLine(span('10:00', '11:00'), [], t('17:00'))
+
+    expect([setBreak(line, 60)?.breakSet, setBreak(line, 61)]).toEqual([60, null])
+  })
+
+  it('clears the red when a break that fits is set, or a profile picked', () => {
+    const line = drag(openLine(span('10:00', '11:00', { breakMinutes: 30 }), [], t('17:00')), 'start', t('10:30'))
+    const refused = stepHandle(line, 'start', 1)
+
+    expect([refused.refused, setBreak(refused, 20)?.refused, pickProfile(refused, 'p2').refused]).toEqual([
+      true,
+      false,
+      false,
+    ])
+  })
+
+  it('clears the red when a set part takes a break that fits', () => {
+    const gap = made()
+    const refused = { ...gap, refused: true }
+
+    expect(setBreak(refused, 10, 0)?.refused).toBe(false)
+  })
+
+  it('spills from the first part to the last when the first shrinks: 40 and 10, the first cut to 30 min, 30 and 20', () => {
+    const line = openLine(span('08:00', '10:00', { breakMinutes: 50 }), [], t('17:00'))
+    const gap = clickMiddle(drag(drag(line, 'start', t('08:40')), 'end', t('09:40')))
+
+    expect(breakShares(drag(gap, 'start', t('08:30')))).toEqual([30, 20])
+  })
+})
+
 describe("the line's view fits what is being edited", () => {
   it('gives a 2 h entry a view of about 3 h', () => {
     const view = openLine(span('08:00', '10:00'), [], t('17:00')).view
