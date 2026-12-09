@@ -1,6 +1,6 @@
 [package]
 name = "timefold"
-version = "0.5.4"
+version = "1.0.0"
 description = "TimeFold: flex time and hours per kind of work"
 license = "MIT"
 edition = "2024"

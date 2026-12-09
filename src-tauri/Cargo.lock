@@ -4015,7 +4015,7 @@ dependencies = [
 
 [[package]]
 name = "timefold"
-version = "0.5.4"
+version = "1.0.0"
 dependencies = [
  "log",
  "serde",
