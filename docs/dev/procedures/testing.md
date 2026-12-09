@@ -21,9 +21,10 @@ first, from the owner's rules", in `design-decisions/`.
 
 A survivor is a small change to the code that no test noticed. Each is one of three:
 
-1. **A missing test.** A decision, or the docstring of the code it changed, states what the code should do, and no test
-   checks it: write the test from that rule, named for it, as any test is. Sunday owing nothing, when only Saturday was
-   tested, is one.
+1. **A missing test.** A decision, or the docstring of the code it changed, states what the code should do, no test
+   checks it, and the test earns its place ("Tests come first, from the owner's rules"): write it from that rule, named
+   for it, as any test is. Sunday owing nothing, when only Saturday was tested, is one. A stated rule whose test would
+   not earn its place is left, as an equivalent survivor is.
 2. **Equivalent.** No test could tell the change apart, since the code behaves the same either way: a fallback for a
    list that is never missing, a guard a later step repeats, a sort of what is already in order, an error's message no
    one reads. It is left, and named in the commit message by kind.
