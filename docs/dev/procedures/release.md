@@ -13,26 +13,28 @@ the app is finished and the Excel backup goes.
 
 ## Steps
 
-1. **Raise the version on the phase branch, in all three places,** to the same number:
+1. **At a phase's end, the tests are checked** on what the phase's branch changed, by "At a phase's end" in
+   `procedures/testing.md`; what it finds is written before the version is raised. A patch between phases skips it.
+2. **Raise the version on the phase branch, in all three places,** to the same number:
    - `package.json`: `"version"`; then `npm install` copies it into `package-lock.json` and changes nothing else (not
      `npm update`, which would move packages to newer versions)
    - `src-tauri/tauri.conf.json`: `"version"`
    - `src-tauri/Cargo.toml`: `version` under `[package]`; `Cargo.lock` follows on the next build
-2. **Check and commit:** `npm run tidy` and `npm test` pass, then a commit named after the version, such as "Version
+3. **Check and commit:** `npm run tidy` and `npm test` pass, then a commit named after the version, such as "Version
    0.1.0", pushed with the branch.
-3. **The branch is merged.** Its pull request is merged into `main` with rebase, and `main` is pulled:
+4. **The branch is merged.** Its pull request is merged into `main` with rebase, and `main` is pulled:
    `git switch main && git pull --rebase`. The version goes in with the branch. The pull comes before the tag: without
    it the tag lands on the last release's code.
-4. **Tag and push the tag:** `git tag v0.1.0`, then `git push origin v0.1.0`. This starts the build.
-5. **Watch the build** on the repo's Actions page. It first checks that the tag and the three versions agree, then
+5. **Tag and push the tag:** `git tag v0.1.0`, then `git push origin v0.1.0`. This starts the build.
+6. **Watch the build** on the repo's Actions page. It first checks that the tag and the three versions agree, then
    builds on Windows and on Linux, each in about ten to fifteen minutes.
-6. **Read the draft:** on the releases page, the draft "TimeFold v0.1.0" holds the installers: for Windows a
+7. **Read the draft:** on the releases page, the draft "TimeFold v0.1.0" holds the installers: for Windows a
    `-setup.exe` and an `.msi`, for Linux a `.deb`, an `.rpm` and an `.AppImage`; each with its signature, a `.sig`; and
    `latest.json`, the file the updater reads. Only the owner sees a draft.
-7. **Try it on one machine** from the draft: on Windows the `-setup.exe` (the `.msi`, with admin rights, only if it
+8. **Try it on one machine** from the draft: on Windows the `-setup.exe` (the `.msi`, with admin rights, only if it
    fails, and never both on one machine), on Linux the `.deb`. A newer installer updates the program in place and leaves
    the record, its copies and the settings untouched.
-8. **Publish:** "Publish release" on the draft. Every release is published: the updater sees only published ones. Then
+9. **Publish:** "Publish release" on the draft. Every release is published: the updater sees only published ones. Then
    the other machine installs it through the app's offer.
 
 ## Within a phase
