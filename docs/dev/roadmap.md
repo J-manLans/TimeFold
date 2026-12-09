@@ -19,9 +19,7 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 8: Wrap-up: the README (step 3) is written, under the MIT licence, its two pictures still to take: the main screen
-and perhaps a report page, from the dev app with a made-up record, into `docs/images/`. Then the starters' own
-repository (step 5).
+Phase 8: Wrap-up: the coverage and mutation sweep before `1.0.0`.
 
 ## The phases
 
@@ -38,17 +36,8 @@ starters in a repository of their own, streamlined by what this project showed.
    by**, **Cases** once tests hold them, sketches, procedures only the building used), and each decision keeps its
    **Why** and **Rejected**, the app's memory against undoing a choice whose reason the code does not show. Measured
    before the decisions themselves are trimmed.
-3. `[written]` A `README.md` for people outside the project, a front page written for developers curious about the
-   workflow, in the owner's voice, in English: a vibe-coding experiment with design discipline, then what the app is for
-   and who it is for, links into the docs that held the work, how it is installed and that it updates itself; one or two
-   pictures of the main screen from the dev app with a made-up record, perhaps a page of the report, and nothing step by
-   step, since the app explains its own screens.
-4. `[written]` `AGENTS.md` and the starters streamlined, by what the compaction showed was worth keeping.
-5. The starters lifted out of `starters/` into a repository of their own, which the owner sets up; `starters/`, ignored
-   by git, becomes a clone of it, where workflow changes are committed and pushed with `git -C starters`. `AGENTS.md`'s
-   "Starting a session" then gains the starters' pull: `git -C starters pull --ff-only`, the new commits named to the
-   owner, who decides what the project takes.
-6. A coverage and mutation sweep before `1.0.0`, over the whole codebase: `@vitest/coverage-v8` for lines and branches
+3. `[written]` `AGENTS.md` and the starters streamlined, by what the compaction showed was worth keeping.
+4. A coverage and mutation sweep before `1.0.0`, over the whole codebase: `@vitest/coverage-v8` for lines and branches
    reached, StrykerJS with its Vitest runner and `cargo-mutants` for whether breaking the code turns a test red. What
    survives becomes tests or fixes. Both stay afterwards as scripts outside `tidy` and `test`: `npm run coverage`, and
    `npm run mutants` limited to the core (the record and its save, the counting behind the balance, the edit line), run
