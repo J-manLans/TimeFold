@@ -64,6 +64,8 @@ TimeFold parts copied out whole for a next project ("Parts are carried over whol
 
 ## Configuration at the root
 
-`package.json` (the scripts), Prettier's and ESLint's config, `vite.config.ts` (the dev server, and the aliases `$lib`
-and `$tests`, also in `tsconfig.app.json`), `svelte.config.js` and the `tsconfig` files. `.github/workflows/release.yml`
-builds the installers from a pushed version tag (`docs/dev/procedures/release.md`).
+`package.json` (the scripts), Prettier's and ESLint's config, `vite.config.ts` (the dev server, the aliases `$lib` and
+`$tests`, also in `tsconfig.app.json`, and what `npm run coverage` counts), `stryker.config.json` (the files
+`npm run mutants` mutates on the TypeScript side; the Rust side's file is named in the script), `svelte.config.js` and
+the `tsconfig` files. `.github/workflows/release.yml` builds the installers from a pushed version tag
+(`docs/dev/procedures/release.md`).
