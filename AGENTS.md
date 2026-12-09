@@ -85,7 +85,9 @@ only the index.
 Scaled to the task:
 
 1. Always: this file, `docs/dev/roadmap.md`, `docs/dev/levels.md` and `docs/dev/noticed-away.md`, whose items, if any,
-   are named to the owner before the task. **Next** in the roadmap says what comes next, not the branch name.
+   are named to the owner before the task. **Next** in the roadmap says what comes next, not the branch name. Then
+   `git -C starters pull --ff-only`, which never merges: it stops, losing nothing, if local changes clash. Anything new
+   is named to the owner, a commit a line, and the owner decides what the project takes into its own docs.
 2. Before a design opinion: `docs/vision/vision.md` (and for a look, `docs/vision/prototype/`),
    `docs/dev/design-decisions/README.md` and the area files the opinion touches, and `docs/dev/open-questions.md`.
 3. Before tuning the prototype or trying a change in it, in any design pass: `docs/dev/procedures/prototype.md`.
