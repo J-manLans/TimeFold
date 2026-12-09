@@ -19,7 +19,7 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 8: Wrap-up: the coverage and mutation sweep before `1.0.0`.
+Phase 8: Wrap-up: the coverage and mutation sweep before `1.0.0`, at the edit line.
 
 ## The phases
 
@@ -39,9 +39,9 @@ starters in a repository of their own, streamlined by what this project showed.
 3. `[written]` `AGENTS.md` and the starters streamlined, by what the compaction showed was worth keeping.
 4. A coverage and mutation sweep before `1.0.0`, over the whole codebase: `@vitest/coverage-v8` for lines and branches
    reached, StrykerJS with its Vitest runner and `cargo-mutants` for whether breaking the code turns a test red. What
-   survives becomes tests or fixes. Both stay afterwards as scripts outside `tidy` and `test`: `npm run coverage`, and
-   `npm run mutants` limited to the core (the record and its save, the counting behind the balance, the edit line), run
-   before a refactor; where that rule lives once the step is done is settled when it is built.
+   survives becomes tests or fixes, and a behaviour no decision states goes to the owner to rule on. Both stay
+   afterwards as `npm run coverage` and `npm run mutants`, run and read by `procedures/testing.md`. Swept so far: the
+   file work, the record and its save, the counting; the edit line is next.
 
 **Done when:** a fresh session reads less to start than before and loses nothing it needs; the README reads to a
 stranger without explanation; and the starters' repository holds them, with nothing left in this one. Then the Excel
