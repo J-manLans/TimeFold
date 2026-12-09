@@ -1,8 +1,8 @@
 # Testing
 
-When to measure the tests and how to read what the measuring finds. Read before a refactor of the core, and when a part
-has been built and its tests are to be checked. How tests are written, from the owner's rules and first, is "Tests come
-first, from the owner's rules", in `design-decisions/`.
+When to measure the tests and how to read what the measuring finds. Read before a refactor of the core, and at a phase's
+end, before its branch is merged. How tests are written, from the owner's rules and first, is "Tests come first, from
+the owner's rules", in `design-decisions/`.
 
 ## When to run what
 
@@ -15,7 +15,22 @@ first, from the owner's rules", in `design-decisions/`.
   writes `reports/mutation/index.html`; `cargo-mutants` takes about 5 and writes `mutants.out/`. A refactor that turns a
   killed mutant into a survivor has lost a check; one that only moves code keeps the same survivors.
 
+One file at a time, for a file the work changed: `npx stryker run --mutate <file>` for a TypeScript file, a few minutes
+each, and `cargo mutants --dir src-tauri --file src/<file>.rs` for a Rust one.
+
 `cargo-mutants` is installed per machine, once: `cargo install cargo-mutants`. Neither tool is part of `tidy` or `test`.
+
+## At a phase's end
+
+Before the phase's branch is merged, and so before its release, the logic it changed is checked, so no sweep piles up:
+
+1. The files: `git diff --name-only main...HEAD -- src/lib/modules src/lib/app.svelte.ts src-tauri/src`, what the
+   phase's branch changed since it left `main`. Components and window code are left, since they show at once.
+2. Each file through mutation, one at a time, by the commands above, and every survivor read as below.
+3. `npm run coverage` once, over the whole of `src/lib`: a new file nothing reaches shows there, as `app.svelte.ts` did.
+
+What earns a test is written and committed with the phase; behaviours no decision states go to the owner before the
+version is raised.
 
 ## Reading a survivor
 
