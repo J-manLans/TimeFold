@@ -19,7 +19,7 @@ after the step names more. A phase whose steps are gone and whose **Done when** 
 
 ## Next
 
-Phase 8: Wrap-up: the coverage and mutation sweep before `1.0.0`, at the files coverage shows barely reached.
+Phase 8: Wrap-up: its **Done when** to check with the owner; then the Excel backup goes, and the app is `1.0.0`.
 
 ## The phases
 
@@ -37,12 +37,6 @@ starters in a repository of their own, streamlined by what this project showed.
    **Why** and **Rejected**, the app's memory against undoing a choice whose reason the code does not show. Measured
    before the decisions themselves are trimmed.
 3. `[written]` `AGENTS.md` and the starters streamlined, by what the compaction showed was worth keeping.
-4. A coverage and mutation sweep before `1.0.0`, over the whole codebase: `@vitest/coverage-v8` for lines and branches
-   reached, StrykerJS with its Vitest runner and `cargo-mutants` for whether breaking the code turns a test red. What
-   survives becomes tests or fixes, and a behaviour no decision states goes to the owner to rule on. Both stay
-   afterwards as `npm run coverage` and `npm run mutants`, run and read by `procedures/testing.md`. The mutation side is
-   swept: the file work, the record and its save, the counting and the edit line. Left: the files coverage shows barely
-   reached, judged by when a test earns its place: `app.svelte.ts` (none), `focusRing.ts` and `zoom.ts`.
 
 **Done when:** a fresh session reads less to start than before and loses nothing it needs; the README reads to a
 stranger without explanation; and the starters' repository holds them, with nothing left in this one. Then the Excel
