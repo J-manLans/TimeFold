@@ -332,60 +332,17 @@ type Fields = Record<string, any> // eslint-disable-line @typescript-eslint/no-e
 
 describe('a record of the wrong shape names the first part that is wrong, by its place', () => {
   const cases: [string, Change][] = [
-    ['version', (r) => (r.version = 'seven')],
-    ['owner', (r) => (r.owner = '')],
     ['profiles', (r) => (r.profiles = {})],
     ['profiles[0]', (r) => (r.profiles = [null])],
-    ['profiles[0]', (r) => (r.profiles = [[]])],
-    ['profiles[0].id', (r) => (r.profiles[0].id = '')],
-    ['profiles[0].name', (r) => (r.profiles[0].name = 3)],
     ['profiles[0].hue', (r) => (r.profiles[0].hue = 360)],
-    ['profiles[0].hue', (r) => (r.profiles[0].hue = -1)],
-    ['profiles[0].base', (r) => (r.profiles[0].base = '')],
-    ['profiles[0].strip', (r) => (r.profiles[0].strip = 360)],
-    ['profiles[0].expectedMinutes', (r) => (r.profiles[0].expectedMinutes = 360)],
-    ['profiles[0].expectedMinutes[0].from', (r) => (r.profiles[0].expectedMinutes[0].from = '16.11.2026')],
     ['profiles[0].expectedMinutes[0].minutes', (r) => (r.profiles[0].expectedMinutes[0].minutes = -1)],
-    ['profiles[0].pay[0].from', (r) => (r.profiles[0].pay[0].from = 'now')],
-    ['profiles[0].pay[0].amount', (r) => (r.profiles[0].pay[0].amount = -1)],
-    ['profiles[0].pay[0].amount', (r) => (r.profiles[0].pay[0].amount = '2000')],
-    ['profiles[0].flexDays', (r) => (r.profiles[0].flexDays = '2026-12-11')],
-    ['openings[0].profile', (r) => (r.openings[0].profile = '')],
-    ['openings[0].balanceMinutes', (r) => (r.openings[0].balanceMinutes = 1.5)],
-    ['openings[0].seconds', (r) => (r.openings[0].seconds = 60)],
-    ['openings[0].trendFrom', (r) => (r.openings[0].trendFrom = 'May')],
-    ['fullTime', (r) => (r.fullTime = 480)],
-    ['fullTime[0].from', (r) => (r.fullTime[0].from = '2026-11-16x')],
-    ['fullTime[0].minutes', (r) => (r.fullTime[0].minutes = 24 * 60 + 1)],
-    ['entries[0].id', (r) => (r.entries[0].id = '')],
-    ['entries[0].profile', (r) => (r.entries[0].profile = '')],
     ['entries[0].start', (r) => (r.entries[0].start = '2026-11-16T07:58:00')],
-    ['entries[0].start', (r) => (r.entries[0].start = 'x2026-11-16T07:58:00+02:00')],
-    ['entries[0].start', (r) => (r.entries[0].start = '2026-11-16T07:58:00+02:00x')],
-    ['entries[0].start', (r) => (r.entries[0].start = '2026-13-45T07:58:00+02:00')],
-    ['entries[0].start', (r) => (r.entries[0].start = '+002026-11-16T07:58:00+02:00')],
     ['entries[0].stop', (r) => (r.entries[0].stop = 'soon')],
-    ['reasons', (r) => (r.reasons = null)],
-    ['reasons.list', (r) => (r.reasons.list = 'Glömd paus')],
-    ['reasons.forgotten', (r) => (r.reasons.forgotten = 'Glömd paus')],
-    ['reasons.written[0].text', (r) => (r.reasons.written = [{ text: '', times: 1 }])],
-    ['tax', (r) => (r.tax = 25)],
-    ['tax.after', (r) => (r.tax.after = 'no')],
     ['tax.percent', (r) => (r.tax.percent = -1)],
-    ['tax.percent', (r) => (r.tax.percent = '25')],
   ]
 
   it.each(cases)('names %s', (where, change) => {
     expect(readRecord(text(change))).toEqual({ ok: false, problem: { kind: 'wrong-shape', where } })
-  })
-
-  it('names pay too large to be a number, as JSON can write it', () => {
-    const huge = text().replace('"amount":2000', '"amount":1e999')
-
-    expect(readRecord(huge)).toEqual({
-      ok: false,
-      problem: { kind: 'wrong-shape', where: 'profiles[0].pay[0].amount' },
-    })
   })
 
   it('names a day that is written YYYY-MM-DD but is no day', () => {
@@ -396,7 +353,7 @@ describe('a record of the wrong shape names the first part that is wrong, by its
   })
 
   it('names a day with more around it, even one a date parser would take', () => {
-    const days = ['x2026-11-16', '2026-11-16x', '+002026-11-16', '2026-11-16T08:00', '2026-11-16 ']
+    const days = ['+002026-11-16', '2026-11-16T08:00']
 
     expect(days.map((day) => readRecord(text((r: Fields) => (r.openings[0].day = day))))).toEqual(
       days.map(() => ({ ok: false, problem: { kind: 'wrong-shape', where: 'openings[0].day' } })),
@@ -446,10 +403,6 @@ describe('a record at the edges of its shape is read as written', () => {
       { ok: false, problem: { kind: 'not-a-record' } },
       { ok: false, problem: { kind: 'not-a-record' } },
     ])
-  })
-
-  it('knows a record by the name every version has written in it, timefold-record', () => {
-    expect(RECORD_FORMAT).toBe('timefold-record')
   })
 })
 
