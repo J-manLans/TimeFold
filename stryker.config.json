@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "coverageAnalysis": "perTest",
+  "ignorePatterns": [
+    "src-tauri",
+    "carry-over/record/rust",
+    "docs",
+    "starters",
+    "dist",
+    "coverage",
+    "reports",
+    "mutants.out*"
+  ],
+  "mutate": [
+    "src/lib/modules/shared/record.ts",
+    "src/lib/modules/shared/storage.ts",
+    "src/lib/modules/shared/counting.ts",
+    "src/lib/modules/edit/line.ts"
+  ],
+  "reporters": ["clear-text", "progress", "html"],
+  "htmlReporter": {
+    "fileName": "reports/mutation/index.html"
+  }
+}

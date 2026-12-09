@@ -36,3 +36,10 @@ starters/
 
 # The owner's levels: personal, made from docs/dev/levels.example.md
 docs/dev/levels.md
+
+# The coverage and mutation reports (npm run coverage, npm run mutants)
+coverage/
+reports/
+.stryker-tmp/
+mutants.out/
+mutants.out.old/

@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
@@ -16,6 +17,15 @@ export default defineConfig({
   // rewrite it into a version the theme button cannot switch
   build: {
     cssTarget: ['chrome123', 'safari17.5'],
+  },
+  // npm run coverage: which lines and branches of the app's logic the tests reach. Components are checked by hand, and
+  // the carry-over's parts are copies of the app's, so neither is counted
+  test: {
+    coverage: {
+      provider: 'v8',
+      include: ['src/lib/**/*.ts'],
+      reporter: ['text-summary', 'html'],
+    },
   },
   // Keep Rust's compile errors on screen when Vite starts
   clearScreen: false,
